@@ -211,6 +211,7 @@
   /* calendar */
   #calView[hidden]{display:none}
   .cal-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:12px;box-shadow:var(--card-shadow);scroll-margin-top:176px}
+  .cal-card[hidden]{display:none}
   .cal-card h3{margin:0 0 12px;font-size:16px}
   .cal-card h3.hl{animation:titleHl 1.8s ease-out}
   @keyframes titleHl{0%,45%{background:var(--gold-bg);box-shadow:0 0 0 6px var(--gold-bg)}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
@@ -1028,7 +1029,7 @@
 
   <!-- CALENDAR VIEW -->
   <div id="calView" hidden>
-    <div class="cal-card" id="calCardNov">
+    <div class="cal-card" id="calCardNov" data-cal-month="2026-11">
       <h3>2026 年 11 月</h3>
       <div class="cal-grid" id="calGridNov" aria-label="2026年11月日历"></div>
       <div class="day-panel" id="dayPanelNov" hidden>
@@ -1048,7 +1049,7 @@
       </div>
       <p style="font-size:13.5px;color:var(--ink-2);margin:12px 0 0">点任意日期，下方会展开当日详情（时间、地点与备注）；点详情里的条目可跳到清单中的对应卡片。没有标记的日期暂无已公布的公开行程；标「待确认」的以清单里的说明为准。</p>
     </div>
-    <div class="cal-card" id="calCardDec">
+    <div class="cal-card" id="calCardDec" data-cal-month="2026-12">
       <h3>2026 年 12 月</h3>
       <div class="cal-grid" id="calGridDec" aria-label="2026年12月日历"></div>
       <div class="day-panel" id="dayPanelDec" hidden>
@@ -1067,6 +1068,59 @@
         <span>金色描边 = 今天（12/7）</span>
       </div>
       <p style="font-size:13.5px;color:var(--ink-2);margin:12px 0 0">点任意日期，下方会展开当日详情（时间、地点与备注）；点详情里的条目可跳到清单中的对应卡片。没有标记的日期暂无已公布的公开行程；标「待确认」的以清单里的说明为准。</p>
+    </div>
+    <div class="cal-card" id="calCardJan" data-cal-month="2027-01">
+      <h3>2027 年 1 月</h3>
+      <div class="cal-grid" id="calGridJan" aria-label="2027年1月日历"></div>
+      <div class="day-panel" id="dayPanelJan" hidden>
+        <div class="day-panel-head"><h4 class="day-panel-title"></h4><span class="hint">点条目跳到清单卡片</span><button type="button" class="day-panel-close" aria-label="关闭当日详情">✕</button></div>
+        <div class="day-panel-body"></div>
+      </div>
+      <div class="legend">
+        <span>🌊 Sea</span>
+        <span>🐶 窝窝</span>
+        <span>🌊🐶 同格 = Sea + 窝窝</span>
+      </div>
+      <p style="font-size:13.5px;color:var(--ink-2);margin:12px 0 0">点任意日期，下方会展开当日详情（时间、地点与备注）；点详情里的条目可跳到清单中的对应卡片。没有标记的日期暂无已公布的公开行程；标「待确认」的以清单里的说明为准。</p>
+    </div>
+    <div class="cal-card" id="calCardFeb" data-cal-month="birthday">
+      <h3>2027 年 2 月 · 生日</h3>
+      <div class="cal-grid" id="calGridFeb" aria-label="2027年2月日历"></div>
+      <div class="day-panel" id="dayPanelFeb" hidden>
+        <div class="day-panel-head"><h4 class="day-panel-title"></h4><span class="hint">点条目跳到清单卡片</span><button type="button" class="day-panel-close" aria-label="关闭当日详情">✕</button></div>
+        <div class="day-panel-body"></div>
+      </div>
+      <div class="legend">
+        <span>🎂 生日纪念</span>
+        <span>🐶 窝窝</span>
+      </div>
+      <p style="font-size:13.5px;color:var(--ink-2);margin:12px 0 0">点任意日期，下方会展开当日详情；点详情里的条目可跳到清单中的对应卡片。生日为纪念日，暂无活动公布；没有标记的日期暂无已公布的公开行程。</p>
+    </div>
+    <div class="cal-card" id="calCardApr" data-cal-month="birthday">
+      <h3>2027 年 4 月 · 生日</h3>
+      <div class="cal-grid" id="calGridApr" aria-label="2027年4月日历"></div>
+      <div class="day-panel" id="dayPanelApr" hidden>
+        <div class="day-panel-head"><h4 class="day-panel-title"></h4><span class="hint">点条目跳到清单卡片</span><button type="button" class="day-panel-close" aria-label="关闭当日详情">✕</button></div>
+        <div class="day-panel-body"></div>
+      </div>
+      <div class="legend">
+        <span>🎂 生日纪念</span>
+        <span>🌊 Sea</span>
+      </div>
+      <p style="font-size:13.5px;color:var(--ink-2);margin:12px 0 0">点任意日期，下方会展开当日详情；点详情里的条目可跳到清单中的对应卡片。生日为纪念日，暂无活动公布；没有标记的日期暂无已公布的公开行程。</p>
+    </div>
+    <div class="cal-card" id="calCardAug" data-cal-month="birthday">
+      <h3>2027 年 8 月 · 生日</h3>
+      <div class="cal-grid" id="calGridAug" aria-label="2027年8月日历"></div>
+      <div class="day-panel" id="dayPanelAug" hidden>
+        <div class="day-panel-head"><h4 class="day-panel-title"></h4><span class="hint">点条目跳到清单卡片</span><button type="button" class="day-panel-close" aria-label="关闭当日详情">✕</button></div>
+        <div class="day-panel-body"></div>
+      </div>
+      <div class="legend">
+        <span>🎂 生日纪念</span>
+        <span>🥑 Jimmy</span>
+      </div>
+      <p style="font-size:13.5px;color:var(--ink-2);margin:12px 0 0">点任意日期，下方会展开当日详情；点详情里的条目可跳到清单中的对应卡片。生日为纪念日，暂无活动公布；没有标记的日期暂无已公布的公开行程。</p>
     </div>
   </div>
 
@@ -1159,29 +1213,27 @@
     curMonth = mf;
     monthBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-mfilter')===mf ? 'true' : 'false'); });
   }
-  function jumpToCal(id){
-    var card = document.getElementById(id);
-    if(!card) return;
-    card.scrollIntoView({behavior:'smooth', block:'start'});
-    var h = card.querySelector('h3');
-    if(h){
-      h.classList.remove('hl');
-      void h.offsetWidth;
-      h.classList.add('hl');
-      setTimeout(function(){ h.classList.remove('hl'); }, 2000);
-    }
+  // calendar view follows the same month chips as the list:
+  // a specific month shows only that month's calendar(s), 全部 shows them all in order
+  function applyCalFilter(){
+    document.querySelectorAll('.cal-card').forEach(function(card){
+      var show = (curMonth==='all' || card.getAttribute('data-cal-month')===curMonth);
+      card.hidden = !show;
+      if(!show){
+        var panel = card.querySelector('.day-panel');
+        if(panel) panel.hidden = true;
+        if(selectedCell && card.contains(selectedCell)){
+          selectedCell.classList.remove('selected');
+          selectedCell = null;
+        }
+      }
+    });
   }
   monthBtns.forEach(function(btn){
     btn.addEventListener('click', function(){
-      var mf = btn.getAttribute('data-mfilter');
-      setMonth(mf);
-      if(curView==='cal'){
-        if(mf==='2026-12'){ jumpToCal('calCardDec'); }
-        else if(mf==='2027-01' || mf==='birthday'){ setView('list'); }
-        else { jumpToCal('calCardNov'); }
-      } else {
-        applyFilter();
-      }
+      setMonth(btn.getAttribute('data-mfilter'));
+      applyFilter();
+      applyCalFilter();
     });
   });
   applyFilter();
@@ -1198,6 +1250,7 @@
     document.getElementById('filters').style.opacity = (v==='cal') ? '.45' : '1';
     document.getElementById('filters').style.pointerEvents = (v==='cal') ? 'none' : '';
     if(v==='list') applyFilter();
+    if(v==='cal') applyCalFilter();
   }
   viewBtns.forEach(function(btn){
     btn.addEventListener('click', function(){ setView(btn.getAttribute('data-view')); });
@@ -1206,13 +1259,21 @@
   // day detail panels: content is cloned from the list cards so the two never drift apart
   var panels = {
     '2026-11': document.getElementById('dayPanelNov'),
-    '2026-12': document.getElementById('dayPanelDec')
+    '2026-12': document.getElementById('dayPanelDec'),
+    '2027-01': document.getElementById('dayPanelJan'),
+    '2027-02': document.getElementById('dayPanelFeb'),
+    '2027-04': document.getElementById('dayPanelApr'),
+    '2027-08': document.getElementById('dayPanelAug')
   };
   var selectedCell = null;
   // days whose calendar mark belongs to a card dated on another day (multi-day / night shoots)
   var alsoMap = {
     '2026-11-17': ['.event[data-date="2026-11-18"][data-cat="filming"]'],
-    '2026-12-13': ['.event[data-date="2026-12-12"][data-who="avo"]']
+    '2026-12-13': ['.event[data-date="2026-12-12"][data-who="avo"]'],
+    // birthday memorials carry no data-date (they sit outside the list count), so map them here
+    '2027-02-22': ['.event.memorial[data-who="avo"]'],
+    '2027-04-13': ['.event.memorial[data-who="sea"]'],
+    '2027-08-21': ['.event.memorial[data-who="jimmy"]']
   };
   // calendar-only entries with no card of their own (Madrid travel days)
   var MADRID_CARD = '.event[data-date="2026-12-12"][data-who="duo jimmy sea"]';
@@ -1385,6 +1446,19 @@
     26:{dots:['📺'], label:'小保护 EP.2 播出'},
     31:{dots:['🤍','🐶'], label:'跨年两地'}
   }, 7, '2026-12');
+  // Jan 1 2027 = Friday -> 4 empty cells; Feb 1 = Monday -> 0; Apr 1 = Thursday -> 3; Aug 1 = Sunday -> 6
+  buildCal('calGridJan', 4, 31, {
+    31:{dots:['🌊','🐶'], label:'吉隆坡见面会'}
+  }, 0, '2027-01');
+  buildCal('calGridFeb', 0, 28, {
+    22:{dots:['🎂'], label:'窝窝生日'}
+  }, 0, '2027-02');
+  buildCal('calGridApr', 3, 30, {
+    13:{dots:['🎂'], label:'Sea 生日'}
+  }, 0, '2027-04');
+  buildCal('calGridAug', 6, 31, {
+    21:{dots:['🎂'], label:'Jimmy 生日'}
+  }, 0, '2027-08');
 
   // next-up banner: pick the soonest confirmed event on/after today (visitor's local date)
   (function(){
