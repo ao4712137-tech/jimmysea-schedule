@@ -1,0 +1,1354 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>JimmySea 行程单（公开版）</title>
+<style>
+  :root{
+    --bg:#faf6ec;
+    --surface:#ffffff;
+    --surface-2:#f3efe4;
+    --halo-jimmy:rgba(109,79,194,.20);
+    --halo-sea:rgba(15,111,184,.18);
+    --halo-avo:rgba(46,139,71,.16);
+    --card-shadow:0 1px 2px rgba(60,48,20,.05),0 10px 28px rgba(60,48,20,.06);
+    --ink:#1c1e22;
+    --ink-2:#5a5e66;
+    --ink-3:#8a8e96;
+    --line:#e3e3dd;
+    --jimmy:#6d4fc2;
+    --jimmy-bg:#efeafd;
+    --sea:#0f6fb8;
+    --sea-bg:#e6f2fb;
+    --avo:#2e8b47;
+    --avo-bg:#e6f4ea;
+    --on-avo:#ffffff;
+    --drama:#a31621;
+    --drama-bg:#fbecec;
+    --drama-solid:#a31621;
+    --together:#1c1e22;
+    --together-bg:#ececea;
+    --accent:#1c1e22;
+    --gold:#b07d1a;
+    --gold-bg:#fdf3d7;
+    --cell-hover:#e8e8e1;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121316;
+      --surface:#1b1d20;
+      --surface-2:#24262a;
+      --halo-jimmy:rgba(150,120,235,.11);
+      --halo-sea:rgba(95,170,230,.10);
+      --halo-avo:rgba(95,195,125,.09);
+      --card-shadow:0 1px 2px rgba(0,0,0,.35),0 10px 28px rgba(0,0,0,.28);
+      --ink:#f0f0ee;
+      --ink-2:#b6b9bf;
+      --ink-3:#83878f;
+      --line:#2e3034;
+      --jimmy:#b8a3f5;
+      --jimmy-bg:#2c2545;
+      --sea:#7ec2ee;
+      --sea-bg:#1c3042;
+      --avo:#7ed492;
+      --avo-bg:#1e3526;
+      --on-avo:#152b1c;
+      --drama:#f28b93;
+      --drama-bg:#382022;
+      --drama-solid:#c62f38;
+      --together:#f0f0ee;
+      --together-bg:#2a2c2f;
+      --accent:#f0f0ee;
+      --gold:#e8c86a;
+      --gold-bg:#3a3115;
+      --cell-hover:#2c2e33;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+    position:relative;isolation:isolate;
+  }
+  /* 三色光晕：固定背景层，页首最明显、往下渐淡，不随滚动移动 */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(720px 560px at 4% -6%, var(--halo-jimmy) 0%, transparent 68%),
+      radial-gradient(760px 580px at 98% -4%, var(--halo-sea) 0%, transparent 68%),
+      radial-gradient(940px 660px at 50% 110%, var(--halo-avo) 0%, transparent 70%);
+    background-repeat:no-repeat;
+  }
+  button,[role="button"],select,summary{ min-height:2.25rem; }
+  a{color:inherit}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px 56px}
+
+  /* header */
+  header{padding:28px 0 8px}
+  .kicker-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .live-dot{width:8px;height:8px;border-radius:50%;background:#2e8b47;display:inline-block}
+  .updated{font-size:13px;color:var(--ink-2)}
+  h1{font-size:30px;line-height:1.25;margin:10px 0 4px;font-weight:800;letter-spacing:-0.01em}
+  h1 .en{font-weight:700}
+  .sub{color:var(--ink-2);font-size:15px;margin:0;max-width:620px}
+  .trio{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+  .person-chip{
+    display:inline-flex;align-items:center;gap:7px;
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:999px;padding:6px 12px 6px 8px;font-size:13.5px;font-weight:600;
+    box-shadow:0 1px 6px rgba(60,48,20,.05);
+  }
+  .avatar{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:15px;flex:none}
+  .avatar.j{background:var(--jimmy-bg)} .avatar.s{background:var(--sea-bg)} .avatar.a{background:var(--avo-bg)}
+  .person-chip small{color:var(--ink-2);font-weight:400}
+
+  /* notice */
+  .notice{
+    margin-top:18px;background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:14px 16px;display:flex;gap:12px;align-items:flex-start;
+    box-shadow:var(--card-shadow);
+  }
+  .notice-icon{font-size:20px;line-height:1.3;flex:none}
+  .notice p{margin:0;font-size:14px;color:var(--ink-2)}
+  .notice strong{color:var(--ink)}
+
+  /* controls */
+  .controls{position:sticky;top:0;z-index:20;background:var(--bg);background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(10px) saturate(1.15);backdrop-filter:blur(10px) saturate(1.15);padding:14px 0 10px;margin-top:10px}
+  .filter-row{display:flex;gap:8px;flex-wrap:wrap}
+  .fbtn{
+    border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:7px 16px;font-size:14px;font-weight:600;cursor:pointer;
+    font-family:inherit;
+  }
+  .fbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .view-row{display:flex;gap:8px;margin-top:10px;align-items:center}
+  .vbtn{
+    border:none;background:none;color:var(--ink-2);font-size:14px;font-weight:600;cursor:pointer;
+    padding:6px 4px;font-family:inherit;border-bottom:2px solid transparent;
+  }
+  .vbtn[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+  .count-note{margin-left:auto;font-size:13px;color:var(--ink-3)}
+  .month-row{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .month-row::-webkit-scrollbar{display:none}
+  .month-row .fbtn{flex:none;white-space:nowrap}
+
+  /* next up */
+  .next-up{
+    background:var(--ink);color:var(--bg);border-radius:var(--radius);
+    padding:18px;margin:6px 0 8px;box-shadow:var(--card-shadow);
+  }
+  @media (prefers-color-scheme: dark){ .next-up{background:#f0f0ee;color:#121316} }
+  .next-up .label{font-size:12.5px;letter-spacing:.08em;font-weight:700;opacity:.65;margin:0 0 6px}
+  .next-up h2{margin:0;font-size:20px;line-height:1.35}
+  .next-up .meta{margin:6px 0 0;font-size:14px;opacity:.8}
+
+  /* month */
+  .month-head{display:flex;align-items:baseline;gap:10px;margin:30px 0 4px}
+  .month-head h2{font-size:21px;margin:0;font-weight:800}
+  .month-head span{font-size:13.5px;color:var(--ink-3)}
+  .month-head .rule{flex:1;height:1px;background:var(--line);align-self:center}
+
+  /* event card */
+  .event{
+    display:flex;gap:0;background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);margin-top:12px;overflow:hidden;
+    box-shadow:var(--card-shadow);
+  }
+  .event.memorial{box-shadow:none}
+  .event[hidden]{display:none}
+  .date-block{
+    flex:none;width:74px;text-align:center;padding:16px 6px 14px;
+    border-right:1px solid var(--line);background:var(--surface-2);
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;
+  }
+  .date-block .dow{font-size:12px;color:var(--ink-2);font-weight:600}
+  .date-block .dom{font-size:27px;font-weight:800;line-height:1.1}
+  .date-block .mon{font-size:12px;color:var(--ink-3)}
+  .date-block.today{ background:var(--gold-bg); }
+  .date-block.today .dow{color:var(--gold)}
+  .event-body{flex:1;padding:14px 16px 15px;min-width:0}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+  .tag{
+    font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;line-height:1.5;
+  }
+  .tag.jimmy{background:var(--jimmy-bg);color:var(--jimmy)}
+  .tag.sea{background:var(--sea-bg);color:var(--sea)}
+  .tag.avo{background:var(--avo-bg);color:var(--avo)}
+  .tag.duo{background:var(--together-bg);color:var(--together)}
+  .tag.family{background:var(--avo);color:var(--on-avo);font-weight:800}
+  .event.family{border-left:6px solid var(--avo)}
+  .event.family .date-block{background:var(--avo-bg)}
+  .tag.drama{background:var(--drama-solid);color:#ffffff;font-weight:800}
+  .event.drama{border-left:6px solid var(--drama-solid)}
+  .event.drama .date-block{background:var(--drama-bg)}
+  .tag.type{background:transparent;border:1px solid var(--line);color:var(--ink-2);font-weight:600}
+  .tag.sale{background:var(--gold-bg);color:var(--gold)}
+  .tag.tent{background:transparent;border:1px dashed var(--gold);color:var(--gold)}
+  .tag.est{background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2);font-weight:600}
+  .tag.done{background:var(--surface-2);color:var(--ink-3);font-weight:600}
+  .event.memorial{border-style:dashed;background:transparent}
+  .event.memorial .date-block{background:transparent}
+  .event.tentative{border-style:dashed}
+  .event.past .date-block{opacity:.55}
+  .event.past h3{color:var(--ink-2)}
+  .event h3{margin:0;font-size:17px;line-height:1.45;font-weight:750}
+  .event h3 .th{font-weight:500;color:var(--ink-2);font-size:14.5px}
+  .times{display:flex;gap:14px;flex-wrap:wrap;margin-top:7px;font-size:14px}
+  .times .t b{font-variant-numeric:tabular-nums}
+  .times .tz{color:var(--ink-3);font-size:12.5px;margin-right:4px}
+  .place{margin-top:5px;font-size:14px;color:var(--ink-2)}
+  .place::before{content:"📍 "}
+  .detail{margin-top:7px;font-size:13.5px;color:var(--ink-2);background:var(--surface-2);border-radius:9px;padding:8px 11px}
+  .detail:empty{display:none}
+
+  /* calendar */
+  #calView[hidden]{display:none}
+  .cal-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:12px;box-shadow:var(--card-shadow);scroll-margin-top:176px}
+  .cal-card h3{margin:0 0 12px;font-size:16px}
+  .cal-card h3.hl{animation:titleHl 1.8s ease-out}
+  @keyframes titleHl{0%,45%{background:var(--gold-bg);box-shadow:0 0 0 6px var(--gold-bg)}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .cal-dow{font-size:12px;color:var(--ink-3);text-align:center;font-weight:600;padding:2px 0}
+  .cal-cell{
+    min-height:58px;border-radius:9px;background:var(--surface-2);padding:5px 6px;
+    font-size:13px;position:relative;
+  }
+  .cal-cell.empty{background:transparent}
+  .cal-cell .num{font-weight:700;font-size:13.5px}
+  .cal-cell.today{outline:2px solid var(--gold);outline-offset:-2px}
+  .cal-cell .dots{display:flex;gap:3px;margin-top:3px;flex-wrap:wrap}
+  .dot{width:8px;height:8px;border-radius:50%}
+  .dot.j{background:var(--jimmy)} .dot.s{background:var(--sea)} .dot.a{background:var(--avo)} .dot.t{background:var(--ink)} .dot.d{background:var(--drama-solid)}
+  .cal-cell .mini{font-size:10.5px;line-height:1.35;color:var(--ink-2);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .cal-cell.clickable{cursor:pointer}
+  .cal-cell.clickable:hover{background:var(--cell-hover)}
+  .cal-cell.clickable:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+  .cal-cell.selected{background:var(--ink);color:var(--bg)}
+  .cal-cell.selected:hover{background:var(--ink)}
+  .cal-cell.selected .mini{color:inherit;opacity:.8}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--ink-2)}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+
+  /* day detail panel */
+  .day-panel{
+    margin-top:14px;border:1px solid var(--line);border-radius:12px;
+    background:var(--surface-2);padding:14px 16px 16px;
+  }
+  .day-panel[hidden]{display:none}
+  .day-panel-head{display:flex;align-items:center;gap:10px}
+  .day-panel-head h4{margin:0;font-size:16.5px;font-weight:800}
+  .day-panel-head .hint{font-size:12.5px;color:var(--ink-3)}
+  .day-panel-close{
+    margin-left:auto;flex:none;width:32px;height:32px;min-height:32px;border-radius:50%;
+    border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+    font-size:15px;line-height:1;cursor:pointer;font-family:inherit;
+  }
+  .day-panel-close:hover{color:var(--ink)}
+  .day-item{
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;
+    padding:11px 13px 12px;margin-top:10px;cursor:pointer;
+  }
+  .day-item:hover{border-color:var(--ink-3)}
+  .day-item:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+  .day-item h3{margin:0;font-size:16px;line-height:1.45;font-weight:750}
+  .day-item h3 .th{font-weight:500;color:var(--ink-2);font-size:14px}
+  .day-none{margin:10px 0 2px;font-size:14.5px;color:var(--ink-2)}
+  .flash{animation:flashRing 1.5s ease-out 2}
+  @keyframes flashRing{
+    0%,55%{box-shadow:0 0 0 3px var(--gold)}
+    100%{box-shadow:0 0 0 0 rgba(0,0,0,0)}
+  }
+
+  /* series box */
+  .series{
+    margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;
+    box-shadow:var(--card-shadow);
+  }
+  .series h3{margin:0 0 4px;font-size:16.5px}
+  .series p{margin:0;font-size:14px;color:var(--ink-2)}
+  .ep-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .ep{
+    border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:13.5px;background:var(--surface-2);
+  }
+  .ep b{font-variant-numeric:tabular-nums}
+  .ep.past{opacity:.5}
+
+  /* broadcast table */
+  .series.drama{border-left:6px solid var(--drama-solid)}
+  .series.drama h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .ep-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  .ep-table th{background:var(--drama-solid);color:#ffffff;text-align:left;padding:8px 10px;font-size:13.5px;font-weight:700}
+  .ep-table th:first-child{border-radius:8px 0 0 0}
+  .ep-table th:last-child{border-radius:0 8px 0 0}
+  .ep-table td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+  .ep-table .epno{font-weight:800;white-space:nowrap;color:var(--drama)}
+  .ep-table td b{font-variant-numeric:tabular-nums}
+  .ep-table .chan{color:var(--ink-2);font-size:13px}
+  @media (max-width:560px){
+    .ep-table thead{display:none}
+    .ep-table,.ep-table tbody,.ep-table tr,.ep-table td{display:block;width:100%}
+    .ep-table tr{border-top:1px solid var(--line);padding:6px 0}
+    .ep-table td{border-top:none;padding:2px 10px}
+  }
+
+  footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--ink-3)}
+  footer p{margin:4px 0}
+  .empty-state{display:none;text-align:center;padding:36px 10px;color:var(--ink-2);font-size:15px}
+  .empty-state.show{display:block}
+
+  @media (max-width:560px){
+    h1{font-size:25px}
+    .date-block{width:60px}
+    .date-block .dom{font-size:23px}
+    .event-body{padding:12px 13px 13px}
+    .cal-cell{min-height:48px;padding:4px}
+    .cal-cell .mini{display:none}
+    .wrap{padding:0 13px 48px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .flash{animation:none}
+    .cal-card h3.hl{animation:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker-row">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span class="updated">公开版 · 更新于 2026 年 12 月 7 日</span>
+    </div>
+    <h1>JimmySea 行程单 <span class="en">Schedule</span></h1>
+    <p class="sub">Jimmy Jitaraphol、Sea Tawinan 与吉祥物 Avocean（窝窝）2026 年 11 月 – 2027 年 8 月的行程全量：公开活动、直播、出行、《小保护》拍戏日与三人生日纪念。时间同时标注当地时间与北京时间；标「待确认」的条目未经官方确认。未列出的日期暂无已公布行程。</p>
+    <div class="trio" aria-label="成员">
+      <span class="person-chip"><span class="avatar j">🥑</span>Jimmy <small>papa Jimmu · 紫</small></span>
+      <span class="person-chip"><span class="avatar s">🌊</span>Sea <small>papa Nong Sea · 蓝</small></span>
+      <span class="person-chip"><span class="avatar a">🛟</span>Avocean <small>窝窝 · 绿</small></span>
+    </div>
+    <div class="notice">
+      <span class="notice-icon" aria-hidden="true">📌</span>
+      <p><strong>先看这里：</strong>本页按整理者的行程单全量收录，信息以 GMMTV、剧组官号及品牌官方发布为准；标「待确认」的条目来自粉丝转述或推测、尚未官宣，只作占位参考。售票与场馆细节有更新时，由整理者手动更新本页（更新日期见页首）。</p>
+    </div>
+  </header>
+
+  <div class="next-up" id="nextUp">
+    <p class="label">NEXT · 接下来最近一场</p>
+    <h2 id="nextTitle">🛟 窝窝出场 — The Mall Lifestore Ngamwongwan</h2>
+    <p class="meta" id="nextMeta">今天 12 月 7 日（周一）· 泰国时间 18:00 / 北京时间 19:00 · Dining Garden 5 楼 · 刷推 17:45（泰时）起：AVOCEAN AT THE MALL POP CUTIES · #TheMallNgamwongwanXAVOCEAN</p>
+  </div>
+
+  <div class="controls" role="group" aria-label="筛选与视图">
+    <div class="filter-row" id="filters">
+      <button class="fbtn" data-filter="all" aria-pressed="true">全部</button>
+      <button class="fbtn" data-filter="family" aria-pressed="false">🐶 一家三口</button>
+      <button class="fbtn" data-filter="duo" aria-pressed="false">🥑🌊 双人</button>
+      <button class="fbtn" data-filter="jimmy" aria-pressed="false">🥑 Jimmy</button>
+      <button class="fbtn" data-filter="sea" aria-pressed="false">🌊 Sea</button>
+      <button class="fbtn" data-filter="avo" aria-pressed="false">🛟 窝窝</button>
+      <button class="fbtn" data-filter="filming" aria-pressed="false">🎬 拍戏</button>
+    </div>
+    <div class="view-row">
+      <button class="vbtn" data-view="list" aria-pressed="true">清单</button>
+      <button class="vbtn" data-view="cal" aria-pressed="false">日历</button>
+      <span class="count-note" id="countNote"></span>
+    </div>
+    <div class="month-row" id="monthFilters" role="group" aria-label="按月份筛选">
+      <button class="fbtn mbtn" data-mfilter="all" aria-pressed="true">全部</button>
+      <button class="fbtn mbtn" data-mfilter="2026-11" aria-pressed="false">2026年11月</button>
+      <button class="fbtn mbtn" data-mfilter="2026-12" aria-pressed="false">2026年12月</button>
+      <button class="fbtn mbtn" data-mfilter="2027-01" aria-pressed="false">2027年1月</button>
+      <button class="fbtn mbtn" data-mfilter="birthday" aria-pressed="false">生日（2·4·8月）</button>
+    </div>
+  </div>
+
+  <main id="listView">
+
+    <!-- NOVEMBER -->
+    <section data-month>
+      <div class="month-head"><h2>2026 年 11 月</h2><span>November 2026</span><span class="rule"></span></div>
+
+      <article class="event" data-who="sea" data-date="2026-11-01">
+        <div class="date-block"><span class="dow">周日</span><span class="dom">1</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag sea">🌊 Sea 单人</span><span class="tag type">私人活动</span></div>
+          <h3>Head &amp; Shoulders</h3>
+          <p class="detail">私人活动，时间与场地未公开。</p>
+        </div>
+      </article>
+
+      <article class="event drama" data-who="duo jimmy sea" data-cat="filming" data-date="2026-11-02">
+        <div class="date-block"><span class="dow">周一</span><span class="dom">2</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q10</span></div>
+          <h3>《小保护》拍戏 Q10</h3>
+          <p class="detail">拍摄日，当天片场有食物应援。</p>
+        </div>
+      </article>
+
+      <article class="event family" data-who="family jimmy sea avo" data-date="2026-11-03">
+        <div class="date-block"><span class="dow">周二</span><span class="dom">3</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag family">🐶 一家三口</span><span class="tag type">发布会</span></div>
+          <h3>GMMTVNEXT</h3>
+          <div class="times"><span class="t"><span class="tz">泰国</span><b>16:00</b></span><span class="t"><span class="tz">北京</span><b>17:00</b></span></div>
+          <p class="place">Union Hall 6F · Union Mall，曼谷</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="sea" data-date="2026-11-04">
+        <div class="date-block"><span class="dow">周三</span><span class="dom">4</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag sea">🌊 Sea 单人</span><span class="tag type">品牌活动</span></div>
+          <h3>Anker</h3>
+          <div class="times"><span class="t"><span class="tz">泰国</span><b>15:30–18:00</b></span><span class="t"><span class="tz">北京</span><b>16:30–19:00</b></span></div>
+          <p class="place">centralwOrld 一楼 Eden Zone，曼谷</p>
+        </div>
+      </article>
+
+      <article class="event drama" data-who="duo jimmy sea" data-cat="filming" data-date="2026-11-04">
+        <div class="date-block"><span class="dow">周三</span><span class="dom">4</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q11</span></div>
+          <h3>《小保护》拍戏 Q11</h3>
+          <p class="detail">官号发布 Q11 片场帖，当天片场有食物应援；Sea 当天下午另有 Anker 活动。</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="sea" data-date="2026-11-06">
+        <div class="date-block"><span class="dow">周五</span><span class="dom">6</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag sea">🌊 Sea 单人</span><span class="tag type">出行</span><span class="tag est">预计</span></div>
+          <h3>飞马来西亚</h3>
+          <p class="detail">出行日，航班未官宣；2026 年 12 月 7 日已确认属实。</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="jimmy" data-date="2026-11-07">
+        <div class="date-block"><span class="dow">周六</span><span class="dom">7</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag jimmy">🥑 Jimmy 单人</span><span class="tag type">私人活动</span></div>
+          <h3>Biore</h3>
+          <div class="times"><span class="t"><span class="tz">泰国</span><b>14:00</b></span><span class="t"><span class="tz">北京</span><b>15:00</b></span></div>
+          <p class="place">ONES Tower，曼谷</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="sea" data-date="2026-11-07">
+        <div class="date-block"><span class="dow">周六</span><span class="dom">7</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag sea">🌊 Sea 单人</span><span class="tag type">快闪店 · 马来西亚</span></div>
+          <h3>马来西亚 pop-up store</h3>
+          <div class="times"><span class="t"><span class="tz">马来西亚</span><b>16:00</b></span><span class="t"><span class="tz">北京</span><b>16:00</b></span></div>
+          <p class="place">Incubase Arena Malaysia</p>
+          <p class="detail">窝窝当时也在马来西亚。</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="sea" data-date="2026-11-08">
+        <div class="date-block"><span class="dow">周日</span><span class="dom">8</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag sea">🌊 Sea 单人</span><span class="tag type">出行</span><span class="tag est">预计</span></div>
+          <h3>马来西亚回程</h3>
+          <p class="detail">回程日；2026 年 12 月 7 日已确认属实。</p>
+        </div>
+      </article>
+
+      <article class="event drama" data-who="duo jimmy sea" data-cat="filming" data-date="2026-11-09">
+        <div class="date-block"><span class="dow">周一</span><span class="dom">9</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · 无 Q 号</span></div>
+          <h3>《小保护》录歌 + 练打戏</h3>
+          <p class="detail">官号发帖：上午录歌，下午练打戏；这一天没有 Q 号。</p>
+        </div>
+      </article>
+
+      <article class="event drama" data-who="duo jimmy sea" data-cat="filming" data-date="2026-11-10">
+        <div class="date-block"><span class="dow">周二</span><span class="dom">10</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q12</span></div>
+          <h3>《小保护》拍戏 Q12</h3>
+          <p class="detail">官号发布 Q12 片场帖。</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="sea" data-date="2026-11-11">
+        <div class="date-block"><span class="dow">周三</span><span class="dom">11</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag sea">🌊 Sea 单人</span><span class="tag type">直播</span></div>
+          <h3>欧莱雅 <span class="th">L'Oréal Paris</span></h3>
+          <div class="times"><span class="t"><span class="tz">泰国</span><b>18:00</b></span><span class="t"><span class="tz">北京</span><b>19:00</b></span></div>
+          <p class="place">L'Oréal Paris Thailand Studio（线上直播）</p>
+          <p class="detail">TikTok Shop、Lazada、Shopee 同步直播，封闭场。</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="jimmy" data-date="2026-11-12">
+        <div class="date-block"><span class="dow">周四</span><span class="dom">12</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag jimmy">🥑 Jimmy 单人</span><span class="tag type">品牌活动</span></div>
+          <h3>CIBIO'2</h3>
+          <p class="place">Union Mall G 层，曼谷</p>
+          <p class="detail">当晚粉丝现场视频确认活动进行中。</p>
+        </div>
+      </article>
+
+      <article class="event family" data-who="family jimmy sea avo" data-date="2026-11-15">
+        <div class="date-block"><span class="dow">周日</span><span class="dom">15</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag family">🐶 一家三口</span><span class="tag type">品牌活动</span></div>
+          <h3>D-nee</h3>
+          <div class="times"><span class="t"><span class="tz">泰国</span><b>16:00</b></span><span class="t"><span class="tz">北京</span><b>17:00</b></span></div>
+          <p class="place">Lotus's Rattanathibet，曼谷近郊</p>
+        </div>
+      </article>
+
+      <article class="event drama" data-who="duo jimmy sea" data-cat="filming" data-date="2026-11-16">
+        <div class="date-block"><span class="dow">周一</span><span class="dom">16</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q13</span></div>
+          <h3>《小保护》拍戏 Q13</h3>
+          <p class="detail">官号发布 Q13 片场帖。</p>
+        </div>
+      </article>
+
+      <article class="event drama" data-who="duo jimmy sea" data-cat="filming" data-date="2026-11-18">
+        <div class="date-block"><span class="dow">周二夜–周三</span><span class="dom">17–18</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q14 夜戏</span></div>
+          <h3>《小保护》拍戏 Q14</h3>
+          <p class="detail">夜戏：11 月 17 日晚拍到 18 日凌晨。</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="avo" data-date="2026-11-18">
+        <div class="date-block"><span class="dow">周三</span><span class="dom">18</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag avo">🛟 窝窝单人</span><span class="tag type">颁奖礼</span></div>
+          <h3>Adman Awards &amp; Symposium</h3>
+          <div class="times"><span class="t"><span class="tz">泰国</span><b>16:00</b></span><span class="t"><span class="tz">北京</span><b>17:00</b></span></div>
+          <p class="place">Samyan Mitrtown Hall，曼谷</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="jimmy" data-date="2026-11-19">
+        <div class="date-block"><span class="dow">周四</span><span class="dom">19</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag jimmy">🥑 Jimmy 单人</span><span class="tag type">直播</span></div>
+          <h3>KONVY 直播</h3>
+          <div class="times"><span class="t"><span class="tz">泰国</span><b>19:00–20:00</b></span><span class="t"><span class="tz">北京</span><b>20:00–21:00</b></span></div>
+          <p class="detail">只在 Konvy App 内播出。</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="sea" data-date="2026-11-20">
+        <div class="date-block"><span class="dow">周五</span><span class="dom">20</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag sea">🌊 Sea 单人</span><span class="tag type">直播</span></div>
+          <h3>美宝莲直播 <span class="th">Maybelline</span></h3>
+          <div class="times"><span class="t"><span class="tz">泰国</span><b>12:00</b></span><span class="t"><span class="tz">北京</span><b>13:00</b></span></div>
+          <p class="detail">TikTok @maybelline_th 直播。</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="duo jimmy sea" data-date="2026-11-20">
+        <div class="date-block"><span class="dow">周五</span><span class="dom">20</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag type">出行</span><span class="tag est">预计</span></div>
+          <h3>飞首尔</h3>
+          <p class="detail">GMMTV 官方发布出发帖，两人当天下午飞往首尔。</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="duo jimmy sea" data-date="2026-11-21">
+        <div class="date-block"><span class="dow">周六</span><span class="dom">21</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag type">海外见面会</span></div>
+          <h3>首尔粉丝见面会</h3>
+          <div class="times"><span class="t"><span class="tz">韩国</span><b>15:00</b></span><span class="t"><span class="tz">北京</span><b>14:00</b></span></div>
+          <p class="place">Xscala，首尔</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="avo" data-date="2026-11-21">
+        <div class="date-block"><span class="dow">周六</span><span class="dom">21</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag avo">🛟 窝窝单人</span><span class="tag type">峰会 · 日本</span></div>
+          <h3>WORLD CHARACTER SUMMIT IN HANYU 2026</h3>
+          <div class="times"><span class="t"><span class="tz">日本</span><b>11:00 与 13:00 两场</b></span><span class="t"><span class="tz">北京</span><b>10:00 与 12:00</b></span></div>
+          <p class="place">Hanyu City Hall / Hanyu Heiwa Park，日本埼玉</p>
+          <p class="detail">窝窝在日本参加峰会，不去首尔场。</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="avo" data-date="2026-11-22">
+        <div class="date-block"><span class="dow">周日</span><span class="dom">22</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag avo">🛟 窝窝单人</span><span class="tag type">峰会 · 日本</span></div>
+          <h3>WORLD CHARACTER SUMMIT IN HANYU 2026</h3>
+          <div class="times"><span class="t"><span class="tz">日本</span><b>13:00</b></span><span class="t"><span class="tz">北京</span><b>12:00</b></span></div>
+          <p class="place">Hanyu City Hall / Hanyu Heiwa Park，日本埼玉</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="duo jimmy sea" data-date="2026-11-22">
+        <div class="date-block"><span class="dow">周日</span><span class="dom">22</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag type">出行</span><span class="tag est">预计</span></div>
+          <h3>首尔回程</h3>
+          <p class="detail">粉丝口径今早回曼谷，航班未官宣；2026 年 12 月 7 日已确认属实。</p>
+        </div>
+      </article>
+
+      <article class="event drama" data-who="duo jimmy sea" data-cat="filming" data-date="2026-11-23">
+        <div class="date-block"><span class="dow">周一</span><span class="dom">23</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q15</span></div>
+          <h3>《小保护》拍戏 Q15</h3>
+          <p class="detail">当天片场图为曼谷河景。</p>
+        </div>
+      </article>
+
+      <article class="event drama" data-who="duo jimmy sea" data-cat="filming" data-date="2026-11-24">
+        <div class="date-block"><span class="dow">周二</span><span class="dom">24</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q16</span></div>
+          <h3>《小保护》拍戏 Q16</h3>
+        </div>
+      </article>
+
+      <article class="event drama" data-who="duo jimmy sea" data-cat="filming" data-date="2026-11-25">
+        <div class="date-block"><span class="dow">周三</span><span class="dom">25</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q17</span></div>
+          <h3>《小保护》拍戏 Q17</h3>
+        </div>
+      </article>
+
+      <article class="event family" data-who="family jimmy sea avo" data-date="2026-11-26">
+        <div class="date-block"><span class="dow">周四</span><span class="dom">26</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag family">🐶 一家三口</span><span class="tag type">直播派对</span></div>
+          <h3>oneD Exclusive LIVE &amp; FAMILY PARTY</h3>
+          <div class="times"><span class="t"><span class="tz">泰国</span><b>19:00（推测）</b></span></div>
+          <p class="detail">活动已确认（2026 年 12 月 7 日确认属实）；19:00 泰时为推测时间。</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="jimmy" data-date="2026-11-27">
+        <div class="date-block"><span class="dow">周五</span><span class="dom">27</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag jimmy">🥑 Jimmy 单人</span><span class="tag type">品牌活动</span></div>
+          <h3>TOSHIBA OriginTech</h3>
+          <div class="times"><span class="t"><span class="tz">泰国</span><b>15:00</b></span><span class="t"><span class="tz">北京</span><b>16:00</b></span></div>
+          <p class="place">Siam Paragon 4 楼 Siam Next Tech，曼谷</p>
+          <p class="detail">来源为粉丝群转发的 GMMTV 档期图，原帖未直接读到；2026 年 12 月 7 日已确认属实。</p>
+        </div>
+      </article>
+
+      <article class="event family" data-who="family jimmy sea avo" data-date="2026-11-28">
+        <div class="date-block"><span class="dow">周六</span><span class="dom">28</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag family">🐶 一家三口</span><span class="tag type">运动会</span></div>
+          <h3>STARLYMPICS</h3>
+          <div class="times"><span class="t"><span class="tz">泰国</span><b>14:00</b></span><span class="t"><span class="tz">北京</span><b>15:00</b></span></div>
+          <p class="place">IMPACT Arena，曼谷</p>
+          <p class="detail">papa Jimmu 是 Lightning Cheetah 队 19 号。</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="avo" data-date="2026-11-29">
+        <div class="date-block"><span class="dow">周日</span><span class="dom">29</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag avo">🛟 窝窝单人</span><span class="tag type">直播</span></div>
+          <h3>BSC 直播</h3>
+          <div class="times"><span class="t"><span class="tz">泰国</span><b>19:00</b></span><span class="t"><span class="tz">北京</span><b>20:00</b></span></div>
+          <p class="detail">TikTok @bsc_cosmetology；时间来自粉丝群转发的 GMMTV 档期图。</p>
+        </div>
+      </article>
+
+      <article class="event drama" data-who="duo jimmy sea" data-cat="filming" data-date="2026-11-30">
+        <div class="date-block"><span class="dow">周一</span><span class="dom">30</span><span class="mon">NOV</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q18</span></div>
+          <h3>《小保护》拍戏 Q18</h3>
+          <p class="detail">推定 11/30 拍摄：官帖 12/1 泰时 12:29 发（餐桌喂饭戏剧照），按次日午间发帖的节奏推定；是否为夜戏未确认（11/29 晚 Sea 另有 Burberry 晚宴）。</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- DECEMBER -->
+    <section data-month>
+      <div class="month-head"><h2>2026 年 12 月</h2><span>December 2026</span><span class="rule"></span></div>
+
+      <article class="event drama" data-who="duo jimmy sea" data-cat="filming" data-date="2026-12-01">
+        <div class="date-block"><span class="dow">周二</span><span class="dom">1</span><span class="mon">DEC</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q19</span></div>
+          <h3>《小保护》拍戏 Q19</h3>
+          <p class="detail">12/1 拍摄，21:30 收工；当天有 Sammy 名义的食物应援；官帖 12/2 泰时 12:04 发。</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="avo" data-date="2026-12-02">
+        <div class="date-block"><span class="dow">周三</span><span class="dom">2</span><span class="mon">DEC</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag avo">🛟 窝窝单人</span><span class="tag type">线上发布</span></div>
+          <h3>DNA 新年礼盒推广 Reel</h3>
+          <p class="detail">窝窝 12 月的线上工作之一。</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="avo" data-date="2026-12-02">
+        <div class="date-block"><span class="dow">周三</span><span class="dom">2</span><span class="mon">DEC</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag avo">🛟 窝窝单人</span><span class="tag type">线上发布</span></div>
+          <h3>Babii 跳舞 Reel</h3>
+          <p class="detail">窝窝和 Babii 一起跳舞的 Reel。</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="jimmy" data-date="2026-12-03">
+        <div class="date-block"><span class="dow">周四</span><span class="dom">3</span><span class="mon">DEC</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag jimmy">🥑 Jimmy 单人</span><span class="tag type">直播</span></div>
+          <h3>SMART HEART</h3>
+          <div class="times"><span class="t"><span class="tz">泰国</span><b>20:00</b></span><span class="t"><span class="tz">北京</span><b>21:00</b></span></div>
+          <p class="detail">TikTok SmartHeart Gold Thailand 直播，Jimmy + Lunar；海报时段 19:30–21:30（泰时），19:30 可能为预热。</p>
+        </div>
+      </article>
+
+      <article class="event tentative drama" data-who="duo jimmy sea" data-cat="filming" data-date="2026-12-04" data-tentative="1">
+        <div class="date-block"><span class="dow">周五</span><span class="dom">4</span><span class="mon">DEC</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q20</span><span class="tag tent">待确认</span></div>
+          <h3>《小保护》拍戏 Q20</h3>
+          <p class="detail">日期未确认，候选 12/4：当天中午有警察剧照流出、剧组号下午有两条快拍；官帖未发，待确认后定版。</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="duo jimmy sea" data-date="2026-12-04">
+        <div class="date-block"><span class="dow">周五</span><span class="dom">4</span><span class="mon">DEC</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag type">直播</span></div>
+          <h3>NESCAFÉ</h3>
+          <div class="times"><span class="t"><span class="tz">泰国</span><b>18:30</b></span><span class="t"><span class="tz">北京</span><b>19:30</b></span></div>
+          <p class="detail">TikTok @NESCAFE.TH 直播，Jimmy、Sea 与 Leo。</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="jimmy" data-date="2026-12-05">
+        <div class="date-block"><span class="dow">周六</span><span class="dom">5</span><span class="mon">DEC</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag jimmy">🥑 Jimmy 单人</span><span class="tag type">私人活动</span></div>
+          <h3>NU FORMULA</h3>
+          <div class="times"><span class="t"><span class="tz">泰国</span><b>17:00</b></span><span class="t"><span class="tz">北京</span><b>18:00</b></span></div>
+          <p class="detail">私人活动，30 名 Top Spenders，场地不公开。</p>
+        </div>
+      </article>
+
+      <article class="event family" data-who="family jimmy sea avo" data-date="2026-12-06">
+        <div class="date-block"><span class="dow">周日</span><span class="dom">6</span><span class="mon">DEC</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag family">🐶 一家三口</span><span class="tag type">品牌活动</span></div>
+          <h3>MEDIHEAL</h3>
+          <div class="times"><span class="t"><span class="tz">泰国</span><b>19:35–20:35</b></span><span class="t"><span class="tz">北京</span><b>20:35–21:35</b></span></div>
+          <p class="place">Siam Square Block I，曼谷</p>
+          <p class="detail">MEDIHEAL PINK HOLIDAY，时间为舞台时段。</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="sea" data-date="2026-12-07">
+        <div class="date-block today"><span class="dow">周一 · 今天</span><span class="dom">7</span><span class="mon">DEC</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag sea">🌊 Sea 单人</span><span class="tag type">杂志封面</span></div>
+          <h3>men's uno HK 12月号封面</h3>
+          <div class="times"><span class="t"><span class="tz">北京</span><b>12:02 起</b></span></div>
+          <p class="detail">Sea 登上 men's uno HK 12 月号封面，北京时间 12:02 起连发 6 帖。Balenciaga 服装，摄影 Bert Sivakorn；@mensuno.asia 官方帖，首帖 <a href="https://www.instagram.com/p/DgohhgUp3fi/" target="_blank" rel="noopener">instagram.com/p/DgohhgUp3fi</a>。采访中提及 2027 年 1 月 31 日吉隆坡 Sea &amp; Avocean 见面会。</p>
+        </div>
+      </article>
+
+      <article class="event drama" data-who="duo jimmy sea" data-cat="filming" data-date="2026-12-07">
+        <div class="date-block today"><span class="dow">周一 · 今天</span><span class="dom">7</span><span class="mon">DEC</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q21</span></div>
+          <h3>《小保护》拍戏 Q21</h3>
+          <p class="detail">剧组快拍证据：粉丝转发的快拍写明「Q21 Today」（12/7，泰时 09:33，高层阳台外景机位）；官帖未发，Q 系列照片待补。</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="avo" data-date="2026-12-07" data-next-title="🛟 窝窝出场 — The Mall Lifestore Ngamwongwan" data-next-meta="12 月 7 日（周一）· 泰国时间 18:00 / 北京时间 19:00 · Dining Garden 5 楼 · 刷推 17:45（泰时）起：AVOCEAN AT THE MALL POP CUTIES · #TheMallNgamwongwanXAVOCEAN">
+        <div class="date-block today"><span class="dow">周一 · 今天</span><span class="dom">7</span><span class="mon">DEC</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag avo">🛟 窝窝单人</span><span class="tag type">商场出场</span></div>
+          <h3>AVOCEAN AT THE MALL POP CUTIES</h3>
+          <div class="times"><span class="t"><span class="tz">泰国</span><b>18:00</b></span><span class="t"><span class="tz">北京</span><b>19:00</b></span></div>
+          <p class="place">The Mall Lifestore Ngamwongwan · Dining Garden 5 楼，曼谷</p>
+          <p class="detail">刷推安排（JimmyyjpHome）：泰国时间 17:45 起，关键词 AVOCEAN AT THE MALL POP CUTIES，话题 #TheMallNgamwongwanXAVOCEAN。</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="avo" data-date="2026-12-09" data-next-title="🛟 窝窝出场 — Ocean of Wonders" data-next-meta="12 月 9 日（周三）· 泰国时间 11:00 起 / 北京时间 12:00 起 · SEA LIFE Bangkok · Siam Paragon 地下层，曼谷">
+        <div class="date-block"><span class="dow">周三</span><span class="dom">9</span><span class="mon">DEC</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag avo">🛟 窝窝单人</span><span class="tag type">品牌活动</span></div>
+          <h3>Ocean of Wonders</h3>
+          <div class="times"><span class="t"><span class="tz">泰国</span><b>11:00 起</b></span><span class="t"><span class="tz">北京</span><b>12:00 起</b></span></div>
+          <p class="place">SEA LIFE Bangkok · Siam Paragon 地下层，曼谷</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="avo" data-date="2026-12-11" data-next-title="🛟 窝窝出场 — 心斋桥快闪店来店登场 + 1:1 拍照会" data-next-meta="12 月 11 日（周五）· 日本时间 14:00–15:00 / 北京时间 13:00–14:00 · Organic Building 快闪店，心斋桥，大阪">
+        <div class="date-block"><span class="dow">周五</span><span class="dom">11</span><span class="mon">DEC</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag avo">🛟 窝窝单人</span><span class="tag type">快闪店 · 日本</span></div>
+          <h3>心斋桥快闪店来店登场 + 1:1 拍照会</h3>
+          <div class="times"><span class="t"><span class="tz">日本</span><b>14:00–15:00</b></span><span class="t"><span class="tz">北京</span><b>13:00–14:00</b></span></div>
+          <p class="place">Organic Building 快闪店，心斋桥，大阪</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="duo jimmy sea" data-date="2026-12-12" data-next-title="🥑🌊 马德里见面会 — Madrid Fan Meeting" data-next-meta="12 月 12 日（周六）· 马德里 CET 16:30 / 北京时间 23:30 · Paul VI Foundation auditorium，马德里">
+        <div class="date-block"><span class="dow">周六</span><span class="dom">12</span><span class="mon">DEC</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag type">海外见面会</span></div>
+          <h3>马德里见面会 <span class="th">Madrid Fan Meeting</span></h3>
+          <div class="times"><span class="t"><span class="tz">马德里 CET</span><b>16:30</b></span><span class="t"><span class="tz">北京</span><b>23:30</b></span></div>
+          <p class="place">Paul VI Foundation auditorium，马德里</p>
+          <p class="detail">出行/返程日为预计（12/10–11 去、12/13–14 回）。同日上午：《小保护》首映票开售 — 泰国时间 10:00 / 北京时间 11:00，ThaiTicketMajor。</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="avo" data-date="2026-12-12">
+        <div class="date-block"><span class="dow">周六–周日</span><span class="dom">12–13</span><span class="mon">DEC</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag avo">🛟 窝窝单人</span><span class="tag type">角色博览会 · 日本</span></div>
+          <h3>Rinku Character Expo</h3>
+          <p class="place">Rinku Ice Park，大阪泉佐野</p>
+          <p class="detail">窝窝 12 月 12–13 日出场；2026 年 12 月 7 日已确认属实。</p>
+        </div>
+      </article>
+
+      <article class="event drama" data-who="duo jimmy sea" data-date="2026-12-19" data-next-title="🥑🌊 《小保护》首映 · Save the First Date" data-next-meta="12 月 19 日（周六）· 泰国时间 19:30 / 北京时间 20:30 · BHIRAJ HALL · BITEC BANGNA，曼谷 · 同晚 20:30（泰时）EP.1 开播">
+        <div class="date-block"><span class="dow">周六</span><span class="dom">19</span><span class="mon">DEC</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">首映活动</span></div>
+          <h3>《小保护》首映 · Save the First Date</h3>
+          <div class="times"><span class="t"><span class="tz">泰国</span><b>19:30</b></span><span class="t"><span class="tz">北京</span><b>20:30</b></span></div>
+          <p class="place">BHIRAJ HALL · BITEC BANGNA，曼谷</p>
+          <p class="detail">票价 890–2,500 泰铢。12 月 12 日泰国时间 10:00 起 ThaiTicketMajor 开票。同晚 EP.1 播出：泰时 20:30 GMM25 首播、泰时 21:30 OneD 回放（北京 21:30 / 22:30）。</p>
+        </div>
+      </article>
+
+      <article class="event drama" data-who="duo jimmy sea" data-date="2026-12-19">
+        <div class="date-block"><span class="dow">周六</span><span class="dom">19</span><span class="mon">DEC</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">电视剧开播</span><span class="tag sale">每周六更新</span></div>
+          <h3>《小保护》EP.1 开播 <span class="th">I Will Always Save You</span></h3>
+          <div class="times"><span class="t"><span class="tz">GMM25 首播 · 泰国</span><b>20:30</b></span><span class="t"><span class="tz">北京</span><b>21:30</b></span><span class="t"><span class="tz">OneD 回放 · 泰国</span><b>21:30</b></span><span class="t"><span class="tz">北京</span><b>22:30</b></span></div>
+          <p class="detail">首映活动 Save the First Date：同日泰时 19:30（北京 20:30），地点 BHIRAJ HALL · BITEC BANGNA，曼谷。</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="sea" data-date="2026-12-20" data-next-title="🌊 Sea 单人 — Infinity Medical Clinic 活动" data-next-meta="12 月 20 日（周日）· 泰国时间 17:00 / 北京时间 18:00 · Central Phuket Festival · Grand Hall 1 楼，普吉">
+        <div class="date-block"><span class="dow">周日</span><span class="dom">20</span><span class="mon">DEC</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag sea">🌊 Sea 单人</span><span class="tag type">品牌活动</span></div>
+          <h3>Infinity Medical Clinic 活动</h3>
+          <div class="times"><span class="t"><span class="tz">泰国</span><b>17:00</b></span><span class="t"><span class="tz">北京</span><b>18:00</b></span></div>
+          <p class="place">Central Phuket Festival · Grand Hall 1 楼，普吉</p>
+          <p class="detail">品牌海报仅列 Sea 出席。</p>
+        </div>
+      </article>
+
+      <article class="event family" data-who="family jimmy sea avo" data-date="2026-12-25" data-next-title="🥑🌊🛟 一家三口 — SF Friends Screening · 《复仇者联盟：毁灭日》" data-next-meta="12 月 25 日（周五）· 泰国时间 17:30 / 北京时间 18:30 · SF World Cinema · CentralWorld，曼谷">
+        <div class="date-block"><span class="dow">周五</span><span class="dom">25</span><span class="mon">DEC</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag family">🐶 一家三口</span><span class="tag type">观影活动</span></div>
+          <h3>SF Friends Screening · 《复仇者联盟：毁灭日》</h3>
+          <div class="times"><span class="t"><span class="tz">泰国</span><b>17:30</b></span><span class="t"><span class="tz">北京</span><b>18:30</b></span></div>
+          <p class="place">SF World Cinema · CentralWorld，曼谷</p>
+          <p class="detail">同场出席：Off、Gun、Babii 等。票价 800 泰铢（含爆米花）。开票：12 月 13 日泰国时间 13:00 7-Eleven、15:00 allticket.com。</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="duo jimmy sea" data-date="2026-12-31" data-next-title="🥑🌊 跨年 — EM District 跨年活动" data-next-meta="12 月 31 日（周四）· 泰国时间 22:00 / 北京时间 23:00 · EmQuartier · Quartier Parc MF，曼谷 · 同晚窝窝在 Siam Paragon Giggle Gang 跨年">
+        <div class="date-block"><span class="dow">周四</span><span class="dom">31</span><span class="mon">DEC</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag type">跨年</span></div>
+          <h3>EM District 跨年活动</h3>
+          <div class="times"><span class="t"><span class="tz">泰国</span><b>22:00</b></span><span class="t"><span class="tz">北京</span><b>23:00</b></span></div>
+          <p class="place">EmQuartier · Quartier Parc MF，曼谷</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="avo" data-date="2026-12-31">
+        <div class="date-block"><span class="dow">周四</span><span class="dom">31</span><span class="mon">DEC</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag avo">🛟 窝窝单人</span><span class="tag type">跨年</span></div>
+          <h3>Giggle Gang 跨年活动</h3>
+          <div class="times"><span class="t"><span class="tz">泰国</span><b>晚间</b></span></div>
+          <p class="place">Siam Paragon，曼谷</p>
+          <p class="detail">跨年夜一家三口分开两地：papa 们在 EM District，窝窝在 Siam Paragon。</p>
+        </div>
+      </article>
+
+      <div class="series drama" data-who-box="duo">
+        <h3>📺 《小保护》播出表 · 每周六 <span class="tag drama">小保护</span></h3>
+        <p>每周六播出：泰国时间 20:30（北京 21:30）GMM25 首播，泰国时间 21:30（北京 22:30）OneD 回放。2026 年 12 月 19 日开播；EP.1 首播当晚另有首映活动 Save the First Date（泰时 19:30，BHIRAJ HALL · BITEC BANGNA，曼谷）。</p>
+        <table class="ep-table">
+          <thead>
+            <tr><th scope="col">集数</th><th scope="col">日期</th><th scope="col">GMM25 首播</th><th scope="col">OneD 回放</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="epno">EP.1</td><td><b>12/19</b> 周六</td><td>泰时 <b>20:30</b> · 北京 <b>21:30</b></td><td>泰时 <b>21:30</b> · 北京 <b>22:30</b></td></tr>
+            <tr><td class="epno">EP.2</td><td><b>12/26</b> 周六</td><td>泰时 <b>20:30</b> · 北京 <b>21:30</b></td><td>泰时 <b>21:30</b> · 北京 <b>22:30</b></td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:10px">EP.3 起播出日期待官方公布（跨年档期可能调整）。频道/平台：电视台 GMM25 首播，OneD App 回放。</p>
+      </div>
+    </section>
+
+    <!-- JAN – MAR -->
+    <section data-month>
+      <div class="month-head"><h2>2027 年 1 – 3 月</h2><span>Jan – Mar 2027</span><span class="rule"></span></div>
+
+      <article class="event" data-who="sea avo" data-date="2027-01-31" data-next-title="🌊🛟 Sea & Avocean 吉隆坡见面会" data-next-meta="2027 年 1 月 31 日（周日）· Zepp Kuala Lumpur，吉隆坡 · 2026 年 9 月 28 日已开售">
+        <div class="date-block"><span class="dow">周日</span><span class="dom">31</span><span class="mon">JAN</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag sea">🌊 Sea</span><span class="tag avo">🛟 窝窝</span><span class="tag type">海外见面会</span><span class="tag sale">已开售</span></div>
+          <h3>Sea &amp; Avocean 吉隆坡见面会</h3>
+          <div class="times"><span class="t"><span class="tz">日期</span><b>2027 年 1 月 31 日</b></span></div>
+          <p class="place">Zepp Kuala Lumpur，吉隆坡</p>
+          <p class="detail">Sea 与窝窝双人见面会，2026 年 9 月 28 日已开售。men's uno HK 12 月号采访中提及。活动定得较早，2026 年 12 月 7 日用户确认保留。</p>
+        </div>
+      </article>
+
+      <article class="event" data-who="duo jimmy sea" data-date="2027-03-20" data-next-title="🥑🌊 Jimmy Sea Concert 2027" data-next-meta="2027 年 3 月 20–21 日（周六–周日）· Paragon Hall，曼谷 · 售票时间与票价待公布">
+        <div class="date-block"><span class="dow">周六–周日</span><span class="dom">20–21</span><span class="mon">MAR</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag type">演唱会 · 两天</span><span class="tag sale">售票待公布</span></div>
+          <h3>Jimmy Sea Concert 2027</h3>
+          <div class="times"><span class="t"><span class="tz">日期</span><b>2027 年 3 月 20–21 日</b></span></div>
+          <p class="place">Paragon Hall，曼谷（以 GMMTV 海报为准）</p>
+          <p class="detail">2026 年 12 月 1 日 GMMTV 官宣。售票时间与票价尚未公布，公布后由整理者更新本页。</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- BIRTHDAYS -->
+    <section data-month>
+      <div class="month-head"><h2>生日纪念</h2><span>Birthdays</span><span class="rule"></span></div>
+
+      <article class="event memorial" data-who="avo" data-nocount="1">
+        <div class="date-block"><span class="dow">周一</span><span class="dom">22</span><span class="mon">FEB</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag avo">🛟 窝窝</span><span class="tag type">纪念日 · 暂无活动公布</span></div>
+          <h3>窝窝 Avocean 生日 · 3 岁 🎂</h3>
+          <div class="times"><span class="t"><span class="tz">出生</span><b>2024 年 2 月 22 日</b></span></div>
+          <p class="detail">这是纪念日，不是行程：暂无已公布的生日活动，官宣后会转入正式行程清单。</p>
+        </div>
+      </article>
+
+      <article class="event memorial" data-who="sea" data-nocount="1">
+        <div class="date-block"><span class="dow">周二</span><span class="dom">13</span><span class="mon">APR</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag sea">🌊 Sea</span><span class="tag type">纪念日 · 暂无活动公布</span></div>
+          <h3>papa Nong Sea 生日 🎂</h3>
+          <div class="times"><span class="t"><span class="tz">出生</span><b>1999 年 4 月 13 日</b></span></div>
+          <p class="detail">这是纪念日，不是行程：2027 年 4 月 13 日满 28 岁，暂无已公布的生日活动。</p>
+        </div>
+      </article>
+
+      <article class="event memorial" data-who="jimmy" data-nocount="1">
+        <div class="date-block"><span class="dow">周六</span><span class="dom">21</span><span class="mon">AUG</span></div>
+        <div class="event-body">
+          <div class="tags"><span class="tag jimmy">🥑 Jimmy</span><span class="tag type">纪念日 · 暂无活动公布</span></div>
+          <h3>papa Jimmu 生日 🎂</h3>
+          <div class="times"><span class="t"><span class="tz">出生</span><b>1994 年 8 月 21 日</b></span></div>
+          <p class="detail">这是纪念日，不是行程：2027 年 8 月 21 日满 33 岁，暂无已公布的生日活动。</p>
+        </div>
+      </article>
+    </section>
+
+    <p class="empty-state" id="emptyState">这个筛选下暂时没有行程 🛟 换个筛选看看吧。</p>
+  </main>
+
+  <!-- CALENDAR VIEW -->
+  <div id="calView" hidden>
+    <div class="cal-card" id="calCardNov">
+      <h3>2026 年 11 月</h3>
+      <div class="cal-grid" id="calGridNov" aria-label="2026年11月日历"></div>
+      <div class="day-panel" id="dayPanelNov" hidden>
+        <div class="day-panel-head"><h4 class="day-panel-title"></h4><span class="hint">点条目跳到清单卡片</span><button type="button" class="day-panel-close" aria-label="关闭当日详情">✕</button></div>
+        <div class="day-panel-body"></div>
+      </div>
+    </div>
+    <div class="cal-card" id="calCardDec">
+      <h3>2026 年 12 月</h3>
+      <div class="cal-grid" id="calGridDec" aria-label="2026年12月日历"></div>
+      <div class="day-panel" id="dayPanelDec" hidden>
+        <div class="day-panel-head"><h4 class="day-panel-title"></h4><span class="hint">点条目跳到清单卡片</span><button type="button" class="day-panel-close" aria-label="关闭当日详情">✕</button></div>
+        <div class="day-panel-body"></div>
+      </div>
+      <div class="legend">
+        <span><span class="dot t"></span>双人</span>
+        <span><span class="dot j"></span>Jimmy</span>
+        <span><span class="dot s"></span>Sea</span>
+        <span><span class="dot a"></span>窝窝</span>
+        <span><span class="dot d"></span>红色 = 小保护（拍戏 / 播出）</span>
+        <span>紫＋蓝＋绿三点同格 = 一家三口</span>
+        <span>金色描边 = 今天（12/7）</span>
+      </div>
+      <p style="font-size:13.5px;color:var(--ink-2);margin:12px 0 0">点任意日期，下方会展开当日详情（时间、地点与备注）；点详情里的条目可跳到清单中的对应卡片。没有标记的日期暂无已公布的公开行程；标「待确认」的以清单里的说明为准。</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>信息来源：GMMTV 官方、Jimmy / Sea 官方 home 行程表、《小保护》剧组官号及各品牌官方发布；待确认条目来自粉丝转述（截至 2026 年 12 月 7 日）。</p>
+    <p>行程可能临时调整，出发前请再以官方最新通知为准。本页为粉丝整理的公开版，仅供查看，不可编辑。</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var filterBtns = document.querySelectorAll('#filters .fbtn');
+  var events = document.querySelectorAll('.event');
+  var seriesBox = document.querySelector('[data-who-box]');
+  var months = document.querySelectorAll('[data-month]');
+  var emptyState = document.getElementById('emptyState');
+  var countNote = document.getElementById('countNote');
+
+  var now = new Date();
+  var pad = function(n){ return (n<10?'0':'')+n; };
+  var todayStr = now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+
+  // mark past events and tag them 已结束
+  events.forEach(function(ev){
+    var d = ev.getAttribute('data-date');
+    if(d && d < todayStr){
+      ev.classList.add('past');
+      var tags = ev.querySelector('.tags');
+      if(tags){
+        var done = document.createElement('span');
+        done.className = 'tag done';
+        done.textContent = '已结束';
+        tags.appendChild(done);
+      }
+    }
+  });
+
+  var curFilter = 'all';
+  var curMonth = 'all';
+  var curView = 'list';
+  var monthBtns = document.querySelectorAll('#monthFilters .mbtn');
+
+  // a card's month bucket comes from its data-date; cards without one are the birthday memorials
+  function monthKeyOf(ev){
+    var d = ev.getAttribute('data-date');
+    return d ? d.slice(0, 7) : 'birthday';
+  }
+
+  function applyFilter(){
+    var f = curFilter;
+    var visible = 0;
+    events.forEach(function(ev){
+      var show;
+      if(f==='all'){ show = true; }
+      else if(f==='filming'){ show = ev.getAttribute('data-cat')==='filming'; }
+      else {
+        var who = (ev.getAttribute('data-who')||'').split(' ');
+        show = who.indexOf(f) !== -1;
+      }
+      if(show && curMonth!=='all' && monthKeyOf(ev)!==curMonth) show = false;
+      ev.hidden = !show;
+      if(show){
+        // with no month filter the birthday memorials stay out of the count (total stays 55);
+        // with a month filter active the count is that bucket's card count
+        if(curMonth==='all'){ if(!ev.hasAttribute('data-nocount')) visible++; }
+        else visible++;
+      }
+    });
+    if(seriesBox){
+      var sShow = (f==='all' || f==='duo' || f==='jimmy' || f==='sea') && (curMonth==='all' || curMonth==='2026-12');
+      seriesBox.style.display = sShow ? '' : 'none';
+    }
+    months.forEach(function(m){
+      var any = m.querySelector('.event:not([hidden])') || (seriesBox && m.contains(seriesBox) && seriesBox.style.display!=='none');
+      m.style.display = any ? '' : 'none';
+    });
+    emptyState.classList.toggle('show', visible===0);
+    countNote.textContent = '共 ' + visible + ' 条';
+  }
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      curFilter = btn.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  function setMonth(mf){
+    curMonth = mf;
+    monthBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-mfilter')===mf ? 'true' : 'false'); });
+  }
+  function jumpToCal(id){
+    var card = document.getElementById(id);
+    if(!card) return;
+    card.scrollIntoView({behavior:'smooth', block:'start'});
+    var h = card.querySelector('h3');
+    if(h){
+      h.classList.remove('hl');
+      void h.offsetWidth;
+      h.classList.add('hl');
+      setTimeout(function(){ h.classList.remove('hl'); }, 2000);
+    }
+  }
+  monthBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var mf = btn.getAttribute('data-mfilter');
+      setMonth(mf);
+      if(curView==='cal'){
+        if(mf==='2026-12'){ jumpToCal('calCardDec'); }
+        else if(mf==='2027-01' || mf==='birthday'){ setView('list'); }
+        else { jumpToCal('calCardNov'); }
+      } else {
+        applyFilter();
+      }
+    });
+  });
+  applyFilter();
+
+  // view toggle
+  var viewBtns = document.querySelectorAll('.vbtn');
+  var listView = document.getElementById('listView');
+  var calView = document.getElementById('calView');
+  function setView(v){
+    curView = v;
+    viewBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-view')===v ? 'true' : 'false'); });
+    listView.hidden = (v!=='list');
+    calView.hidden = (v!=='cal');
+    document.getElementById('filters').style.opacity = (v==='cal') ? '.45' : '1';
+    document.getElementById('filters').style.pointerEvents = (v==='cal') ? 'none' : '';
+    if(v==='list') applyFilter();
+  }
+  viewBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){ setView(btn.getAttribute('data-view')); });
+  });
+
+  // day detail panels: content is cloned from the list cards so the two never drift apart
+  var panels = {
+    '2026-11': document.getElementById('dayPanelNov'),
+    '2026-12': document.getElementById('dayPanelDec')
+  };
+  var selectedCell = null;
+  // days whose calendar mark belongs to a card dated on another day (multi-day / night shoots)
+  var alsoMap = {
+    '2026-11-17': ['.event[data-date="2026-11-18"][data-cat="filming"]'],
+    '2026-12-13': ['.event[data-date="2026-12-12"][data-who="avo"]']
+  };
+  // calendar-only entries with no card of their own (Madrid travel days, EP.2 broadcast)
+  var MADRID_CARD = '.event[data-date="2026-12-12"][data-who="duo jimmy sea"]';
+  var extrasMap = {
+    '2026-12-10': [{ targetSel: MADRID_CARD, html: '<div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag type">出行</span><span class="tag est">预计</span></div><h3>飞马德里（预计）</h3><p class="detail">马德里见面会的出行日为预计（12/10–11 去程）。点此看 12/12 马德里见面会卡片。</p>' }],
+    '2026-12-11': [{ targetSel: MADRID_CARD, html: '<div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag type">出行</span><span class="tag est">预计</span></div><h3>马德里出行（预计）</h3><p class="detail">马德里见面会的去程日为预计（12/10–11）。点此看 12/12 马德里见面会卡片。</p>' }],
+    '2026-12-13': [{ targetSel: MADRID_CARD, html: '<div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag type">出行</span><span class="tag est">预计</span></div><h3>马德里返程（预计）</h3><p class="detail">马德里见面会的返程日为预计（12/13–14）。点此看 12/12 马德里见面会卡片。</p>' }],
+    '2026-12-14': [{ targetSel: MADRID_CARD, html: '<div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag type">出行</span><span class="tag est">预计</span></div><h3>马德里返程（预计）</h3><p class="detail">马德里见面会的返程日为预计（12/13–14）。点此看 12/12 马德里见面会卡片。</p>' }],
+    '2026-12-26': [{ targetSel: '[data-who-box]', html: '<div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">电视剧播出</span></div><h3>《小保护》EP.2 播出</h3><div class="times"><span class="t"><span class="tz">GMM25 首播 · 泰国</span><b>20:30</b></span><span class="t"><span class="tz">北京</span><b>21:30</b></span><span class="t"><span class="tz">OneD 回放 · 泰国</span><b>21:30</b></span><span class="t"><span class="tz">北京</span><b>22:30</b></span></div><p class="detail">点此跳到下方《小保护》播出表。</p>' }]
+  };
+
+  function showListView(){
+    curFilter = 'all';
+    filterBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-filter')==='all' ? 'true' : 'false'); });
+    setMonth('all');
+    setView('list');
+  }
+
+  function goToTarget(el){
+    if(!el) return;
+    showListView();
+    setTimeout(function(){
+      el.scrollIntoView({behavior:'smooth', block:'center'});
+      el.classList.remove('flash');
+      void el.offsetWidth;
+      el.classList.add('flash');
+      setTimeout(function(){ el.classList.remove('flash'); }, 3200);
+    }, 40);
+  }
+
+  var DOWS = ['周日','周一','周二','周三','周四','周五','周六'];
+  function openDay(dateStr, panel){
+    if(!panel) return;
+    var parts = dateStr.split('-');
+    var y = +parts[0], m = +parts[1], d = +parts[2];
+    var title = panel.querySelector('.day-panel-title');
+    title.textContent = m + ' 月 ' + d + ' 日 · ' + DOWS[new Date(y, m-1, d).getDay()] + (dateStr===todayStr ? ' · 今天' : '');
+    var body = panel.querySelector('.day-panel-body');
+    body.innerHTML = '';
+    var items = [];
+    document.querySelectorAll('.event[data-date="'+dateStr+'"]').forEach(function(e){ items.push({card:e}); });
+    (alsoMap[dateStr]||[]).forEach(function(sel){
+      document.querySelectorAll(sel).forEach(function(e){ items.push({card:e}); });
+    });
+    (extrasMap[dateStr]||[]).forEach(function(x){ items.push(x); });
+    if(!items.length){
+      var p = document.createElement('p');
+      p.className = 'day-none';
+      p.textContent = '无公开行程 — 这天暂无已公布的公开活动。';
+      body.appendChild(p);
+    } else {
+      items.forEach(function(it){
+        var item = document.createElement('div');
+        item.className = 'day-item';
+        item.setAttribute('role', 'button');
+        item.setAttribute('tabindex', '0');
+        if(it.card){
+          item.innerHTML = it.card.querySelector('.event-body').innerHTML;
+        } else {
+          item.innerHTML = it.html;
+        }
+        var target = it.card || document.querySelector(it.targetSel);
+        var go = function(ev){
+          if(ev.target.closest && ev.target.closest('a')) return;
+          goToTarget(target);
+        };
+        item.addEventListener('click', go);
+        item.addEventListener('keydown', function(ev){
+          if(ev.key==='Enter' || ev.key===' '){ ev.preventDefault(); go(ev); }
+        });
+        body.appendChild(item);
+      });
+    }
+    panel.hidden = false;
+  }
+
+  document.querySelectorAll('.day-panel-close').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var panel = btn.closest('.day-panel');
+      if(panel) panel.hidden = true;
+      if(selectedCell){ selectedCell.classList.remove('selected'); selectedCell = null; }
+    });
+  });
+
+  // calendars: weeks start Monday
+  function buildCal(gridId, offset, days, data, todayDay, ym){
+    var grid = document.getElementById(gridId);
+    if(!grid) return;
+    var dows = ['一','二','三','四','五','六','日'];
+    dows.forEach(function(d){
+      var el = document.createElement('div'); el.className='cal-dow'; el.textContent='周'+d; grid.appendChild(el);
+    });
+    for(var e=0;e<offset;e++){ var em=document.createElement('div'); em.className='cal-cell empty'; grid.appendChild(em); }
+    for(var day=1; day<=days; day++){
+      var cell = document.createElement('div'); cell.className='cal-cell clickable';
+      if(day===todayDay) cell.className += ' today';
+      var info = data[day];
+      var html = '<span class="num">'+day+'</span>';
+      if(info){
+        html += '<span class="dots">' + info.dots.map(function(d){return '<span class="dot '+d+'"></span>';}).join('') + '</span>';
+        html += '<span class="mini">'+info.label+'</span>';
+      }
+      cell.innerHTML = html;
+      var dateStr = ym + '-' + pad(day);
+      cell.setAttribute('role', 'button');
+      cell.setAttribute('tabindex', '0');
+      cell.setAttribute('data-date', dateStr);
+      cell.setAttribute('aria-label', (+ym.split('-')[1]) + ' 月 ' + day + ' 日，查看当日详情');
+      (function(c, ds){
+        var open = function(){
+          if(selectedCell) selectedCell.classList.remove('selected');
+          selectedCell = c;
+          c.classList.add('selected');
+          openDay(ds, panels[ym]);
+        };
+        c.addEventListener('click', open);
+        c.addEventListener('keydown', function(ev){
+          if(ev.key==='Enter' || ev.key===' '){ ev.preventDefault(); open(); }
+        });
+      })(cell, dateStr);
+      grid.appendChild(cell);
+    }
+  }
+  // Nov 1 2026 = Sunday -> 6 empty cells; Dec 1 2026 = Tuesday -> 1 empty cell
+  buildCal('calGridNov', 6, 30, {
+    1:{dots:['s'], label:'Sea 私人活动'},
+    2:{dots:['d'], label:'拍戏 Q10'},
+    3:{dots:['j','s','a'], label:'GMMTVNEXT'},
+    4:{dots:['s','d'], label:'Anker · 拍戏 Q11'},
+    6:{dots:['s'], label:'飞马来西亚'},
+    7:{dots:['j','s'], label:'Biore · 马来西亚快闪'},
+    8:{dots:['s'], label:'马来西亚回程'},
+    9:{dots:['d'], label:'录歌 + 练打戏'},
+    10:{dots:['d'], label:'拍戏 Q12'},
+    11:{dots:['s'], label:'欧莱雅直播'},
+    12:{dots:['j'], label:"CIBIO'2"},
+    15:{dots:['j','s','a'], label:'D-nee'},
+    16:{dots:['d'], label:'拍戏 Q13'},
+    17:{dots:['d'], label:'Q14 夜戏开始'},
+    18:{dots:['a','d'], label:'Adman · Q14 夜戏'},
+    19:{dots:['j'], label:'KONVY 直播'},
+    20:{dots:['s','t'], label:'美宝莲直播 · 飞首尔'},
+    21:{dots:['t','a'], label:'首尔见面会 · 埼玉峰会'},
+    22:{dots:['a','t'], label:'埼玉峰会 · 首尔回程'},
+    23:{dots:['d'], label:'拍戏 Q15'},
+    24:{dots:['d'], label:'拍戏 Q16'},
+    25:{dots:['d'], label:'拍戏 Q17'},
+    26:{dots:['j','s','a'], label:'oneD Party'},
+    27:{dots:['j'], label:'TOSHIBA'},
+    28:{dots:['j','s','a'], label:'STARLYMPICS'},
+    29:{dots:['a'], label:'BSC 直播'},
+    30:{dots:['d'], label:'拍戏 Q18（推定）'}
+  }, 0, '2026-11');
+  buildCal('calGridDec', 1, 31, {
+    1:{dots:['d'], label:'拍戏 Q19'},
+    2:{dots:['a'], label:'窝窝 Reel ×2'},
+    3:{dots:['j'], label:'SMART HEART 直播'},
+    4:{dots:['t','d'], label:'NESCAFÉ · Q20（待确认）'},
+    5:{dots:['j'], label:'NU FORMULA'},
+    6:{dots:['j','s','a'], label:'MEDIHEAL'},
+    7:{dots:['s','a','d'], label:'uno 封面 · 窝窝 The Mall · 拍戏 Q21'},
+    9:{dots:['a'], label:'窝窝 SEA LIFE'},
+    10:{dots:['t'], label:'飞马德里（预计）'},
+    11:{dots:['a','t'], label:'窝窝大阪 · 出行（预计）'},
+    12:{dots:['t','a'], label:'马德里 · Rinku'},
+    13:{dots:['a','t'], label:'Rinku · 返程（预计）'},
+    14:{dots:['t'], label:'马德里返程（预计）'},
+    19:{dots:['d'], label:'小保护首映+开播'},
+    20:{dots:['s'], label:'Sea 普吉'},
+    25:{dots:['j','s','a'], label:'SF 观影'},
+    26:{dots:['d'], label:'小保护 EP.2'},
+    31:{dots:['t','a'], label:'跨年两地'}
+  }, 7, '2026-12');
+
+  // next-up banner: pick the soonest confirmed event on/after today (visitor's local date)
+  (function(){
+    var titleEl = document.getElementById('nextTitle');
+    var metaEl = document.getElementById('nextMeta');
+    if(!titleEl || !metaEl) return;
+    var dated = document.querySelectorAll('.event[data-date]');
+    var next = null;
+    dated.forEach(function(ev){
+      if(!next && !ev.hasAttribute('data-tentative') && ev.getAttribute('data-date') >= todayStr) next = ev;
+    });
+    if(next){
+      var t = next.getAttribute('data-next-title');
+      var m = next.getAttribute('data-next-meta');
+      if(t) titleEl.textContent = t;
+      if(m) metaEl.textContent = (next.getAttribute('data-date') === todayStr ? '今天 · ' : '') + m;
+    } else {
+      titleEl.textContent = '本页行程已全部结束';
+      metaEl.textContent = '新的公开行程官宣后会更新到本页。';
+    }
+  })();
+})();
+</script>
+</body>
+</html>
