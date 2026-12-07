@@ -223,9 +223,9 @@
   .cal-cell.empty{background:transparent}
   .cal-cell .num{font-weight:700;font-size:13.5px}
   .cal-cell.today{outline:2px solid var(--gold);outline-offset:-2px}
-  .cal-cell .dots{display:flex;gap:3px;margin-top:3px;flex-wrap:wrap;align-items:center}
+  .cal-cell .dots{display:flex;gap:2px;margin-top:3px;flex-wrap:wrap;align-items:center}
   .dot{width:8px;height:8px;border-radius:50%}
-  .dot.j{background:var(--jimmy)} .dot.s{background:var(--sea)} .dot.a{background:var(--avo)} .dot.t{background:var(--ink)} .dot.d{background:var(--drama-solid)}
+  .dot.a{background:var(--avo)} .dot.t{background:var(--ink)} .dot.d{background:var(--drama-solid)}
   .emoji-mark{font-size:11px;line-height:1}
   .cal-cell .mini{font-size:10.5px;line-height:1.35;color:var(--ink-2);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .cal-cell.clickable{cursor:pointer}
@@ -350,8 +350,8 @@
   <div class="controls" role="group" aria-label="筛选与视图">
     <div class="filter-row" id="filters">
       <button class="fbtn" data-filter="all" aria-pressed="true">全部</button>
-      <button class="fbtn" data-filter="family" aria-pressed="false">🐶 一家三口</button>
-      <button class="fbtn" data-filter="duo" aria-pressed="false">🥑🌊 双人</button>
+      <button class="fbtn" data-filter="family" aria-pressed="false">🥑🌊🐶 一家三口</button>
+      <button class="fbtn" data-filter="duo" aria-pressed="false">🤍 双人</button>
       <button class="fbtn" data-filter="jimmy" aria-pressed="false">🥑 Jimmy</button>
       <button class="fbtn" data-filter="sea" aria-pressed="false">🌊 Sea</button>
       <button class="fbtn" data-filter="avo" aria-pressed="false">🐶 窝窝</button>
@@ -389,7 +389,7 @@
       <article class="event drama" data-who="duo jimmy sea" data-cat="filming" data-date="2026-11-02">
         <div class="date-block"><span class="dow">周一</span><span class="dom">2</span><span class="mon">NOV</span></div>
         <div class="event-body">
-          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q10</span></div>
+          <div class="tags"><span class="tag duo">🤍 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q10</span></div>
           <h3>《小保护》拍戏 Q10</h3>
           <p class="detail">拍摄日，当天片场有食物应援。</p>
         </div>
@@ -398,7 +398,7 @@
       <article class="event family" data-who="family jimmy sea avo" data-date="2026-11-03">
         <div class="date-block"><span class="dow">周二</span><span class="dom">3</span><span class="mon">NOV</span></div>
         <div class="event-body">
-          <div class="tags"><span class="tag family">🐶 一家三口</span><span class="tag type">发布会</span></div>
+          <div class="tags"><span class="tag family">🥑🌊🐶 一家三口</span><span class="tag type">发布会</span></div>
           <h3>GMMTVNEXT</h3>
           <div class="times"><span class="t"><span class="tz">泰国</span><b>16:00</b></span><span class="t"><span class="tz">北京</span><b>17:00</b></span></div>
           <p class="place">Union Hall 6F · Union Mall，曼谷</p>
@@ -418,7 +418,7 @@
       <article class="event drama" data-who="duo jimmy sea" data-cat="filming" data-date="2026-11-04">
         <div class="date-block"><span class="dow">周三</span><span class="dom">4</span><span class="mon">NOV</span></div>
         <div class="event-body">
-          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q11</span></div>
+          <div class="tags"><span class="tag duo">🤍 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q11</span></div>
           <h3>《小保护》拍戏 Q11</h3>
           <p class="detail">官号发布 Q11 片场帖，当天片场有食物应援；Sea 当天下午另有 Anker 活动。</p>
         </div>
@@ -466,7 +466,7 @@
       <article class="event drama" data-who="duo jimmy sea" data-cat="filming" data-date="2026-11-09">
         <div class="date-block"><span class="dow">周一</span><span class="dom">9</span><span class="mon">NOV</span></div>
         <div class="event-body">
-          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · 无 Q 号</span></div>
+          <div class="tags"><span class="tag duo">🤍 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · 无 Q 号</span></div>
           <h3>《小保护》录歌 + 练打戏</h3>
           <p class="detail">官号发帖：上午录歌，下午练打戏；这一天没有 Q 号。</p>
         </div>
@@ -475,7 +475,7 @@
       <article class="event drama" data-who="duo jimmy sea" data-cat="filming" data-date="2026-11-10">
         <div class="date-block"><span class="dow">周二</span><span class="dom">10</span><span class="mon">NOV</span></div>
         <div class="event-body">
-          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q12</span></div>
+          <div class="tags"><span class="tag duo">🤍 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q12</span></div>
           <h3>《小保护》拍戏 Q12</h3>
           <p class="detail">官号发布 Q12 片场帖。</p>
         </div>
@@ -515,7 +515,7 @@
       <article class="event family" data-who="family jimmy sea avo" data-date="2026-11-15">
         <div class="date-block"><span class="dow">周日</span><span class="dom">15</span><span class="mon">NOV</span></div>
         <div class="event-body">
-          <div class="tags"><span class="tag family">🐶 一家三口</span><span class="tag type">品牌活动</span></div>
+          <div class="tags"><span class="tag family">🥑🌊🐶 一家三口</span><span class="tag type">品牌活动</span></div>
           <h3>D-nee</h3>
           <div class="times"><span class="t"><span class="tz">泰国</span><b>16:00</b></span><span class="t"><span class="tz">北京</span><b>17:00</b></span></div>
           <p class="place">Lotus's Rattanathibet，曼谷近郊</p>
@@ -525,7 +525,7 @@
       <article class="event drama" data-who="duo jimmy sea" data-cat="filming" data-date="2026-11-16">
         <div class="date-block"><span class="dow">周一</span><span class="dom">16</span><span class="mon">NOV</span></div>
         <div class="event-body">
-          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q13</span></div>
+          <div class="tags"><span class="tag duo">🤍 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q13</span></div>
           <h3>《小保护》拍戏 Q13</h3>
           <p class="detail">官号发布 Q13 片场帖。</p>
         </div>
@@ -534,7 +534,7 @@
       <article class="event drama" data-who="duo jimmy sea" data-cat="filming" data-date="2026-11-18">
         <div class="date-block"><span class="dow">周二夜–周三</span><span class="dom">17–18</span><span class="mon">NOV</span></div>
         <div class="event-body">
-          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q14 夜戏</span></div>
+          <div class="tags"><span class="tag duo">🤍 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q14 夜戏</span></div>
           <h3>《小保护》拍戏 Q14</h3>
           <p class="detail">夜戏：11 月 17 日晚拍到 18 日凌晨。</p>
         </div>
@@ -583,7 +583,7 @@
       <article class="event" data-who="duo jimmy sea" data-date="2026-11-20">
         <div class="date-block"><span class="dow">周五</span><span class="dom">20</span><span class="mon">NOV</span></div>
         <div class="event-body">
-          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag type">出行</span><span class="tag est">预计</span></div>
+          <div class="tags"><span class="tag duo">🤍 双人</span><span class="tag type">出行</span><span class="tag est">预计</span></div>
           <h3>飞首尔</h3>
           <p class="detail">GMMTV 官方发布出发帖，两人当天下午飞往首尔。</p>
         </div>
@@ -592,7 +592,7 @@
       <article class="event" data-who="duo jimmy sea" data-date="2026-11-21">
         <div class="date-block"><span class="dow">周六</span><span class="dom">21</span><span class="mon">NOV</span></div>
         <div class="event-body">
-          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag type">海外见面会</span></div>
+          <div class="tags"><span class="tag duo">🤍 双人</span><span class="tag type">海外见面会</span></div>
           <h3>首尔粉丝见面会</h3>
           <div class="times"><span class="t"><span class="tz">韩国</span><b>15:00</b></span><span class="t"><span class="tz">北京</span><b>14:00</b></span></div>
           <p class="place">Xscala，首尔</p>
@@ -623,7 +623,7 @@
       <article class="event" data-who="duo jimmy sea" data-date="2026-11-22">
         <div class="date-block"><span class="dow">周日</span><span class="dom">22</span><span class="mon">NOV</span></div>
         <div class="event-body">
-          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag type">出行</span><span class="tag est">预计</span></div>
+          <div class="tags"><span class="tag duo">🤍 双人</span><span class="tag type">出行</span><span class="tag est">预计</span></div>
           <h3>首尔回程</h3>
           <p class="detail">粉丝口径今早回曼谷，航班未官宣；2026 年 12 月 7 日已确认属实。</p>
         </div>
@@ -632,7 +632,7 @@
       <article class="event drama" data-who="duo jimmy sea" data-cat="filming" data-date="2026-11-23">
         <div class="date-block"><span class="dow">周一</span><span class="dom">23</span><span class="mon">NOV</span></div>
         <div class="event-body">
-          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q15</span></div>
+          <div class="tags"><span class="tag duo">🤍 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q15</span></div>
           <h3>《小保护》拍戏 Q15</h3>
           <p class="detail">当天片场图为曼谷河景。</p>
         </div>
@@ -641,7 +641,7 @@
       <article class="event drama" data-who="duo jimmy sea" data-cat="filming" data-date="2026-11-24">
         <div class="date-block"><span class="dow">周二</span><span class="dom">24</span><span class="mon">NOV</span></div>
         <div class="event-body">
-          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q16</span></div>
+          <div class="tags"><span class="tag duo">🤍 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q16</span></div>
           <h3>《小保护》拍戏 Q16</h3>
         </div>
       </article>
@@ -649,7 +649,7 @@
       <article class="event drama" data-who="duo jimmy sea" data-cat="filming" data-date="2026-11-25">
         <div class="date-block"><span class="dow">周三</span><span class="dom">25</span><span class="mon">NOV</span></div>
         <div class="event-body">
-          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q17</span></div>
+          <div class="tags"><span class="tag duo">🤍 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q17</span></div>
           <h3>《小保护》拍戏 Q17</h3>
         </div>
       </article>
@@ -657,7 +657,7 @@
       <article class="event family" data-who="family jimmy sea avo" data-date="2026-11-26">
         <div class="date-block"><span class="dow">周四</span><span class="dom">26</span><span class="mon">NOV</span></div>
         <div class="event-body">
-          <div class="tags"><span class="tag family">🐶 一家三口</span><span class="tag type">直播派对</span></div>
+          <div class="tags"><span class="tag family">🥑🌊🐶 一家三口</span><span class="tag type">直播派对</span></div>
           <h3>oneD Exclusive LIVE &amp; FAMILY PARTY</h3>
           <div class="times"><span class="t"><span class="tz">泰国</span><b>19:00（推测）</b></span></div>
           <p class="detail">活动已确认（2026 年 12 月 7 日确认属实）；19:00 泰时为推测时间。</p>
@@ -688,7 +688,7 @@
       <article class="event family" data-who="family jimmy sea avo" data-date="2026-11-28">
         <div class="date-block"><span class="dow">周六</span><span class="dom">28</span><span class="mon">NOV</span></div>
         <div class="event-body">
-          <div class="tags"><span class="tag family">🐶 一家三口</span><span class="tag type">运动会</span></div>
+          <div class="tags"><span class="tag family">🥑🌊🐶 一家三口</span><span class="tag type">运动会</span></div>
           <h3>STARLYMPICS</h3>
           <div class="times"><span class="t"><span class="tz">泰国</span><b>14:00</b></span><span class="t"><span class="tz">北京</span><b>15:00</b></span></div>
           <p class="place">IMPACT Arena，曼谷</p>
@@ -709,7 +709,7 @@
       <article class="event drama" data-who="duo jimmy sea" data-cat="filming" data-date="2026-11-30">
         <div class="date-block"><span class="dow">周一</span><span class="dom">30</span><span class="mon">NOV</span></div>
         <div class="event-body">
-          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q18</span></div>
+          <div class="tags"><span class="tag duo">🤍 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q18</span></div>
           <h3>《小保护》拍戏 Q18</h3>
           <p class="detail">11/30 拍摄：官帖 12/1 泰时 12:29 发（餐桌喂饭戏剧照）；次日午间发帖节奏 + 12/1 剧组快拍锚点 + 11/26–29 行程排除，证据强支持。是否为夜戏未确认（11/29 晚 Sea 另有 Burberry 晚宴）。</p>
         </div>
@@ -723,7 +723,7 @@
       <article class="event drama" data-who="duo jimmy sea" data-cat="filming" data-date="2026-12-01">
         <div class="date-block"><span class="dow">周二</span><span class="dom">1</span><span class="mon">DEC</span></div>
         <div class="event-body">
-          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q19</span></div>
+          <div class="tags"><span class="tag duo">🤍 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q19</span></div>
           <h3>《小保护》拍戏 Q19</h3>
           <p class="detail">12/1 拍摄，21:30 收工；当天有 Sammy 名义的食物应援；官帖 12/2 泰时 12:04 发。</p>
         </div>
@@ -760,7 +760,7 @@
       <article class="event tentative drama" data-who="duo jimmy sea" data-cat="filming" data-date="2026-12-04" data-tentative="1">
         <div class="date-block"><span class="dow">周五</span><span class="dom">4</span><span class="mon">DEC</span></div>
         <div class="event-body">
-          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q20</span><span class="tag tent">待确认</span></div>
+          <div class="tags"><span class="tag duo">🤍 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q20</span><span class="tag tent">待确认</span></div>
           <h3>《小保护》拍戏 Q20</h3>
           <p class="detail">日期未确认，候选 12/4：当天泰时 20:12 有警察剧照流出、剧组号下午有两条快拍；官帖未发，待确认后定版。</p>
         </div>
@@ -769,7 +769,7 @@
       <article class="event" data-who="duo jimmy sea" data-date="2026-12-04">
         <div class="date-block"><span class="dow">周五</span><span class="dom">4</span><span class="mon">DEC</span></div>
         <div class="event-body">
-          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag type">直播</span></div>
+          <div class="tags"><span class="tag duo">🤍 双人</span><span class="tag type">直播</span></div>
           <h3>NESCAFÉ</h3>
           <div class="times"><span class="t"><span class="tz">泰国</span><b>18:30</b></span><span class="t"><span class="tz">北京</span><b>19:30</b></span></div>
           <p class="detail">TikTok @NESCAFE.TH 直播，Jimmy、Sea 与 Leo。</p>
@@ -789,7 +789,7 @@
       <article class="event family" data-who="family jimmy sea avo" data-date="2026-12-06">
         <div class="date-block"><span class="dow">周日</span><span class="dom">6</span><span class="mon">DEC</span></div>
         <div class="event-body">
-          <div class="tags"><span class="tag family">🐶 一家三口</span><span class="tag type">品牌活动</span></div>
+          <div class="tags"><span class="tag family">🥑🌊🐶 一家三口</span><span class="tag type">品牌活动</span></div>
           <h3>MEDIHEAL</h3>
           <div class="times"><span class="t"><span class="tz">泰国</span><b>19:35–20:35</b></span><span class="t"><span class="tz">北京</span><b>20:35–21:35</b></span></div>
           <p class="place">Siam Square Block I，曼谷</p>
@@ -810,7 +810,7 @@
       <article class="event drama" data-who="duo jimmy sea" data-cat="filming" data-date="2026-12-07">
         <div class="date-block today"><span class="dow">周一 · 今天</span><span class="dom">7</span><span class="mon">DEC</span></div>
         <div class="event-body">
-          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q21</span></div>
+          <div class="tags"><span class="tag duo">🤍 双人</span><span class="tag drama">小保护</span><span class="tag type">🎬 拍戏 · Q21</span></div>
           <h3>《小保护》拍戏 Q21</h3>
           <p class="detail">剧组快拍证据：粉丝转发的快拍写明「Q21 Today」（12/7，泰时 09:33，高层阳台外景机位）；官帖未发，Q 系列照片待补。</p>
         </div>
@@ -848,10 +848,10 @@
         </div>
       </article>
 
-      <article class="event" data-who="duo jimmy sea" data-date="2026-12-12" data-next-title="🥑🌊 White Christmas 2026: Jimmy Sea Madrid Fan Meeting" data-next-meta="12 月 12 日（周六）· 马德里 CET 16:30 / 北京时间 23:30 · Paul VI Foundation auditorium，马德里">
+      <article class="event" data-who="duo jimmy sea" data-date="2026-12-12" data-next-title="🤍 White Christmas 2026: Jimmy Sea Madrid Fan Meeting" data-next-meta="12 月 12 日（周六）· 马德里 CET 16:30 / 北京时间 23:30 · Paul VI Foundation auditorium，马德里">
         <div class="date-block"><span class="dow">周六</span><span class="dom">12</span><span class="mon">DEC</span></div>
         <div class="event-body">
-          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag type">海外见面会</span></div>
+          <div class="tags"><span class="tag duo">🤍 双人</span><span class="tag type">海外见面会</span></div>
           <h3>White Christmas 2026: Jimmy Sea Madrid Fan Meeting</h3>
           <div class="times"><span class="t"><span class="tz">马德里 CET</span><b>16:30</b></span><span class="t"><span class="tz">北京</span><b>23:30</b></span></div>
           <p class="place">Paul VI Foundation auditorium，马德里</p>
@@ -870,10 +870,10 @@
         </div>
       </article>
 
-      <article class="event drama" data-who="duo jimmy sea" data-date="2026-12-19" data-next-title="🥑🌊 《小保护》首映 · Save the First Date" data-next-meta="12 月 19 日（周六）· 泰国时间 19:30 / 北京时间 20:30 · BHIRAJ HALL · BITEC BANGNA，曼谷 · 同晚 20:30（泰时）EP.1 开播">
+      <article class="event drama" data-who="duo jimmy sea" data-date="2026-12-19" data-next-title="🤍 《小保护》首映 · Save the First Date" data-next-meta="12 月 19 日（周六）· 泰国时间 19:30 / 北京时间 20:30 · BHIRAJ HALL · BITEC BANGNA，曼谷 · 同晚 20:30（泰时）EP.1 开播">
         <div class="date-block"><span class="dow">周六</span><span class="dom">19</span><span class="mon">DEC</span></div>
         <div class="event-body">
-          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">🎟️ 首映活动</span></div>
+          <div class="tags"><span class="tag duo">🤍 双人</span><span class="tag drama">小保护</span><span class="tag type">🎟️ 首映活动</span></div>
           <h3>《小保护》首映 · Save the First Date</h3>
           <div class="times"><span class="t"><span class="tz">泰国</span><b>19:30</b></span><span class="t"><span class="tz">北京</span><b>20:30</b></span></div>
           <p class="place">BHIRAJ HALL · BITEC BANGNA，曼谷</p>
@@ -884,7 +884,7 @@
       <article class="event drama" data-who="duo jimmy sea" data-date="2026-12-19">
         <div class="date-block"><span class="dow">周六</span><span class="dom">19</span><span class="mon">DEC</span></div>
         <div class="event-body">
-          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">📺 播出</span><span class="tag sale">每周六更新</span></div>
+          <div class="tags"><span class="tag duo">🤍 双人</span><span class="tag drama">小保护</span><span class="tag type">📺 播出</span><span class="tag sale">每周六更新</span></div>
           <h3>《小保护》EP.1 开播 <span class="th">I Will Always Save You</span></h3>
           <div class="times"><span class="t"><span class="tz">GMM25 首播 · 泰国</span><b>20:30</b></span><span class="t"><span class="tz">北京</span><b>21:30</b></span><span class="t"><span class="tz">OneD 回放 · 泰国</span><b>21:30</b></span><span class="t"><span class="tz">北京</span><b>22:30</b></span></div>
           <p class="detail">首映活动 Save the First Date：同日泰时 19:30（北京 20:30），地点 BHIRAJ HALL · BITEC BANGNA，曼谷。</p>
@@ -905,7 +905,7 @@
       <article class="event family" data-who="family jimmy sea avo" data-date="2026-12-25" data-next-title="🥑🌊🐶 一家三口 — SF Friends Screening · 《复仇者联盟：毁灭日》" data-next-meta="12 月 25 日（周五）· 泰国时间 17:30 / 北京时间 18:30 · SF World Cinema · CentralWorld，曼谷">
         <div class="date-block"><span class="dow">周五</span><span class="dom">25</span><span class="mon">DEC</span></div>
         <div class="event-body">
-          <div class="tags"><span class="tag family">🐶 一家三口</span><span class="tag type">观影活动</span></div>
+          <div class="tags"><span class="tag family">🥑🌊🐶 一家三口</span><span class="tag type">观影活动</span></div>
           <h3>SF Friends Screening · 《复仇者联盟：毁灭日》</h3>
           <div class="times"><span class="t"><span class="tz">泰国</span><b>17:30</b></span><span class="t"><span class="tz">北京</span><b>18:30</b></span></div>
           <p class="place">SF World Cinema · CentralWorld，曼谷</p>
@@ -913,20 +913,20 @@
         </div>
       </article>
 
-      <article class="event drama" data-who="duo jimmy sea" data-date="2026-12-26" data-next-title="🥑🌊 《小保护》EP.2 播出" data-next-meta="12 月 26 日（周六）· 泰国时间 20:30 GMM25 首播 / 北京时间 21:30 · 泰时 21:30 OneD 回放 / 北京 22:30">
+      <article class="event drama" data-who="duo jimmy sea" data-date="2026-12-26" data-next-title="🤍 《小保护》EP.2 播出" data-next-meta="12 月 26 日（周六）· 泰国时间 20:30 GMM25 首播 / 北京时间 21:30 · 泰时 21:30 OneD 回放 / 北京 22:30">
         <div class="date-block"><span class="dow">周六</span><span class="dom">26</span><span class="mon">DEC</span></div>
         <div class="event-body">
-          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag drama">小保护</span><span class="tag type">📺 播出</span><span class="tag sale">每周六更新</span></div>
+          <div class="tags"><span class="tag duo">🤍 双人</span><span class="tag drama">小保护</span><span class="tag type">📺 播出</span><span class="tag sale">每周六更新</span></div>
           <h3>《小保护》EP.2 播出 <span class="th">I Will Always Save You</span></h3>
           <div class="times"><span class="t"><span class="tz">GMM25 首播 · 泰国</span><b>20:30</b></span><span class="t"><span class="tz">北京</span><b>21:30</b></span><span class="t"><span class="tz">OneD 回放 · 泰国</span><b>21:30</b></span><span class="t"><span class="tz">北京</span><b>22:30</b></span></div>
           <p class="detail">EP.3 起播出日期待官方公布（跨年档期可能调整）。</p>
         </div>
       </article>
 
-      <article class="event" data-who="duo jimmy sea" data-date="2026-12-31" data-next-title="🥑🌊 ROAD TO EM DISTRICT BANGKOK EXTRAVAGANZA COUNTDOWN 2027" data-next-meta="12 月 31 日（周四）· 泰国时间 22:00 / 北京时间 23:00 · EmQuartier · Quartier Parc MF，曼谷 · 同晚窝窝在 Siam Paragon Giggle Gang 跨年">
+      <article class="event" data-who="duo jimmy sea" data-date="2026-12-31" data-next-title="🤍 ROAD TO EM DISTRICT BANGKOK EXTRAVAGANZA COUNTDOWN 2027" data-next-meta="12 月 31 日（周四）· 泰国时间 22:00 / 北京时间 23:00 · EmQuartier · Quartier Parc MF，曼谷 · 同晚窝窝在 Siam Paragon Giggle Gang 跨年">
         <div class="date-block"><span class="dow">周四</span><span class="dom">31</span><span class="mon">DEC</span></div>
         <div class="event-body">
-          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag type">跨年</span></div>
+          <div class="tags"><span class="tag duo">🤍 双人</span><span class="tag type">跨年</span></div>
           <h3>ROAD TO EM DISTRICT BANGKOK EXTRAVAGANZA COUNTDOWN 2027</h3>
           <div class="times"><span class="t"><span class="tz">泰国</span><b>22:00</b></span><span class="t"><span class="tz">北京</span><b>23:00</b></span></div>
           <p class="place">EmQuartier · Quartier Parc MF，曼谷</p>
@@ -976,10 +976,10 @@
         </div>
       </article>
 
-      <article class="event" data-who="duo jimmy sea" data-date="2027-03-20" data-next-title="🥑🌊 Jimmy Sea Concert 2027" data-next-meta="2027 年 3 月 20–21 日（周六–周日）· Paragon Hall，曼谷 · 售票时间与票价待公布">
+      <article class="event" data-who="duo jimmy sea" data-date="2027-03-20" data-next-title="🤍 Jimmy Sea Concert 2027" data-next-meta="2027 年 3 月 20–21 日（周六–周日）· Paragon Hall，曼谷 · 售票时间与票价待公布">
         <div class="date-block"><span class="dow">周六–周日</span><span class="dom">20–21</span><span class="mon">MAR</span></div>
         <div class="event-body">
-          <div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag type">演唱会 · 两天</span><span class="tag sale">售票待公布</span></div>
+          <div class="tags"><span class="tag duo">🤍 双人</span><span class="tag type">演唱会 · 两天</span><span class="tag sale">售票待公布</span></div>
           <h3>Jimmy Sea Concert 2027</h3>
           <div class="times"><span class="t"><span class="tz">日期</span><b>2027 年 3 月 20–21 日</b></span></div>
           <p class="place">Paragon Hall，曼谷（以 GMMTV 海报为准）</p>
@@ -1036,14 +1036,14 @@
         <div class="day-panel-body"></div>
       </div>
       <div class="legend">
-        <span><span class="dot t"></span>双人</span>
-        <span><span class="dot j"></span>Jimmy</span>
-        <span><span class="dot s"></span>Sea</span>
+        <span>🤍 双人（Jimmy + Sea 合体活动）</span>
+        <span>🥑 Jimmy</span>
+        <span>🌊 Sea</span>
         <span>🐶 窝窝</span>
         <span>🎬 拍戏</span>
         <span>📺 播出</span>
         <span>🎟️ 首映活动</span>
-        <span>紫＋蓝两点＋🐶同格 = 一家三口</span>
+        <span>🥑🌊🐶 同格 = 一家三口</span>
         <span>金色描边 = 今天（12/7）</span>
       </div>
       <p style="font-size:13.5px;color:var(--ink-2);margin:12px 0 0">点任意日期，下方会展开当日详情（时间、地点与备注）；点详情里的条目可跳到清单中的对应卡片。没有标记的日期暂无已公布的公开行程；标「待确认」的以清单里的说明为准。</p>
@@ -1056,14 +1056,14 @@
         <div class="day-panel-body"></div>
       </div>
       <div class="legend">
-        <span><span class="dot t"></span>双人</span>
-        <span><span class="dot j"></span>Jimmy</span>
-        <span><span class="dot s"></span>Sea</span>
+        <span>🤍 双人（Jimmy + Sea 合体活动）</span>
+        <span>🥑 Jimmy</span>
+        <span>🌊 Sea</span>
         <span>🐶 窝窝</span>
         <span>🎬 拍戏</span>
         <span>📺 播出</span>
         <span>🎟️ 首映活动</span>
-        <span>紫＋蓝两点＋🐶同格 = 一家三口</span>
+        <span>🥑🌊🐶 同格 = 一家三口</span>
         <span>金色描边 = 今天（12/7）</span>
       </div>
       <p style="font-size:13.5px;color:var(--ink-2);margin:12px 0 0">点任意日期，下方会展开当日详情（时间、地点与备注）；点详情里的条目可跳到清单中的对应卡片。没有标记的日期暂无已公布的公开行程；标「待确认」的以清单里的说明为准。</p>
@@ -1217,10 +1217,10 @@
   // calendar-only entries with no card of their own (Madrid travel days)
   var MADRID_CARD = '.event[data-date="2026-12-12"][data-who="duo jimmy sea"]';
   var extrasMap = {
-    '2026-12-10': [{ targetSel: MADRID_CARD, html: '<div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag type">出行</span><span class="tag est">预计</span></div><h3>飞马德里（预计）</h3><p class="detail">马德里见面会的出行日为预计（12/10–11 去程）。点此看 12/12 马德里见面会卡片。</p>' }],
-    '2026-12-11': [{ targetSel: MADRID_CARD, html: '<div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag type">出行</span><span class="tag est">预计</span></div><h3>马德里出行（预计）</h3><p class="detail">马德里见面会的去程日为预计（12/10–11）。点此看 12/12 马德里见面会卡片。</p>' }],
-    '2026-12-13': [{ targetSel: MADRID_CARD, html: '<div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag type">出行</span><span class="tag est">预计</span></div><h3>马德里返程（预计）</h3><p class="detail">马德里见面会的返程日为预计（12/13–14）。点此看 12/12 马德里见面会卡片。</p>' }],
-    '2026-12-14': [{ targetSel: MADRID_CARD, html: '<div class="tags"><span class="tag duo">🥑🌊 双人</span><span class="tag type">出行</span><span class="tag est">预计</span></div><h3>马德里返程（预计）</h3><p class="detail">马德里见面会的返程日为预计（12/13–14）。点此看 12/12 马德里见面会卡片。</p>' }]
+    '2026-12-10': [{ targetSel: MADRID_CARD, html: '<div class="tags"><span class="tag duo">🤍 双人</span><span class="tag type">出行</span><span class="tag est">预计</span></div><h3>飞马德里（预计）</h3><p class="detail">马德里见面会的出行日为预计（12/10–11 去程）。点此看 12/12 马德里见面会卡片。</p>' }],
+    '2026-12-11': [{ targetSel: MADRID_CARD, html: '<div class="tags"><span class="tag duo">🤍 双人</span><span class="tag type">出行</span><span class="tag est">预计</span></div><h3>马德里出行（预计）</h3><p class="detail">马德里见面会的去程日为预计（12/10–11）。点此看 12/12 马德里见面会卡片。</p>' }],
+    '2026-12-13': [{ targetSel: MADRID_CARD, html: '<div class="tags"><span class="tag duo">🤍 双人</span><span class="tag type">出行</span><span class="tag est">预计</span></div><h3>马德里返程（预计）</h3><p class="detail">马德里见面会的返程日为预计（12/13–14）。点此看 12/12 马德里见面会卡片。</p>' }],
+    '2026-12-14': [{ targetSel: MADRID_CARD, html: '<div class="tags"><span class="tag duo">🤍 双人</span><span class="tag type">出行</span><span class="tag est">预计</span></div><h3>马德里返程（预计）</h3><p class="detail">马德里见面会的返程日为预计（12/13–14）。点此看 12/12 马德里见面会卡片。</p>' }]
   };
 
   function showListView(){
@@ -1337,53 +1337,53 @@
   }
   // Nov 1 2026 = Sunday -> 6 empty cells; Dec 1 2026 = Tuesday -> 1 empty cell
   buildCal('calGridNov', 6, 30, {
-    1:{dots:['s'], label:'Sea 私人活动'},
+    1:{dots:['🌊'], label:'Sea 私人活动'},
     2:{dots:['🎬'], label:'拍戏 Q10'},
-    3:{dots:['j','s','🐶'], label:'GMMTVNEXT'},
-    4:{dots:['s','🎬'], label:'Anker · 拍戏 Q11'},
-    6:{dots:['s'], label:'飞马来西亚'},
-    7:{dots:['j','s','🐶'], label:'Biore · Sea+窝窝快闪'},
-    8:{dots:['s'], label:'马来西亚回程'},
+    3:{dots:['🥑','🌊','🐶'], label:'GMMTVNEXT'},
+    4:{dots:['🌊','🎬'], label:'Anker · 拍戏 Q11'},
+    6:{dots:['🌊'], label:'飞马来西亚'},
+    7:{dots:['🥑','🌊','🐶'], label:'Biore · Sea+窝窝快闪'},
+    8:{dots:['🌊'], label:'马来西亚回程'},
     9:{dots:['🎬'], label:'录歌 + 练打戏'},
     10:{dots:['🎬'], label:'拍戏 Q12'},
-    11:{dots:['s','🐶'], label:'欧莱雅直播'},
-    12:{dots:['🐶','j'], label:"House of TEA+ · CIBIO'2"},
-    15:{dots:['j','s','🐶'], label:'D-nee'},
+    11:{dots:['🌊','🐶'], label:'欧莱雅直播'},
+    12:{dots:['🐶','🥑'], label:"House of TEA+ · CIBIO'2"},
+    15:{dots:['🥑','🌊','🐶'], label:'D-nee'},
     16:{dots:['🎬'], label:'拍戏 Q13'},
     17:{dots:['🎬'], label:'Q14 夜戏开始'},
     18:{dots:['🐶','🎬'], label:'Adman · GrabFood · Q14 夜戏'},
-    19:{dots:['j'], label:'KONVY 直播'},
-    20:{dots:['s','t'], label:'美宝莲直播 · 飞首尔'},
-    21:{dots:['t','🐶'], label:'首尔见面会 · 埼玉峰会'},
-    22:{dots:['🐶','t'], label:'埼玉峰会 · 首尔回程'},
+    19:{dots:['🥑'], label:'KONVY 直播'},
+    20:{dots:['🌊','🤍'], label:'美宝莲直播 · 飞首尔'},
+    21:{dots:['🤍','🐶'], label:'首尔见面会 · 埼玉峰会'},
+    22:{dots:['🐶','🤍'], label:'埼玉峰会 · 首尔回程'},
     23:{dots:['🎬'], label:'拍戏 Q15'},
     24:{dots:['🎬'], label:'拍戏 Q16'},
     25:{dots:['🎬'], label:'拍戏 Q17'},
-    26:{dots:['j','s','🐶'], label:'oneD Party'},
-    27:{dots:['j'], label:'TOSHIBA · DNA Soy Milk'},
-    28:{dots:['j','s','🐶'], label:'STARLYMPICS'},
+    26:{dots:['🥑','🌊','🐶'], label:'oneD Party'},
+    27:{dots:['🥑'], label:'TOSHIBA · DNA Soy Milk'},
+    28:{dots:['🥑','🌊','🐶'], label:'STARLYMPICS'},
     29:{dots:['🐶'], label:'BSC 直播'},
     30:{dots:['🎬'], label:'拍戏 Q18'}
   }, 0, '2026-11');
   buildCal('calGridDec', 1, 31, {
     1:{dots:['🎬'], label:'拍戏 Q19'},
     2:{dots:['🐶'], label:'窝窝 Reel ×2'},
-    3:{dots:['j'], label:'SmartHeart 直播'},
-    4:{dots:['t','🎬'], label:'NESCAFÉ · Q20（待确认）'},
-    5:{dots:['j'], label:'NU FORMULA'},
-    6:{dots:['j','s','🐶'], label:'MEDIHEAL'},
-    7:{dots:['s','🐶','🎬'], label:'uno 封面 · 窝窝 The Mall · 拍戏 Q21'},
+    3:{dots:['🥑'], label:'SmartHeart 直播'},
+    4:{dots:['🤍','🎬'], label:'NESCAFÉ · Q20（待确认）'},
+    5:{dots:['🥑'], label:'NU FORMULA'},
+    6:{dots:['🥑','🌊','🐶'], label:'MEDIHEAL'},
+    7:{dots:['🌊','🐶','🎬'], label:'uno 封面 · 窝窝 The Mall · 拍戏 Q21'},
     9:{dots:['🐶'], label:'窝窝 SEA LIFE'},
-    10:{dots:['t'], label:'飞马德里（预计）'},
-    11:{dots:['🐶','t'], label:'窝窝大阪 · 出行（预计）'},
-    12:{dots:['t','🐶'], label:'马德里 · Rinku'},
-    13:{dots:['🐶','t'], label:'Rinku · 返程（预计）'},
-    14:{dots:['t'], label:'马德里返程（预计）'},
+    10:{dots:['🤍'], label:'飞马德里（预计）'},
+    11:{dots:['🐶','🤍'], label:'窝窝大阪 · 出行（预计）'},
+    12:{dots:['🤍','🐶'], label:'马德里 · Rinku'},
+    13:{dots:['🐶','🤍'], label:'Rinku · 返程（预计）'},
+    14:{dots:['🤍'], label:'马德里返程（预计）'},
     19:{dots:['🎟️','📺'], label:'小保护首映+EP.1开播'},
-    20:{dots:['s'], label:'Sea 普吉'},
-    25:{dots:['j','s','🐶'], label:'SF 观影'},
+    20:{dots:['🌊'], label:'Sea 普吉'},
+    25:{dots:['🥑','🌊','🐶'], label:'SF 观影'},
     26:{dots:['📺'], label:'小保护 EP.2 播出'},
-    31:{dots:['t','🐶'], label:'跨年两地'}
+    31:{dots:['🤍','🐶'], label:'跨年两地'}
   }, 7, '2026-12');
 
   // next-up banner: pick the soonest confirmed event on/after today (visitor's local date)
