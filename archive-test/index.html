@@ -1,0 +1,2873 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+<meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>JimmySea 档案 · 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light;
+        --nav-h: 52px;
+        --bg: #eff2f7;
+        --surface: #ffffff;
+        --surface-2: #e8ebf3;
+        --ink: #1c1e2e;
+        --ink-2: #5a5e78;
+        --line: #d6dae6;
+        --violet: #4f46e5;
+        --violet-soft: #e5e5fb;
+        --sea: #2563eb;
+        --sea-soft: #dfe9fd;
+        --jim: #7c3aed;
+        --jim-soft: #ede8fc;
+        --avo: #2e9e44;
+        --avo-soft: #e0f2df;
+        --coral: #e05260;
+        --air: #c22730;
+        --air-soft: #fbe7e4;
+        --gold: #8a6108;
+        --gold-soft: #faf0d7;
+        --dark-band: #10233f;
+        --dark-band-ink: #eaf1ff;
+        --map-ocean: #d9e6f7;
+        --map-land: #e9efdc;
+        --map-land-line: #9db38a;
+        --map-grid: #b9cbe4;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --bg: #0f1119;
+          --surface: #1a1d2b;
+          --surface-2: #252838;
+          --ink: #eceef7;
+          --ink-2: #a8abc0;
+          --line: #35384e;
+          --violet: #a5a3ff;
+          --violet-soft: #2a2a52;
+          --sea: #7aa8ff;
+          --sea-soft: #1d3054;
+          --jim: #b79cff;
+          --jim-soft: #2e2450;
+          --avo: #8fd07f;
+          --avo-soft: #223d1e;
+          --coral: #f0765a;
+          --air: #ff9d8a;
+          --air-soft: #472723;
+          --gold: #e3b341;
+          --gold-soft: #3d3112;
+          --dark-band: #0a1830;
+          --dark-band-ink: #eaf1ff;
+          --map-ocean: #16263f;
+          --map-land: #2c3a2e;
+          --map-land-line: #5d7a5f;
+          --map-grid: #2c4568;
+        }
+      }
+      * { box-sizing: border-box; }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 12px);
+      }
+      body {
+        margin: 0;
+        padding-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        font-size: 17px;
+        line-height: 1.65;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      h1, h2, h3, .serif { font-family: "Noto Serif SC", "Songti SC", serif; }
+      a { color: var(--sea); }
+
+      /* ---------- nav（固定在顶部，下划时始终可见） ---------- */
+      .topnav {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+        padding-top: env(safe-area-inset-top, 0px);
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 2px 14px rgb(0 0 0 / .08);
+      }
+      .topnav-inner {
+        max-width: 1080px; margin: 0 auto; padding: 0 16px;
+        height: var(--nav-h);
+        display: flex; align-items: stretch; gap: 4px;
+        overflow-x: auto; scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+      }
+      .topnav-inner::-webkit-scrollbar { display: none; }
+      .topnav .brand {
+        font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 19px;
+        white-space: nowrap; padding: 0 10px 0 0;
+        display: inline-flex; align-items: center; flex: none;
+        color: var(--ink); text-decoration: none;
+      }
+      .topnav a.navlink {
+        white-space: nowrap; padding: 0 12px; min-height: 44px; flex: none;
+        display: inline-flex; align-items: center;
+        color: var(--ink-2); text-decoration: none; font-size: 16px; font-weight: 500;
+        border-bottom: 3px solid transparent;
+      }
+      .topnav a.navlink:hover { color: var(--ink); border-bottom-color: var(--sea); }
+
+      main { max-width: 1080px; margin: 0 auto; padding: 0 16px 64px; }
+      section {
+        padding-top: 40px;
+        scroll-margin-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 12px);
+      }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+      .sec-head h2 { font-size: 30px; font-weight: 900; margin: 0; }
+      .sec-head .sec-sub { color: var(--ink-2); font-size: 15px; }
+      .sec-lede { color: var(--ink-2); max-width: 46em; margin: 4px 0 20px; }
+
+      /* ---------- hero ---------- */
+      .hero { padding-top: 26px; }
+      /* 页首左右角：左官方 logo，右水印（占位图，升级版替换 assets/a9d3df6e518ad.png 即可） */
+      .masthead {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 16px; margin-bottom: 18px;
+      }
+      .mast-logo { height: clamp(40px, 6vw, 56px); width: auto; max-width: 40%; object-fit: contain; object-position: left center; display: block; }
+      .mast-watermark { height: clamp(32px, 5.5vw, 52px); width: auto; max-width: 34%; object-fit: contain; object-position: right center; display: block; }
+      @media (prefers-color-scheme: dark) {
+        .mast-watermark { filter: invert(1); }
+      }
+      .hero h1 { font-size: clamp(32px, 7vw, 58px); font-weight: 900; margin: 0 0 4px; letter-spacing: .01em; }
+      .hero .hero-sub { font-size: 19px; color: var(--ink-2); margin: 0 0 6px; }
+      .hero .hero-note { font-size: 15px; color: var(--ink-2); margin: 0 0 24px; }
+      .beta-badge {
+        display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
+        margin: 6px 0 18px; padding: 5px 14px; min-height: 36px;
+        background: var(--avo-soft); border: 1px solid var(--avo); border-radius: 999px;
+        color: var(--ink); font-size: 14.5px; font-weight: 500; text-decoration: none;
+      }
+      .beta-badge strong { color: var(--avo); font-weight: 700; white-space: nowrap; }
+      .beta-badge:hover { border-color: var(--ink-2); }
+      .note-toggle { display: none; }
+      main p a, footer a { padding: 8px 4px; margin: -8px -4px; }
+      .stat-grid { display: grid; grid-template-columns: .82fr .98fr 1.14fr 1.14fr 1.3fr; gap: 12px; }
+      .stat {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 18px 14px 14px;
+      }
+      .stat .num { font-family: "Noto Serif SC", serif; font-size: 46px; font-weight: 900; line-height: 1; }
+      .stat .who { font-weight: 700; margin-top: 8px; }
+      .stat .detail { color: var(--ink-2); font-size: 13.5px; margin-top: 4px; }
+      .stat .who img { width: 20px; height: 20px; vertical-align: -4px; }
+      .stat.trio .num { color: #166534; }
+      @media (prefers-color-scheme: dark) { .stat.trio .num { color: #7bc98a; } }
+      .stat.duo .num { color: var(--violet); }
+      .stat.jim .num { color: var(--jim); }
+      .stat.seap .num { color: var(--sea); }
+      .stat.avo .num { color: var(--avo); }
+
+      .bday-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+      .bday {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 14px 16px; display: flex; align-items: center; gap: 14px;
+      }
+      .bday .b-emoji { line-height: 0; }
+      .bday .b-emoji img { width: 38px; height: 38px; display: block; }
+      .emoji-img { width: 30px; height: 30px; vertical-align: -7px; margin-right: 8px; }
+      .bday .b-name { font-weight: 700; }
+      .bday .b-date { color: var(--ink-2); font-size: 14px; }
+      .bday .b-count { margin-left: auto; text-align: right; }
+      .bday .b-count .n { font-family: "Noto Serif SC", serif; font-size: 26px; font-weight: 900; }
+      .bday .b-count .u { color: var(--ink-2); font-size: 13px; }
+
+      /* ---------- chart ---------- */
+      .chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px 18px 10px; margin-top: 24px; }
+      .chart-card h3 { margin: 0 0 4px; font-size: 20px; }
+      .chart-card .c-note { color: var(--ink-2); font-size: 14px; margin: 0 0 10px; }
+      .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; color: var(--ink-2); margin-bottom: 6px; }
+      .legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+      .mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+      .mini-chart { border: 1px solid var(--line); border-radius: 10px; padding: 12px 12px 6px; background: var(--surface); }
+      .mini-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+      .mini-title { font-weight: 700; font-size: 16px; }
+      .mini-max { color: var(--ink-2); font-size: 13px; white-space: nowrap; }
+      .mini-chart svg { display: block; width: 100%; height: auto; }
+      .mini-maxlabel { font-size: 12px; font-weight: 800; }
+      .lc-grid { stroke: var(--line); stroke-width: 1; }
+      .lc-axis { fill: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+      .lc-line { fill: none; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+      .lc-dot { stroke: #fff; stroke-width: 1.4; }
+      .lc-table-wrap { overflow-x: auto; margin-top: 12px; }
+      .lc-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13px; margin-top: 10px; font-variant-numeric: tabular-nums; }
+      .lc-table th, .lc-table td { border: 1px solid var(--line); padding: 4px 6px; text-align: center; white-space: nowrap; }
+      .lc-table th { background: var(--surface-2); }
+      .lc-table td:first-child, .lc-table th:first-child { text-align: left; font-weight: 700; }
+      /* ---------- CK band ---------- */
+      .ck-band {
+        background: var(--dark-band); color: var(--dark-band-ink);
+        border-radius: 14px; padding: 30px 28px; margin-top: 8px;
+      }
+      .ck-band .ck-kicker { font-size: 14px; letter-spacing: .22em; font-weight: 700; color: #9db9ff; margin: 0 0 8px; }
+      .ck-band h3 { font-size: clamp(26px, 4.5vw, 36px); margin: 0 0 10px; font-weight: 900; }
+      .ck-band p { margin: 0 0 14px; max-width: 44em; color: #cfddf7; }
+      .ck-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+      .ck-fact { border: 1px solid #2c4a73; border-radius: 10px; padding: 14px 16px; }
+      .ck-fact .f-label { font-size: 13px; color: #9db9ff; letter-spacing: .08em; }
+      .ck-fact .f-value { font-weight: 700; font-size: 18px; margin-top: 2px; }
+      .uno-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
+      .uno-grid a { display: block; border-radius: 10px; overflow: hidden; border: 1px solid #2c4a73; }
+      .uno-grid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+      .uno-grid.hl-6 { grid-template-columns: repeat(3, 1fr); }
+      .hl-fig { margin: 0; border: 1px solid #2c4a73; border-radius: 10px; overflow: hidden; background: #162c4a; }
+      .hl-fig button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+      .hl-fig img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+      .hl-fig.hl-wide img { aspect-ratio: 4 / 3; }
+      .hl-fig figcaption { padding: 8px 11px; font-size: 13.5px; line-height: 1.45; color: #cfddf7; }
+      .hl-src { font-size: 13.5px; color: #9db9ff; margin: 10px 0 0; }
+
+      /* ---------- business ---------- */
+      .endorse-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
+      .endorse {
+        border-radius: 10px; padding: 18px; border: 1px solid var(--line); background: var(--surface);
+      }
+      .endorse.gold { background: var(--gold-soft); border-color: var(--gold); }
+      .endorse .e-tag { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .06em; padding: 2px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+      .endorse.gold .e-tag { border-color: var(--gold); color: var(--gold); }
+      .endorse h3 { margin: 10px 0 4px; font-size: 23px; }
+      .endorse p { margin: 0; color: var(--ink-2); font-size: 15px; }
+      .biz-note {
+        background: var(--surface-2); border-radius: 10px; padding: 14px 18px; font-size: 15px; color: var(--ink-2); margin-bottom: 20px;
+      }
+      .biz-note strong { color: var(--ink); }
+
+      .filterbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 18px; }
+      .fbtn {
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: 8px 18px; font-size: 16px; font-weight: 500; cursor: pointer;
+        min-height: 44px; font-family: inherit;
+      }
+      .fbtn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+      .fbtn .cnt { opacity: .65; font-size: 14px; margin-left: 4px; }
+
+      .brand-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+      .brand {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px;
+      }
+      .brand .b-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .brand h3 { margin: 0; font-size: 20px; font-family: "Noto Sans SC", sans-serif; font-weight: 700; }
+      .brand .b-count { margin-left: auto; font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 20px; color: var(--ink-2); }
+      .brand ul { margin: 10px 0 0; padding: 0; list-style: none; }
+      .brand li { padding: 7px 0; border-top: 1px dashed var(--line); font-size: 15px; display: flex; gap: 10px; }
+      .brand li .d { color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .tag {
+        display: inline-block; font-size: 13px; font-weight: 700; padding: 1px 9px; border-radius: 999px; white-space: nowrap;
+      }
+      .tag.duo { background: var(--violet-soft); color: var(--violet); border: 1px solid var(--violet); }
+      .tag.jim { background: var(--jim-soft); color: var(--jim); border: 1px solid var(--jim); }
+      .tag.seap, .tag.sea { background: var(--sea-soft); color: var(--sea); border: 1px solid var(--sea); }
+      .tag.trio, .tag.avo { background: var(--avo-soft); color: var(--avo); border: 1px solid var(--avo); }
+      .tag.fashion { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold); }
+      .tag.air { background: var(--air-soft); color: var(--air); border: 1px solid var(--air); display: inline-flex; align-items: center; gap: 4px; }
+      .tag.air img { width: 15px; height: 15px; display: block; }
+      .air-ico { width: 21px; height: 21px; vertical-align: -5px; margin-right: 6px; }
+      .chip-ico { width: 12px; height: 12px; vertical-align: -2px; margin-right: 3px; }
+
+      /* ---------- timeline ---------- */
+      .tl-tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+      .tl-search {
+        flex: 1 1 220px; padding: 10px 14px; font-size: 16px; font-family: inherit;
+        border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink);
+        min-height: 44px;
+      }
+      .tl-count { color: var(--ink-2); font-size: 15px; margin: 10px 0 4px; }
+      .month-block { margin-top: 22px; }
+      .month-block h3 {
+        font-size: 21px; margin: 0 0 8px; padding-bottom: 6px; border-bottom: 2px solid var(--ink);
+        display: flex; align-items: baseline; gap: 10px;
+      }
+      .month-block h3 .m-count { font-family: "Noto Sans SC", sans-serif; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+      .entry {
+        display: grid; grid-template-columns: 86px 1fr auto; gap: 12px; align-items: baseline;
+        padding: 10px 4px; border-bottom: 1px solid var(--line);
+      }
+      .entry .e-date { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink-2); font-size: 15px; white-space: nowrap; }
+      .entry .e-title { font-weight: 500; }
+      .entry .e-detail { color: var(--ink-2); font-size: 14px; display: block; }
+      .entry .e-tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+      .tl-empty { color: var(--ink-2); padding: 24px 0; }
+
+      /* ---------- 日历视图 ---------- */
+      .tl-viewbar { display: flex; gap: 8px; align-items: center; margin: 16px 0 2px; }
+      .tl-viewlabel { color: var(--ink-2); font-size: 15px; margin-right: 2px; }
+      .fbtn[disabled] { opacity: .38; cursor: default; }
+      .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 16px 0 12px; flex-wrap: wrap; }
+      .cal-title { font-family: "Noto Serif SC", serif; font-size: 24px; font-weight: 900; }
+      .cal-count { color: var(--ink-2); font-size: 15px; margin-left: 10px; }
+      .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+      .cal-week span { text-align: center; color: var(--ink-2); font-size: 12.5px; font-weight: 700; padding: 2px 0; }
+      .cal-cell {
+        background: var(--surface-2); border: 0; border-radius: 9px;
+        min-height: 78px; padding: 5px 6px; text-align: left; cursor: pointer;
+        font-family: inherit; color: var(--ink); font-size: 13px;
+        display: flex; flex-direction: column; gap: 2px; align-items: stretch;
+      }
+      .cal-cell.empty { background: transparent; cursor: default; min-height: 0; }
+      .cal-cell .cd-row { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; }
+      .cal-cell .cd { font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+      .cal-cell .cc { font-size: 11px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .cal-cell.today { outline: 2px solid var(--gold); outline-offset: -2px; }
+      .cal-cell.sel { background: var(--ink); color: var(--bg); }
+      .cal-cell.sel .cc, .cal-cell.sel .cal-mini { color: inherit; opacity: .8; }
+      .cal-marks { display: flex; gap: 2px; flex-wrap: wrap; align-items: center; line-height: 1; }
+      .cal-mark { display: inline-flex; align-items: center; gap: 1px; font-size: 13px; line-height: 1; }
+      .cal-mark img { width: 15px; height: 15px; display: block; }
+      .cal-mini {
+        font-size: 11px; line-height: 1.35; color: var(--ink-2);
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .cal-legend { display: flex; gap: 8px 16px; flex-wrap: wrap; margin-top: 12px; font-size: 13.5px; color: var(--ink-2); }
+      .cal-legend span { display: inline-flex; align-items: center; gap: 5px; }
+      .cal-legend img { width: 17px; height: 17px; display: block; }
+      .cal-day {
+        margin-top: 14px; border: 1px solid var(--line); border-radius: 12px;
+        background: var(--surface); padding: 14px 16px 8px;
+      }
+      .cal-day h4 { font-family: "Noto Serif SC", serif; font-size: 19px; margin: 0 0 4px; }
+
+
+      /* ---------- 活动地图 ---------- */
+      .map-legend { display: flex; gap: 8px 18px; flex-wrap: wrap; margin: 0 0 14px; font-size: 14.5px; color: var(--ink-2); }
+      .map-legend span { display: inline-flex; align-items: center; gap: 5px; }
+      .map-legend img, .city-chip img, .map-entry-mark img { width: 18px; height: 18px; display: inline-block; vertical-align: -4px; }
+      .map-layout { display: block; }
+      .map-wrap { min-width: 0; }
+      .svg-map {
+        position: relative; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+        background: var(--map-ocean);
+      }
+      .svg-map > svg { display: block; width: 100%; height: auto; }
+      .map-land { fill: var(--map-land); stroke: var(--map-land-line); stroke-width: 1.6; stroke-linejoin: round; }
+      .map-grid { stroke: var(--map-grid); stroke-width: 1; stroke-dasharray: 4 5; }
+      .map-grid-label { fill: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+      .map-region { fill: var(--ink-2); font-size: 15px; font-weight: 700; letter-spacing: .35em; opacity: .75; }
+      .map-ocean-label { fill: var(--sea); font-size: 14px; font-weight: 700; letter-spacing: .3em; opacity: .65; }
+      .map-leader { stroke: var(--violet); stroke-width: 1.6; stroke-dasharray: 4 4; }
+      .map-true-dot { fill: var(--violet); stroke: #fff; stroke-width: 1.6; }
+      .map-pins { position: absolute; inset: 0; }
+      .map-pin {
+        position: absolute; width: 44px; height: 44px; min-width: 44px; min-height: 44px;
+        transform: translate(-50%, -50%); border: 0; background: transparent; padding: 0;
+        display: flex; align-items: center; justify-content: center; cursor: pointer;
+        font-family: inherit; z-index: 2; -webkit-tap-highlight-color: transparent;
+      }
+      .map-pin .pin-dot {
+        width: 30px; height: 30px; border-radius: 50%; flex: none;
+        display: flex; align-items: center; justify-content: center;
+        background: var(--violet); color: #fff; font-weight: 800; font-size: 14px;
+        border: 2px solid #fff; box-shadow: 0 2px 8px rgb(0 0 0 / .35);
+      }
+      .map-pin.pin--on .pin-dot { background: var(--coral); transform: scale(1.18); }
+      .map-pin:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; border-radius: 50%; }
+      .map-pin .pin-label {
+        position: absolute; white-space: nowrap; font-size: 13px; font-weight: 700; color: var(--ink);
+        background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px;
+        pointer-events: none;
+      }
+      .map-pin .lbl-r { left: 40px; top: 50%; transform: translateY(-50%); }
+      .map-pin .lbl-l { right: 40px; top: 50%; transform: translateY(-50%); }
+      .map-pin .lbl-b { top: 40px; left: 50%; transform: translateX(-50%); }
+      .map-pin .lbl-t { bottom: 40px; left: 50%; transform: translateX(-50%); }
+      .far-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+      .far-box {
+        position: relative; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+        background: var(--map-ocean); min-height: 118px;
+      }
+      .far-box > svg { display: block; width: 100%; height: auto; }
+      .far-title {
+        position: absolute; left: 10px; top: 8px; font-size: 13px; font-weight: 700; color: var(--ink-2);
+        letter-spacing: .12em; pointer-events: none;
+      }
+      .city-row { scroll-margin-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 12px); }
+      .city-list { columns: 2; column-gap: 14px; margin-top: 16px; }
+      .city-row { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; break-inside: avoid; margin-bottom: 10px; }
+      .city-row.map-selected { border-color: var(--coral); box-shadow: 0 0 0 2px var(--coral); }
+      .city-head {
+        width: 100%; min-height: 56px; border: 0; background: none; color: var(--ink);
+        font-family: inherit; text-align: left; cursor: pointer; padding: 10px 14px;
+        display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: center;
+      }
+      .city-num {
+        width: 28px; height: 28px; border-radius: 50%; background: var(--violet); color: #fff;
+        display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;
+      }
+      .city-row.map-selected .city-num { background: var(--coral); }
+      .city-name { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 20px; }
+      .city-total { color: var(--ink-2); font-size: 14px; margin-left: 8px; font-family: "Noto Sans SC", sans-serif; font-weight: 500; }
+      .city-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
+      .city-chip {
+        display: inline-flex; align-items: center; gap: 4px; font-size: 13.5px; font-weight: 700;
+        border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; background: var(--surface-2);
+      }
+      .city-chevron { color: var(--ink-2); font-size: 20px; line-height: 1; }
+      .city-panel { border-top: 1px solid var(--line); max-height: 460px; overflow-y: auto; overscroll-behavior: contain; padding: 6px 14px 12px; }
+      .city-panel.bangkok-panel { max-height: 540px; }
+      .map-month { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 17px; margin: 14px 0 2px; }
+      .map-entry {
+        display: grid; grid-template-columns: 58px 1fr auto; gap: 10px; align-items: baseline;
+        padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 15px;
+      }
+      .map-entry:last-child { border-bottom: 0; }
+      .map-entry-date { color: var(--ink-2); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .map-entry-title { font-weight: 600; }
+      .map-entry-detail { display: block; color: var(--ink-2); font-size: 13.5px; }
+      .map-entry-mark { white-space: nowrap; font-size: 15px; }
+      .map-note { color: var(--ink-2); font-size: 14px; margin-top: 12px; }
+      /* 真实地理底图（奶油色调；深色模式下地图卡保持浅色可读） */
+      .real-map { position: relative; border: 1px solid #d8cdb4; border-radius: 12px; overflow: hidden; background: #f3ecdc; color: #2b2b26; }
+      .real-map img.map-bg { display: block; width: 100%; height: auto; }
+      .real-map .map-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+      .map-arc { fill: none; stroke: #6d28d9; stroke-width: 2.6; opacity: .5; }
+      .map-leader-line { stroke: #7c6a4f; stroke-width: 1.7; stroke-dasharray: 5 4; opacity: .85; }
+      .inset-map .map-arc { stroke-width: 5; }
+      .inset-map .map-leader-line { stroke-width: 3.4; }
+      .real-map .map-pin .pin-dot { width: 24px; height: 24px; font-size: 12px; background: #6d28d9; }
+      .real-map .map-pin.pin-hub .pin-dot { background: #e05260; width: 32px; height: 32px; font-size: 14px; }
+      .real-map .map-pin.pin--on .pin-dot { background: #e05260; }
+      .map-label {
+        position: absolute; transform: translate(-50%, -50%); z-index: 3; cursor: pointer;
+        background: rgba(255, 253, 246, .95); border: 1px solid #d8cdb4; border-radius: 8px;
+        padding: 2px 7px; font-size: 12.5px; font-weight: 700; line-height: 1.25;
+        text-align: center; white-space: nowrap; color: #2b2b26;
+        box-shadow: 0 1px 5px rgb(90 75 40 / .22);
+      }
+      .map-label small { display: block; font-size: 10.5px; font-weight: 500; color: #6b6250; white-space: nowrap; }
+      .map-label.label--on { border-color: #e05260; background: #fff3ec; }
+      .map-attr {
+        position: absolute; right: 6px; bottom: 5px; z-index: 4; pointer-events: none;
+        font-size: 10px; color: #6b6250; background: rgba(255, 253, 246, .88);
+        padding: 1px 6px; border-radius: 4px;
+      }
+      .map-caption { color: var(--ink-2); font-size: 13.5px; margin: 8px 2px 0; }
+      .inset-grid { display: grid; grid-template-columns: minmax(260px, 340px) 1fr 1fr; gap: 10px; margin-top: 12px; align-items: start; }
+      .inset-card { border: 1px solid #d8cdb4; border-radius: 12px; background: #faf5e9; padding: 10px; }
+      .inset-card h3 { margin: 0 0 8px; font-size: 16px; color: #2b2b26; }
+      .inset-card.thailand-card { grid-row: span 2; }
+      .inset-card.australia-card { grid-column: span 2; }
+      .inset-card.australia-card .real-map { max-width: 440px; margin: 0 auto; }
+      @media (prefers-color-scheme: dark) {
+        .real-map, .inset-card { border-color: #8a7d5f; }
+      }
+      .city-dist { color: var(--ink-2); font-size: 13.5px; margin-left: 8px; font-variant-numeric: tabular-nums; }
+      .map-cat-head { font-weight: 800; font-size: 15px; margin: 12px 0 2px; }
+
+      /* ---------- saveyou ---------- */
+      .sy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+      .role-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+      .role-card h3 { margin: 0 0 4px; font-size: 21px; }
+      .role-card p { margin: 0; color: var(--ink-2); font-size: 15px; }
+      .q-progress { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin-bottom: 20px; }
+      .q-progress .q-big { font-family: "Noto Serif SC", serif; font-size: 40px; font-weight: 900; line-height: 1.1; }
+      .q-progress .q-sub { color: var(--ink-2); font-size: 15px; }
+      .qbar { height: 12px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin: 14px 0 6px; }
+      .qbar > div { height: 100%; background: var(--violet); border-radius: 999px; }
+      .q-track { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; }
+      .q-item { border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; background: var(--surface); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+      .q-pending { font-size: 12px; font-weight: 700; color: var(--gold); background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 999px; padding: 0 7px; line-height: 1.6; white-space: nowrap; }
+      .q-big .q-pending { vertical-align: 8px; font-family: "Noto Sans SC", sans-serif; }
+      .ep-list { display: grid; gap: 8px; margin: 12px 0 4px; }
+      .ep-row {
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        border: 1px solid var(--air); background: var(--air-soft); border-radius: 8px; padding: 9px 14px;
+      }
+      .ep-row img { width: 26px; height: 26px; display: block; }
+      .ep-row .ep-n { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 19px; color: var(--air); }
+      .ep-row .ep-d { font-weight: 700; }
+      .ep-row .ep-x { color: var(--ink-2); font-size: 14px; }
+      .q-item.latest { border-color: var(--coral); color: var(--coral); }
+
+      .trailer-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin-bottom: 20px; }
+      .trailer-card h3 { margin: 0 0 4px; font-size: 21px; }
+      .trailer-card .t-sub { color: var(--ink-2); font-size: 14.5px; margin: 0 0 12px; }
+      .trailer-video { width: 100%; max-width: 860px; display: block; border-radius: 10px; background: #000; aspect-ratio: 16 / 9; }
+      .trailer-video::cue { font-size: 18px; line-height: 1.4; }
+      .track-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 12px 0 4px; }
+      .track-bar .tb-label { color: var(--ink-2); font-size: 14.5px; }
+      .video-fallback { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+      .vf-btn {
+        display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px;
+        border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+        color: var(--ink-2); font-size: 14px; text-decoration: none;
+      }
+      .vf-btn:hover { color: var(--ink); border-color: var(--ink-2); }
+      .ep-block { border: 1px dashed var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 12px; background: var(--surface-2); }
+      .ep-block h4 { margin: 0 0 4px; font-size: 18px; }
+      .ep-block p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+
+      /* ---------- 制作历程 ---------- */
+      .prod-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 26px 0 4px; }
+      .prod-head h3 { font-size: 24px; font-weight: 900; margin: 0; }
+      .prod-head .p-sub { color: var(--ink-2); font-size: 15px; }
+      .prod-lede { color: var(--ink-2); font-size: 15px; margin: 0 0 18px; max-width: 46em; }
+      .prod-tl { list-style: none; margin: 0 0 24px; padding: 0; position: relative; }
+      .prod-tl::before {
+        content: ""; position: absolute; left: 9px; top: 14px; bottom: 14px; width: 3px;
+        border-radius: 999px;
+        background: linear-gradient(var(--jim), var(--sea));
+        opacity: .45;
+      }
+      .prod-node { position: relative; padding: 0 0 16px 34px; }
+      .prod-node:last-child { padding-bottom: 2px; }
+      .prod-node::before {
+        content: ""; position: absolute; left: 2px; top: 20px; width: 17px; height: 17px;
+        border-radius: 50%; background: var(--jim); border: 3px solid var(--bg);
+        box-shadow: 0 0 0 1.5px var(--jim);
+      }
+      .prod-node.sea-node::before { background: var(--sea); box-shadow: 0 0 0 1.5px var(--sea); }
+      .prod-node.air-node::before { background: var(--air); box-shadow: 0 0 0 1.5px var(--air); }
+      .prod-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+      .prod-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+      .prod-date {
+        font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap;
+        color: var(--jim); background: var(--jim-soft); border: 1px solid var(--jim);
+        border-radius: 999px; padding: 1px 10px;
+      }
+      .sea-node .prod-date { color: var(--sea); background: var(--sea-soft); border-color: var(--sea); }
+      .air-node .prod-date { color: var(--air); background: var(--air-soft); border-color: var(--air); }
+      .prod-card h4 { font-size: 20px; margin: 0; }
+      .prod-card .p-desc { color: var(--ink-2); font-size: 15px; margin: 6px 0 0; max-width: 46em; }
+      .prod-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
+      .prod-fig { margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
+      .prod-fig button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+      .prod-fig img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 32%; display: block; }
+      .prod-fig figcaption { padding: 8px 11px; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
+      .prod-src { font-size: 13.5px; color: var(--ink-2); margin: 12px 0 0; display: flex; gap: 4px 14px; flex-wrap: wrap; align-items: baseline; }
+      .prod-src a { font-weight: 600; text-underline-offset: 3px; padding: 6px 2px; margin: -6px -2px; }
+      .prod-jump {
+        display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px;
+        border: 1px solid var(--violet); color: var(--violet); background: var(--violet-soft);
+        border-radius: 999px; padding: 6px 16px; font-size: 15px; font-weight: 700; text-decoration: none;
+      }
+      @media (max-width: 560px) {
+        .prod-node { padding-left: 30px; }
+        .prod-card { padding: 14px; }
+        .prod-photos { grid-template-columns: repeat(2, 1fr); }
+        .prod-card h4 { font-size: 19px; }
+      }
+
+      /* ---------- gallery ---------- */
+      .gal-group { margin-bottom: 28px; }
+      .gal-group-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; }
+      .gal-group-head h3 { font-family: "Noto Serif SC", serif; font-size: 22px; margin: 0; }
+      .gal-group-head .g-meta { color: var(--ink-2); font-size: 14px; }
+      .gal-empty { border: 1px dashed var(--line); border-radius: 10px; padding: 14px 16px; color: var(--ink-2); font-size: 15px; background: var(--surface); }
+      .gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+      .gal-item { margin: 0; border-radius: 10px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
+      .gal-item button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+      .gal-item img { width: 100%; height: 210px; object-fit: cover; display: block; }
+      .gal-item figcaption { padding: 9px 12px; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+      .gal-item figcaption .g-d { color: var(--ink-2); white-space: nowrap; }
+      .src-note { color: var(--ink-2); font-size: 14px; margin-top: 14px; }
+
+      .lightbox {
+        position: fixed; inset: 0; z-index: 80; background: rgba(5, 12, 16, .93);
+        display: none; align-items: center; justify-content: center; flex-direction: column; padding: 18px;
+      }
+      .lightbox.open { display: flex; }
+      .lightbox img { max-width: 100%; max-height: 78vh; border-radius: 8px; }
+      .lightbox .lb-cap { color: #e8f2f4; margin-top: 14px; font-size: 16px; text-align: center; }
+      .lightbox .lb-btns { display: flex; gap: 10px; margin-top: 14px; }
+      .lightbox button {
+        background: #1d323d; color: #eef6f8; border: 1px solid #3a5563; border-radius: 999px;
+        padding: 10px 22px; font-size: 16px; cursor: pointer; min-height: 44px; font-family: inherit;
+      }
+
+      /* ---------- milestones ---------- */
+      .mile-list { border-top: 2px solid var(--ink); }
+      .mile {
+        display: grid; grid-template-columns: 98px 1fr; gap: 14px;
+        padding: 14px 4px; border-bottom: 1px solid var(--line);
+      }
+      .mile .m-date { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-2); font-size: 15px; white-space: nowrap; }
+      .mile .m-title { font-weight: 700; font-size: 18px; }
+      .mile .m-detail { color: var(--ink-2); font-size: 15px; }
+
+      /* ---------- nomnom 评论区 ---------- */
+      .nomnom-card { background: #faf5e9; color: #2b2b26; border: 1px solid #d8cdb4; border-radius: 12px; padding: 18px; min-height: 220px; }
+      #garrul { min-height: 220px; }
+      .garrul-loading { margin: 0; padding: 28px 0; text-align: center; color: #7a7260; font-size: 15px; }
+      .garrul-fallback { margin: 10px 2px 0; font-size: 13px; color: var(--ink-2); }
+      .garrul-fallback a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+      @media (prefers-color-scheme: dark) {
+        .garrul-loading { color: var(--ink-2); }
+      }
+      @media (prefers-color-scheme: dark) {
+        .nomnom-card { background: var(--surface); color: var(--ink); border-color: var(--line); }
+      }
+
+      /* ---------- 塔罗小占卜 ---------- */
+      .tarot-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 18px; margin-bottom: 16px; }
+      .tarot-card h3 { margin: 0 0 4px; font-size: 21px; }
+      .tarot-card h3 .tarot-h3sub { color: var(--ink-2); font-size: 14px; font-weight: 400; margin-left: 8px; }
+      .tarot-hint { color: var(--ink-2); font-size: 15px; margin: 0 0 14px; }
+      .tarot-btn {
+        min-height: 44px; padding: 10px 22px; border-radius: 999px; cursor: pointer;
+        border: 1px solid var(--jim); background: var(--jim); color: #fff;
+        font: inherit; font-size: 16px; font-weight: 700;
+      }
+      .tarot-btn:hover { filter: brightness(1.08); }
+      .tarot-btn.ghost { background: var(--surface); color: var(--jim); }
+      .tarot-btn.small { min-height: 44px; padding: 8px 16px; font-size: 14.5px; }
+      .tarot-btn.danger { border-color: var(--coral); color: var(--coral); background: var(--surface); }
+      .tarot-btn.danger.solid { background: var(--coral); color: #fff; }
+      .tarot-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+      .tarot-badge {
+        display: inline-block; padding: 4px 14px; border-radius: 999px; font-size: 14px; font-weight: 700;
+        background: var(--jim-soft); color: var(--jim);
+      }
+      /* 每日一抽：扇形牌阵 */
+      .tarot-fan { position: relative; height: 196px; margin: 6px 0 2px; }
+      .tarot-fan-card {
+        position: absolute; left: 50%; bottom: 6px; width: 78px; height: 131px;
+        margin-left: -39px; padding: 0; border: 0; background: none; cursor: pointer;
+        transform-origin: 50% 92%;
+        transition: transform .55s cubic-bezier(.22,1.2,.36,1);
+      }
+      .tarot-fan-card img {
+        width: 100%; height: 100%; object-fit: cover; display: block;
+        border-radius: 8px; border: 1px solid var(--line);
+        box-shadow: 0 6px 16px rgb(20 16 60 / .22);
+      }
+      .tarot-fan-card:hover img, .tarot-fan-card:focus-visible img { outline: 3px solid var(--jim); outline-offset: 2px; }
+      @keyframes tarot-shuffle {
+        0%, 100% { transform: translateX(0) rotate(0deg); }
+        25% { transform: translateX(-16px) rotate(-4deg); }
+        55% { transform: translateX(14px) rotate(3deg); }
+        80% { transform: translateX(-7px) rotate(-2deg); }
+      }
+      .tarot-fan.shuffling .tarot-fan-card { animation: tarot-shuffle .5s ease-in-out; }
+      /* 3D 翻牌 */
+      .tarot-flip { perspective: 900px; }
+      .tarot-flip-inner {
+        position: relative; width: 100%; height: 100%;
+        transform-style: preserve-3d; transition: transform .8s cubic-bezier(.3,.7,.3,1);
+      }
+      .tarot-flip.flipped .tarot-flip-inner { transform: rotateY(180deg); }
+      .tarot-face {
+        position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+        border-radius: 10px; overflow: hidden; border: 1px solid var(--line);
+        box-shadow: 0 8px 22px rgb(20 16 60 / .20); background: var(--surface-2);
+      }
+      .tarot-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .tarot-face.back { transform: rotateY(180deg); }
+      .tarot-daily-result { display: flex; gap: 22px; align-items: flex-start; flex-wrap: wrap; margin-top: 8px; }
+      .tarot-daily-card { width: 176px; aspect-ratio: 179 / 300; flex: none; }
+      .tarot-reading { flex: 1 1 260px; min-width: 240px; }
+      .tarot-reading .r-name { font-family: "Noto Serif SC", serif; font-size: 26px; font-weight: 900; margin: 0; }
+      .tarot-reading .r-en { color: var(--ink-2); font-size: 14px; margin: 2px 0 10px; letter-spacing: .04em; }
+      .tarot-kw { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; padding: 0; list-style: none; }
+      .tarot-kw li {
+        padding: 3px 12px; border-radius: 999px; font-size: 14px; font-weight: 700;
+        background: var(--sea-soft); color: var(--sea);
+      }
+      .tarot-reading .r-meaning { margin: 0 0 10px; }
+      .tarot-reading .r-blessing {
+        margin: 0 0 10px; padding: 10px 14px; border-radius: 10px;
+        background: var(--jim-soft); color: var(--ink); font-size: 15.5px;
+      }
+      .tarot-reading .r-episode { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+      /* 三张牌阵 */
+      .tarot-spread { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 540px; margin: 4px auto 0; }
+      .tarot-slot { text-align: center; }
+      .tarot-slot .slot-label { font-weight: 700; font-size: 15px; margin-bottom: 8px; color: var(--ink-2); }
+      .tarot-slot button.tarot-flip {
+        display: block; width: 100%; max-width: 150px; margin: 0 auto; padding: 0;
+        border: 0; background: none; cursor: pointer; aspect-ratio: 179 / 300; min-height: 44px;
+      }
+      .tarot-slot button.tarot-flip:not(.flipped):hover .tarot-face { outline: 3px solid var(--jim); outline-offset: 2px; }
+      .tarot-slot .slot-name { font-weight: 700; margin-top: 8px; min-height: 1.5em; }
+      .tarot-spread-readings { margin-top: 18px; display: grid; gap: 14px; }
+      .tarot-spread-reading { border-top: 1px solid var(--line); padding-top: 14px; }
+      .tarot-spread-reading .r-pos { color: var(--jim); font-weight: 700; font-size: 14px; }
+      .tarot-combined {
+        margin-top: 18px; padding: 14px 16px; border-radius: 10px; font-size: 16.5px;
+        background: var(--sea-soft); color: var(--ink);
+      }
+      /* SUCCESS 特典卡 */
+      .tarot-success {
+        margin-top: 18px; padding: 18px; border-radius: 12px; position: relative; overflow: hidden;
+        background: var(--gold-soft); border: 1px solid var(--gold);
+        display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start;
+        animation: tarot-success-in .7s cubic-bezier(.22,1.2,.36,1);
+      }
+      @keyframes tarot-success-in { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+      .tarot-success .tarot-daily-card { width: 140px; }
+      .tarot-success .r-pos { color: var(--gold); font-weight: 900; }
+      .tarot-sparkle {
+        position: absolute; color: var(--gold); pointer-events: none; font-size: 18px;
+        animation: tarot-twinkle 1.4s ease-in-out infinite;
+      }
+      @keyframes tarot-twinkle { 0%, 100% { opacity: .15; transform: scale(.7) rotate(0deg); } 50% { opacity: 1; transform: scale(1.25) rotate(40deg); } }
+      /* 图鉴 */
+      .tarot-progress { color: var(--jim); font-weight: 700; }
+      .tarot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 10px; margin-top: 14px; }
+      .tarot-cell { text-align: center; }
+      .tarot-cell .cell-img {
+        position: relative; display: block; width: 100%; aspect-ratio: 179 / 300;
+        border-radius: 7px; overflow: hidden; border: 1px solid var(--line); background: var(--surface-2);
+      }
+      .tarot-cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .tarot-cell button.cell-img { padding: 0; cursor: pointer; min-height: 44px; }
+      .tarot-cell button.cell-img:hover, .tarot-cell button.cell-img:focus-visible { outline: 3px solid var(--jim); outline-offset: 2px; }
+      .tarot-cell.uncollected img { filter: grayscale(1) brightness(.72); opacity: .55; }
+      .tarot-cell .cell-q {
+        position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+        font-family: "Noto Serif SC", serif; font-size: 30px; font-weight: 900; color: #fff;
+        text-shadow: 0 2px 8px rgb(0 0 0 / .55);
+      }
+      .tarot-cell .cell-name { font-size: 12.5px; margin-top: 4px; line-height: 1.35; color: var(--ink-2); }
+      .tarot-cell.collected .cell-name { color: var(--ink); font-weight: 700; }
+      .tarot-cell.success-cell .cell-img { border-color: var(--gold); }
+      .tarot-detail {
+        display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start;
+        border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-top: 14px;
+        background: var(--surface-2);
+      }
+      .tarot-detail .tarot-daily-card { width: 128px; }
+      .tarot-detail .tarot-daily-card img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 10px; border: 1px solid var(--line); }
+      .tarot-col-foot { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 18px; }
+      .tarot-col-foot .spacer { flex: 1; }
+      @media (max-width: 560px) {
+        .tarot-grid { grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 8px; }
+        .tarot-daily-card { width: 148px; }
+        .tarot-success .tarot-daily-card { width: 118px; }
+        .tarot-fan { height: 178px; }
+        .tarot-fan-card { width: 70px; height: 117px; margin-left: -35px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tarot-fan-card, .tarot-flip-inner { transition: none; }
+        .tarot-fan.shuffling .tarot-fan-card, .tarot-success, .tarot-sparkle { animation: none; }
+      }
+      .tarot-daily-card .tarot-flip { height: 100%; }
+      /* ---------- footer ---------- */
+      footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 20px; color: var(--ink-2); font-size: 14px; }
+      footer h3 { color: var(--ink); font-size: 17px; margin: 0 0 8px; }
+      footer ul { margin: 0 0 14px; padding-left: 1.2em; }
+      footer li { margin: 3px 0; }
+      footer a { word-break: break-all; }
+
+      @media (max-width: 720px) {
+        :root { --nav-h: 50px; }
+        .topnav-inner { padding: 0 12px; gap: 2px; }
+        .topnav .brand { font-size: 17px; padding-right: 8px; }
+        .topnav a.navlink { font-size: 15px; padding: 0 9px; }
+        .stat-grid { grid-template-columns: repeat(2, 1fr); }
+        .stat.avo { grid-column: span 2; }
+        .bday-row { grid-template-columns: 1fr; }
+        .ck-facts { grid-template-columns: 1fr; }
+        .uno-grid, .uno-grid.hl-6 { grid-template-columns: repeat(2, 1fr); }
+        .endorse-grid, .sy-grid { grid-template-columns: 1fr; }
+        .entry { grid-template-columns: 74px 1fr; }
+        .entry .e-tags { grid-column: 2; justify-content: flex-start; }
+        .gal-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .gal-item img { height: auto; aspect-ratio: 4 / 3; }
+        .gal-item figcaption { padding: 7px 9px; font-size: 13px; }
+        body { font-size: 16px; }
+        .hero { padding-top: 22px; }
+        .hero .hero-sub { font-size: 16.5px; }
+        .note-toggle {
+          display: inline-flex; align-items: center; gap: 6px;
+          border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+          border-radius: 999px; padding: 6px 16px; font-size: 14.5px; font-weight: 500;
+          cursor: pointer; min-height: 40px; font-family: inherit; margin: 2px 0 16px;
+        }
+        .hero .hero-note { display: none; margin-bottom: 16px; }
+        .hero .hero-note.open { display: block; }
+        .topnav::after {
+          content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 40px;
+          background: linear-gradient(to right, transparent, var(--surface));
+          pointer-events: none;
+        }
+        .cal-grid { gap: 4px; }
+        .cal-cell { min-height: 56px; padding: 4px; }
+        .cal-mini { display: none; }
+        .cal-mark { font-size: 12px; }
+        .cal-mark img { width: 13px; height: 13px; }
+        .cal-title { font-size: 21px; }
+        .city-list { columns: 1; }
+        .inset-grid { grid-template-columns: 1fr; }
+        .inset-card.thailand-card { grid-row: auto; }
+        .inset-card.australia-card { grid-column: auto; }
+        .inset-card.thailand-card .real-map { width: 66%; margin: 0 auto; }
+        .map-label { font-size: 11px; padding: 1px 5px; border-radius: 7px; }
+        .map-label small { font-size: 9.5px; }
+        .real-map .map-pin .pin-dot { width: 22px; height: 22px; font-size: 11px; }
+        .real-map .map-pin.pin-hub .pin-dot { width: 30px; height: 30px; }
+        .city-head { min-height: 60px; padding: 10px 12px; }
+        .city-panel, .city-panel.bangkok-panel { max-height: 430px; padding: 6px 12px 10px; }
+        .lc-table { min-width: 0; font-size: 10.5px; }
+        .lc-table td:first-child, .lc-table th:first-child { white-space: normal; }
+        .lc-table th, .lc-table td { padding: 3px 2px; }
+        .map-entry { grid-template-columns: 52px 1fr; }
+        .map-entry-mark { grid-column: 2; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="topnav" aria-label="板块导航">
+      <div class="topnav-inner">
+        <a class="brand" href="#overview">JimmySea 档案</a>
+        <a class="navlink" href="#concert">2027 演唱会</a>
+        <a class="navlink" href="#business">商务</a>
+        <a class="navlink" href="#timeline">全年时间线</a>
+        <a class="navlink" href="#map">地图</a>
+        <a class="navlink" href="#saveyou">小保护</a>
+        <a class="navlink" href="#tarot">🔮 塔罗占卜</a>
+        <a class="navlink" href="#gallery">片场照片</a>
+        <a class="navlink" href="#milestones">里程碑</a>
+        <a class="navlink" href="#nomnom">nomnom</a>
+      </div>
+    </nav>
+
+    <main>
+      <!-- ============ 总览 ============ -->
+      <section class="hero" id="overview">
+        <div class="masthead">
+          <img class="mast-logo" src="assets/a0796457fbbd4.png" alt="JimmySea 官方 JS logo" />
+          <!-- 右上角水印占位：升级版水印文件到位后替换 assets/agnes-signature.png 即可，版式不用改 -->
+          <img class="mast-watermark" src="assets/a9d3df6e518ad.png" alt="Agnes 的水印签名" />
+        </div>
+        <h1>JimmySea 2026 档案</h1>
+        <p class="hero-sub">Jimmy Jitaraphol × Sea Tawinan —— 全年工作、商务、拍戏与里程碑的粉丝档案</p>
+        <a class="beta-badge" href="#nomnom"><strong>作者内测版 🐶</strong><span>有问题或想法欢迎在底部 nomnom 留言</span></a>
+
+        <div class="stat-grid" id="statGrid"></div>
+
+        <div class="bday-row" id="bdayRow"></div>
+
+        <div class="chart-card">
+          <h3>每月工作量</h3>
+          <p class="c-note">五张小图各看一类，纵轴各自独立，每张标注自己的最高月。11 月最忙（21 项），其次 10 月（18 项）。窝窝 solo 按天计。</p>
+          <div id="monthChart"></div>
+        </div>
+      </section>
+
+      <!-- ============ CK 高光 ============ -->
+      <section id="ck">
+        <div class="ck-band">
+          <p class="ck-kicker">时尚高光 · FASHION HIGHLIGHT</p>
+          <h3>Sea × Calvin Klein · 纽约</h3>
+          <p>2026 年 9 月，papa Nong Sea 以模特身份亮相 Calvin Klein Collection 2027 春夏大秀——这是全年分量最重的时尚行程。同行期间还完成了一组由摄影师 Zoe Ghertner 掌镜的拍摄（与大秀为同一次纽约行程，档案中合并计为 1 项）。</p>
+          <div class="ck-facts">
+            <div class="ck-fact">
+              <div class="f-label">大秀</div>
+              <div class="f-value">2026-09-11 · 纽约</div>
+              <div>Calvin Klein Collection 2027 春夏系列</div>
+            </div>
+            <div class="ck-fact">
+              <div class="f-label">拍摄（同行）</div>
+              <div class="f-value">2026-09-15</div>
+              <div>摄影师 Zoe Ghertner</div>
+            </div>
+            <div class="ck-fact">
+              <div class="f-label">参与人</div>
+              <div class="f-value">Sea 单人</div>
+              <div>Jimmy 同期在曼谷 / 吉隆坡行程</div>
+            </div>
+          </div>
+          <div class="uno-grid" aria-label="Calvin Klein 纽约照片">
+            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Sea Calvin Klein 黑白肖像"><img src="assets/aa7017ff1290e.jpg" alt="Sea 的 Calvin Klein 黑白肖像" loading="lazy" /></button><figcaption>黑白肖像</figcaption></figure>
+            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Sea 在纽约出租车前全身照"><img src="assets/a6aa3e8a41877.jpg" alt="Sea 站在纽约黄色出租车前的全身照" loading="lazy" /></button><figcaption>纽约出租车前</figcaption></figure>
+            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Sea 侧脸近照"><img src="assets/a2f2bd5e301af.jpg" alt="Sea 在纽约街头的侧脸近照" loading="lazy" /></button><figcaption>侧脸近照</figcaption></figure>
+            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Sea 过街全身照"><img src="assets/ab65b434a937f.jpg" alt="Sea 在纽约过街的全身照" loading="lazy" /></button><figcaption>过街全身</figcaption></figure>
+          </div>
+          <p class="hl-src">Calvin Klein 纽约时装周 · 2026 年 9 月（来源：Calvin Klein 官方 / Sea 本人 Instagram）</p>
+        </div>
+      </section>
+
+      <!-- ============ men's uno HK 封面 ============ -->
+      <section id="mensuno">
+        <div class="ck-band">
+          <p class="ck-kicker">杂志封面 · MAGAZINE COVER</p>
+          <h3>Sea × men's uno HK · 12 月号封面</h3>
+          <p>2026 年 12 月 7 日，papa Nong Sea 登上 men's uno Hong Kong 12 月号封面：全套 Balenciaga 服装，摄影师 Bert Sivakorn 掌镜。官方账号 @mensuno.asia 当天连发 4 帖公开封面与内页图，采访中他回顾 2026 年是「非凡的一年」，提到想挑战恐怖题材，还说 2027 年初会带 Avocean 再度登陆大马——2027-01-31 吉隆坡 Sea + Avocean 见面会（马来西亚时间 18:00，票价 RM368–1,288）已列入里程碑。本项按 Sea 个人工作计入总数。</p>
+          <div class="ck-facts">
+            <div class="ck-fact">
+              <div class="f-label">刊物</div>
+              <div class="f-value">men's uno HK · 12 月号</div>
+              <div>封面人物 Sea Tawinan · 2026-12-07 公开</div>
+            </div>
+            <div class="ck-fact">
+              <div class="f-label">服装</div>
+              <div class="f-value">Balenciaga</div>
+              <div>封面与内页全套服装</div>
+            </div>
+            <div class="ck-fact">
+              <div class="f-label">摄影</div>
+              <div class="f-value">Bert Sivakorn</div>
+              <div>官方图来源 @mensuno.asia（Instagram）</div>
+            </div>
+          </div>
+          <div class="uno-grid">
+            <a href="https://www.instagram.com/p/DgohhgUp3fi/" target="_blank" rel="noopener"><img src="assets/a9e4f64406b91.jpg" alt="men's uno HK 12月号封面：Sea 身穿 Balenciaga 深色大衣造型" loading="lazy" /></a>
+            <a href="https://www.instagram.com/p/Dgom3zKJKgq/" target="_blank" rel="noopener"><img src="assets/acd4a0b19bca2.jpg" alt="men's uno HK 12月号内页：Sea 蓝色衬衫造型，旁置 Balenciaga 手袋" loading="lazy" /></a>
+            <a href="https://www.instagram.com/p/DgooCHEJ4ft/" target="_blank" rel="noopener"><img src="assets/a30faae2b7588.jpg" alt="men's uno HK 12月号内页：Sea 粉色外套近景" loading="lazy" /></a>
+            <a href="https://www.instagram.com/p/DgoqHA_GCuD/" target="_blank" rel="noopener"><img src="assets/a48b898fa4b6f.jpg" alt="men's uno HK 12月号内页：Sea 坐在圆窗前，橄榄绿外套造型" loading="lazy" /></a>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============ 华为高光 ============ -->
+      <section id="huawei">
+        <div class="ck-band">
+          <p class="ck-kicker">品牌高光 · BRAND HIGHLIGHT</p>
+          <h3>JimmySea × HUAWEI 华为</h3>
+          <p>华为是两人共同的重要商务：WATCH FIT 5 系列双人代言，5 月双人出席 FANFIT DAY；9 月两人双人出席 WATCH GT 7 发布会。两次双人活动都记在这里。</p>
+          <div class="ck-facts">
+            <div class="ck-fact">
+              <div class="f-label">双人活动</div>
+              <div class="f-value">2026-05-16 · FANFIT DAY</div>
+              <div>HUAWEI FANFIT DAY WITH JIMMYSEA · ICONSIAM River Park · 🤍 双人</div>
+            </div>
+            <div class="ck-fact">
+              <div class="f-label">双人活动</div>
+              <div class="f-value">2026-09-24 · WATCH GT 7 发布会</div>
+              <div>华为 WATCH GT 7 发布会 · Jimmy 与 Sea 双人出席 🤍</div>
+            </div>
+            <div class="ck-fact">
+              <div class="f-label">代言说明</div>
+              <div class="f-value">WATCH FIT 5 双人代言</div>
+              <div>5 月 11 日官宣双人代言；GT 7 发布会两人均出席</div>
+            </div>
+          </div>
+          <div class="uno-grid hl-6" aria-label="华为活动照片">
+            <figure class="hl-fig hl-wide"><button type="button" data-hl aria-label="查看大图：FANFIT DAY 舞台全景双人"><img src="assets/a2fcb11ce6dce.jpg" alt="HUAWEI FANFIT DAY 舞台全景，Jimmy 与 Sea 双人同台" loading="lazy" /></button><figcaption>FANFIT DAY · 舞台双人</figcaption></figure>
+            <figure class="hl-fig hl-wide"><button type="button" data-hl aria-label="查看大图：FANFIT DAY 双人持麦近景"><img src="assets/a148f4290ad1d.jpg" alt="HUAWEI FANFIT DAY 上 Jimmy 与 Sea 双人持麦近景" loading="lazy" /></button><figcaption>FANFIT DAY · 双人持麦</figcaption></figure>
+            <figure class="hl-fig hl-wide"><button type="button" data-hl aria-label="查看大图：FANFIT DAY 现场全景"><img src="assets/a9bbae55798cf.jpg" alt="HUAWEI FANFIT DAY 现场全景，含台下观众" loading="lazy" /></button><figcaption>FANFIT DAY · 现场全景</figcaption></figure>
+            <figure class="hl-fig hl-wide"><button type="button" data-hl aria-label="查看大图：GT7 发布会 JimmySea 双人背板合影"><img src="assets/a4a74968a8f34.jpg" alt="WATCH GT 7 发布会背板前 Jimmy 与 Sea 双人合影" loading="lazy" /></button><figcaption>GT7 发布会 · JimmySea 双人</figcaption></figure>
+            <figure class="hl-fig hl-wide"><button type="button" data-hl aria-label="查看大图：GT7 发布会 JimmySea 双人圆形展板合影"><img src="assets/a106781ceaa8e.jpg" alt="Jimmy 与 Sea 在 GT7 圆形展板前双人合影" loading="lazy" /></button><figcaption>GT7 发布会 · JimmySea 双人</figcaption></figure>
+          </div>
+          <p class="hl-src">HUAWEI FANFIT DAY（2026-05-16，ICONSIAM）/ WATCH GT 7 发布会（2026-09-24）· 来源：Huawei Mobile TH 官方</p>
+        </div>
+      </section>
+
+      <!-- ============ LOL 空中星星高光 ============ -->
+      <section id="lol">
+        <div class="ck-band">
+          <p class="ck-kicker">舞台高光 · STAGE HIGHLIGHT</p>
+          <h3>LOL Fan Fest 2026 · 空中星星</h3>
+          <p>LOVE OUT LOUD FAN FEST 2026: HEART RACE 上，papa 们在发光的星星架子上完成空中表演《เจิดจรัส》——这一年最值得单列的舞台高光。</p>
+          <div class="ck-facts">
+            <div class="ck-fact">
+              <div class="f-label">演出</div>
+              <div class="f-value">2026-05-22 – 24 · IMPACT Arena</div>
+              <div>LOVE OUT LOUD FAN FEST 2026: HEART RACE</div>
+            </div>
+            <div class="ck-fact">
+              <div class="f-label">表演</div>
+              <div class="f-value">《เจิดจรัส》空中星星架表演</div>
+              <div>🤍 双人空中表演</div>
+            </div>
+            <div class="ck-fact">
+              <div class="f-label">幕后</div>
+              <div class="f-value">Bangkok Aerial Space 训练</div>
+              <div>教练 Ploy；训练中 Sea 手指受伤</div>
+            </div>
+          </div>
+          <div class="uno-grid hl-6" aria-label="LOL 空中星星照片">
+            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：双人在发光星星装置上表演"><img src="assets/a0de3ffb7a08c.jpg" alt="Jimmy 与 Sea 在发光的星星装置上完成空中表演" loading="lazy" /></button><figcaption>空中星星表演</figcaption></figure>
+            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：星星表演六格拼图"><img src="assets/aaebbb14445d6.jpg" alt="空中星星表演六格拼图" loading="lazy" /></button><figcaption>星星表演拼图</figcaption></figure>
+            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：双人走向悬空星星装置"><img src="assets/a708316670a57.jpg" alt="Jimmy 与 Sea 双人走向悬空的星星装置" loading="lazy" /></button><figcaption>走向悬空星星</figcaption></figure>
+            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：训练室里的星星装置与 Sea"><img src="assets/a96e54fafb13d.jpg" alt="训练室里 Sea 与星星装置" loading="lazy" /></button><figcaption>训练室 · Sea 与星星装置</figcaption></figure>
+            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Jimmy 后台热身"><img src="assets/ab7af59455e50.jpg" alt="Jimmy 身穿红色演出服在后台热身" loading="lazy" /></button><figcaption>Jimmy 后台热身</figcaption></figure>
+            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Sea 后台热身"><img src="assets/afb79c0194469.jpg" alt="Sea 在后台热身" loading="lazy" /></button><figcaption>Sea 后台热身</figcaption></figure>
+          </div>
+          <p class="hl-src">LOVE OUT LOUD FAN FEST 2026（2026-05-22–24，IMPACT Arena）· 来源：Sea 本人 / 教练 Ploy Instagram</p>
+        </div>
+      </section>
+
+      <!-- ============ 2027 演唱会 ============ -->
+      <section id="concert">
+        <div class="ck-band">
+          <p class="ck-kicker">2027 · CONCERT</p>
+          <h3>JimmySea Concert 2027 · 曼谷</h3>
+          <p>2026 年 12 月 1 日，GMMTV 官宣 JimmySea 举办演唱会：2027 年 3 月 20–21 日（周六、周日）连开两场，地点曼谷 Paragon Hall。售票时间与票价尚未公布，等官方后续消息。</p>
+          <div class="ck-facts">
+            <div class="ck-fact">
+              <div class="f-label">日期</div>
+              <div class="f-value">2027-03-20 – 21</div>
+              <div>周六、周日两场</div>
+            </div>
+            <div class="ck-fact">
+              <div class="f-label">场馆</div>
+              <div class="f-value">Paragon Hall · 曼谷</div>
+              <div>以 GMMTV 官宣海报为准</div>
+            </div>
+            <div class="ck-fact">
+              <div class="f-label">售票</div>
+              <div class="f-value">待公布</div>
+              <div>开票时间与票价等官方后续发布</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 商务 ============ -->
+      <section id="business">
+        <div class="sec-head">
+          <h2>商务档案</h2>
+          <span class="sec-sub">品牌 × 参与人 × 合作性质</span>
+        </div>
+        <p class="sec-lede">两个人的商务版图其实很集中：实打实的代言有四项——Jimmy 的 CIBIO'2 与 NUFORMULA、Sea 的 Anker soundcore，以及双人的华为 HUAWEI，其余都是单次直播、发布会和品牌活动。下面按品牌逐个列清——谁单人、谁双人、哪些场合是一家三口一起出现。</p>
+
+        <div class="endorse-grid">
+          <div class="endorse gold">
+            <span class="e-tag">代言</span>
+            <h3>CIBIO'2 — Jimmy</h3>
+            <p>2026-10-15 官宣 Jimmy 为新唇部产品代言人；11-12 在 Union Mall 举行 Sweet Glow Sweet Kiss 活动。</p>
+          </div>
+          <div class="endorse gold">
+            <span class="e-tag">代言</span>
+            <h3>NUFORMULA — Jimmy</h3>
+            <p>Jimmy 的代言品牌，分量很重：1-28 出席 Siam Center Grand Opening，5-27 参加 BEAUTRIUM Midyear Sale，7-11 还有限 50 人的 “Jimmy's Secret” 专属活动。</p>
+          </div>
+          <div class="endorse">
+            <span class="e-tag">品牌大使</span>
+            <h3>Anker soundcore — Sea</h3>
+            <p>2026-10-21 官宣 Sea 成为 Anker soundcore 泰国首位品牌大使，主推 AeroClip 2 耳机。</p>
+          </div>
+          <div class="endorse gold">
+            <span class="e-tag">🤍 双人代言</span>
+            <h3>HUAWEI 华为 — 🤍 双人</h3>
+            <p>双人代言，分量很重：5-16 双人出席 WATCH FIT 5 的 FANFIT DAY（ICONSIAM），9-24 两人双人出席 WATCH GT 7 发布会（EMSPHERE）——华为是两人共同的重要商务。</p>
+          </div>
+        </div>
+
+        <div class="biz-note">
+          <strong>关于华为：</strong>华为算<strong>双人代言</strong>，是很重要的一项——5 月双人出席 WATCH FIT 5 的 FANFIT DAY、9 月两人双人出席 WATCH GT 7 发布会（EMSPHERE），两次都是围绕华为智能手表展开的双人商务。全年实打实的代言共四项：Jimmy 的 CIBIO'2、NUFORMULA，Sea 的 Anker soundcore，以及双人的华为 HUAWEI。
+        </div>
+
+        <div class="filterbar" id="bizFilters" role="group" aria-label="商务筛选"></div>
+        <div class="brand-grid" id="brandGrid"></div>
+      </section>
+
+      <!-- ============ 时间线 ============ -->
+      <section id="timeline">
+        <div class="sec-head">
+          <h2>2026 全年时间线</h2>
+          <span class="sec-sub">逐项核对版清单</span>
+        </div>
+        <p class="sec-lede">全年每一项公开工作：见面会、品牌活动、直播、拍戏里程碑与窝窝的 solo 行程。可以按人筛选，也可以直接搜品牌或城市；切换到日历视图，就能像月度行程单那样按月看整月的工作表。</p>
+        <div class="tl-tools">
+          <div class="filterbar" id="tlFilters" role="group" aria-label="时间线筛选" style="margin:0"></div>
+          <input class="tl-search" id="tlSearch" type="search" placeholder="搜品牌 / 活动 / 城市，如 CIBIO、首尔、直播…" aria-label="搜索时间线" />
+        </div>
+        <div class="tl-viewbar">
+          <span class="tl-viewlabel">视图</span>
+          <button type="button" class="fbtn" id="viewListBtn" aria-pressed="true">列表</button>
+          <button type="button" class="fbtn" id="viewCalBtn" aria-pressed="false">日历</button>
+        </div>
+        <div id="tlListWrap">
+          <p class="tl-count" id="tlCount"></p>
+          <div id="tlBody"></div>
+        </div>
+        <div id="tlCalWrap" hidden>
+          <div class="cal-head">
+            <button type="button" class="fbtn" id="calPrev">‹ 上个月</button>
+            <div><span class="cal-title" id="calTitle"></span><span class="cal-count" id="calCount"></span></div>
+            <button type="button" class="fbtn" id="calNext">下个月 ›</button>
+          </div>
+          <div class="cal-grid cal-week" aria-hidden="true"><span>周一</span><span>周二</span><span>周三</span><span>周四</span><span>周五</span><span>周六</span><span>周日</span></div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="cal-legend">
+            <span>🤍 双人合体</span>
+            <span><img src="assets/a291feba37343.png" alt="" />Jimmy</span>
+            <span><img src="assets/aed042fdd1ba3.png" alt="" />Sea</span>
+            <span>🐶 窝窝</span>
+            <span><img src="assets/a291feba37343.png" alt="" /><img src="assets/aed042fdd1ba3.png" alt="" />🐶 一家三口</span>
+            <span><img src="assets/af7126284f71a.png" alt="" />播出</span>
+            <span>金色描边 = 今天</span>
+          </div>
+          <div class="cal-day" id="calDayDetail"></div>
+        </div>
+      </section>
+
+
+      <!-- ============ 活动地图 ============ -->
+      <section id="map">
+        <div class="sec-head">
+          <h2>活动地图</h2>
+          <span class="sec-sub">22 座城市 · 真实底图 · 点落点看清单</span>
+        </div>
+        <p class="sec-lede">真实地理底图：亚洲主图以曼谷为枢纽，弧线连到各活动城市；主图下方有泰国放大图，以及欧洲、美洲、澳洲三张插图。每个落点标注城市名与距曼谷的约距、飞行时间（呵叻为陆路时间，群马与羽生经东京）；点落点或城市标签，就能展开该城市的活动清单，按双人、一家三口、Jimmy、Sea、窝窝分开计数，曼谷清单按月份分组。已落点 125 项，其中曼谷 98 项（窝窝多日活动按天落点）。11/7 Malaysia Pop Up 城市未注明，未落点，仍保留在上方时间线；MAMI（2027-01-10）地点待公布，未落点；上海签售会两场已取消未办，不在地图上。</p>
+        <div class="map-legend" aria-label="地图图例">
+          <span>🤍 双人</span>
+          <span><img src="assets/a291feba37343.png" alt="" /><img src="assets/aed042fdd1ba3.png" alt="" />🐶 一家三口</span>
+          <span><img src="assets/a291feba37343.png" alt="" />Jimmy 个人</span>
+          <span><img src="assets/aed042fdd1ba3.png" alt="" />Sea 个人</span>
+          <span>🐶 窝窝个人</span>
+        </div>
+        <div class="map-layout">
+          <div class="map-wrap" id="mapWrap"></div>
+          <div class="city-list" id="cityList"></div>
+        </div>
+        <p class="map-note" id="mapNote"></p>
+      </section>
+
+      <!-- ============ 小保护 ============ -->
+      <section id="saveyou">
+        <div class="sec-head">
+          <h2>小保护专区</h2>
+          <span class="sec-sub">《I Will Always Save You》</span>
+        </div>
+        <p class="sec-lede">JimmySea 2026 年在拍剧：Jimmy 演警察，Sea 演在证人保护计划下的歌手。2026 年 8 月 21 日试装，9 月 16 日 Q1 正式开拍，剧方官方账号 @alwayssaveyou 按 Q（场次）发布片场动态。2026 年 12 月 3 日正式预告片发布并官宣定档：12 月 19 日开播。</p>
+
+        <div class="sy-grid">
+          <div class="role-card">
+            <h3>Jimmy — 警察</h3>
+            <p>papa Jimmu 饰演负责保护歌手的警官，是这部剧的“保护者”一角。</p>
+          </div>
+          <div class="role-card">
+            <h3>Sea — 歌手</h3>
+            <p>papa Nong Sea 饰演被保护的歌手，证人保护设定；11 月 9 日上午的录歌环节正是为这个角色准备。</p>
+          </div>
+        </div>
+
+        <div class="q-progress">
+          <div class="q-big"><img class="emoji-img" src="assets/af7126284f71a.png" alt="" />12 月 19 日开播</div>
+          <div class="ep-list">
+            <div class="ep-row"><img src="assets/af7126284f71a.png" alt="播出" /><span class="ep-n">EP1</span><span class="ep-d">12 月 19 日（周六）首播</span><span class="ep-x">同日曼谷举行首映活动 Save the First Date</span></div>
+            <div class="ep-row"><img src="assets/af7126284f71a.png" alt="播出" /><span class="ep-n">EP2</span><span class="ep-d">12 月 26 日（周六）</span><span class="ep-x">第二集</span></div>
+          </div>
+          <p class="q-sub">播出安排：每周六泰时 20:30（北京 21:30）在 GMM25 播出，泰时 21:30（北京 22:30）OneD 回放。时间线与日历视图里，播出日改用电视符号单列，并注明集数（EP1 / EP2）。泰文小说同步上架。</p>
+          <p class="q-sub">首映活动 Save the First Date：12 月 19 日泰时 19:30（北京 20:30），曼谷 BHIRAJ HALL BITEC BANGNA，票价 890–2,500 泰铢，12 月 12 日泰时 10:00（北京 11:00）ThaiTicketMajor 开票。已记入日历，不抢票。</p>
+        </div>
+
+        <div class="trailer-card" id="trailerCard">
+          <h3>预告片 · 本地字幕播放</h3>
+          <p class="t-sub">《I Will Always Save You》正式预告片（2026-12-03 发布）。本站本地播放；字幕可切换：无字幕（默认）/ English / 中文（泰→英→中重译）。角色名保留英文。</p>
+          <video class="trailer-video" id="trailerVideo" controls preload="metadata" playsinline poster="assets/aea55d638f664.jpg">
+            <source src="assets/a933637cb2fc4.mp4" type="video/mp4" />
+            <track kind="subtitles" src="assets/aa0cf59b3a210.vtt" srclang="en" label="English" />
+            <track kind="subtitles" src="assets/ac43343906f86.vtt" srclang="zh" label="中文（泰→英→中重译）" />
+            你的浏览器不支持视频播放。
+          </video>
+          <div class="track-bar" role="group" aria-label="预告片字幕切换">
+            <span class="tb-label">字幕</span>
+            <button type="button" class="fbtn" data-video="trailerVideo" data-track="-1" aria-pressed="true">无字幕</button>
+            <button type="button" class="fbtn" data-video="trailerVideo" data-track="0" aria-pressed="false">English</button>
+            <button type="button" class="fbtn" data-video="trailerVideo" data-track="1" aria-pressed="false">中文（泰→英→中重译）</button>
+          </div>
+          <p class="t-sub">也可以用播放器右下角的字幕（CC）菜单切换。中文字幕按泰语→英语→中文重译。</p>
+          <div class="video-fallback">
+            <a class="vf-btn" href="assets/a933637cb2fc4.mp4" download>下载视频</a>
+            <a class="vf-btn" href="https://www.youtube.com/watch?v=sCFoDuemH5k" target="_blank" rel="noopener">YouTube 原片</a>
+          </div>
+        </div>
+
+        <div class="trailer-card" id="pilotCard">
+          <h3>招商片 Pilot</h3>
+          <p class="t-sub">GMMTV 2026 招商预告 · 2025-11-25</p>
+          <video class="trailer-video" id="pilotVideo" controls preload="metadata" playsinline poster="assets/a1663fc84b9de.jpg">
+            <source src="assets/ac273e629c151.mp4" type="video/mp4" />
+            <track kind="subtitles" src="assets/a26bbd1c98d75.vtt" srclang="en" label="English" />
+            <track kind="subtitles" src="assets/a044f83465c00.vtt" srclang="zh" label="中文" />
+            你的浏览器不支持视频播放。
+          </video>
+          <div class="track-bar" role="group" aria-label="招商片字幕切换">
+            <span class="tb-label">字幕</span>
+            <button type="button" class="fbtn" data-video="pilotVideo" data-track="-1" aria-pressed="true">无字幕</button>
+            <button type="button" class="fbtn" data-video="pilotVideo" data-track="0" aria-pressed="false">English</button>
+            <button type="button" class="fbtn" data-video="pilotVideo" data-track="1" aria-pressed="false">中文</button>
+          </div>
+          <p class="t-sub">英文字幕为 GMMTV 官方字幕，中文为中译；也可以用播放器右下角的字幕（CC）菜单切换。</p>
+          <div class="video-fallback">
+            <a class="vf-btn" href="assets/ac273e629c151.mp4" download>下载视频</a>
+            <a class="vf-btn" href="https://www.youtube.com/watch?v=6oXwGSyvsxg" target="_blank" rel="noopener">YouTube 原片</a>
+          </div>
+        </div>
+
+        <div class="ep-block">
+          <h4>EP.1 · 12 月 19 日播出</h4>
+          <p>字幕区待播出后更新。</p>
+        </div>
+        <div class="ep-block">
+          <h4>EP.2 · 12 月 26 日播出</h4>
+          <p>字幕区待播出后更新。</p>
+        </div>
+
+        <div class="prod-head">
+          <h3>制作历程</h3>
+          <span class="p-sub">从第一次围读，到首映 EP1</span>
+        </div>
+        <p class="prod-lede">《小保护》开拍前的准备与拍摄节点，按时间排在这里：两次剧本围读、表演工作坊、拜神仪式，再到 Q1 开拍与首映。点照片可看大图。</p>
+
+        <ol class="prod-tl">
+          <li class="prod-node">
+            <div class="prod-card">
+              <div class="prod-top"><span class="prod-date">2026-08-05</span><h4>剧本围读 #1</h4></div>
+              <p class="p-desc">主演与剧组第一次围读剧本。Jimmy、Sea 各自举着写有角色名「ป้องปืน-จิมมี่」「เปปเปอร์-ซี」的剧本合影。</p>
+              <div class="prod-photos">
+                <figure class="prod-fig"><button type="button" data-prod aria-label="查看大图：Jimmy 与 Sea 举着写有角色名的剧本合影"><img src="assets/a809a9d09ca36.jpg" alt="剧本围读 #1：Jimmy 与 Sea 各自举着写有角色名的剧本合影" loading="lazy" /></button><figcaption>双人举剧本</figcaption></figure>
+                <figure class="prod-fig"><button type="button" data-prod aria-label="查看大图：剧组围读合影"><img src="assets/a574addb49e7f.jpg" alt="剧本围读 #1：剧组围读合影" loading="lazy" /></button><figcaption>剧组围读合影</figcaption></figure>
+              </div>
+              <p class="prod-src"><span>来源：</span><a href="https://www.instagram.com/p/Dbqq8iMEXkR/" target="_blank" rel="noopener">官方图转载（Instagram）</a><span>官方 X @AlwaysSaveYouTH 当日发帖</span></p>
+            </div>
+          </li>
+
+          <li class="prod-node sea-node">
+            <div class="prod-card">
+              <div class="prod-top"><span class="prod-date">2026-08-10 起</span><h4>Workshop 表演工作坊</h4></div>
+              <p class="p-desc">8 月多次进行（官方花絮帖 8/10、8/19、8/26）。Jimmy 与 Sea 在排练室做表演训练，8/26 场 Dunk 也参加。</p>
+              <div class="prod-photos">
+                <figure class="prod-fig"><button type="button" data-prod aria-label="查看大图：8 月 10 日 workshop 花絮"><img src="assets/ab4d066d79e81.jpg" alt="Workshop 表演工作坊：8 月 10 日官方花絮" loading="lazy" /></button><figcaption>8/10 花絮</figcaption></figure>
+                <figure class="prod-fig"><button type="button" data-prod aria-label="查看大图：8 月 19 日 workshop 花絮"><img src="assets/a09d21fcd024e.jpg" alt="Workshop 表演工作坊：8 月 19 日官方花絮" loading="lazy" /></button><figcaption>8/19 花絮</figcaption></figure>
+                <figure class="prod-fig"><button type="button" data-prod aria-label="查看大图：8 月 26 日 workshop，Jimmy、Dunk 与 Sea 合影"><img src="assets/a1a1a6f6276be.jpg" alt="Workshop 表演工作坊：8 月 26 日 Jimmy、Dunk 与 Sea 在排练室合影" loading="lazy" /></button><figcaption>8/26 · Dunk 也参加</figcaption></figure>
+                <figure class="prod-fig"><button type="button" data-prod aria-label="查看大图：8 月 26 日 workshop 花絮之二"><img src="assets/a2ce494064ee3.jpg" alt="Workshop 表演工作坊：8 月 26 日官方花絮之二" loading="lazy" /></button><figcaption>8/26 花絮</figcaption></figure>
+              </div>
+              <p class="prod-src"><span>来源：官方 IG @alwayssaveyouth</span><a href="https://www.instagram.com/p/Db25eqdTdIP/" target="_blank" rel="noopener">8/10 帖</a><a href="https://www.instagram.com/p/DcOJTbUzRD5/" target="_blank" rel="noopener">8/19 帖</a><a href="https://www.instagram.com/p/DcgqCPaE29u/" target="_blank" rel="noopener">8/26 帖</a></p>
+            </div>
+          </li>
+
+          <li class="prod-node">
+            <div class="prod-card">
+              <div class="prod-top"><span class="prod-date">2026-08-17</span><h4>拜神仪式</h4></div>
+              <p class="p-desc">开拍前泰式拜神（บวงสรวง）。Jimmy、Sea、Dunk、Sammy、Jamie 与导演 Jojo 及剧组在寺庙前祭拜祈福，双人举场记板合影。</p>
+              <div class="prod-photos">
+                <figure class="prod-fig"><button type="button" data-prod aria-label="查看大图：Jimmy 与 Sea 在寺庙前举场记板合影"><img src="assets/ad191ab0aab25.jpg" alt="拜神仪式：Jimmy 与 Sea 在寺庙前举场记板合影" loading="lazy" /></button><figcaption>双人举场记板</figcaption></figure>
+                <figure class="prod-fig"><button type="button" data-prod aria-label="查看大图：拜神供桌与场记板"><img src="assets/a29838e3d8206.jpg" alt="拜神仪式：供桌与场记板" loading="lazy" /></button><figcaption>供桌与场记板</figcaption></figure>
+                <figure class="prod-fig"><button type="button" data-prod aria-label="查看大图：主演与导演 Jojo 在寺庙前合影"><img src="assets/af195ac0e8853.jpg" alt="拜神仪式：Jimmy、Sea 与 Dunk、Sammy、Jamie、导演 Jojo 在寺庙前合影" loading="lazy" /></button><figcaption>主演与导演合影</figcaption></figure>
+              </div>
+              <p class="prod-src"><span>来源：</span><a href="https://x.com/AlwaysSaveYouTH/status/2089227559917773295" target="_blank" rel="noopener">官方 X @AlwaysSaveYouTH 当日帖</a></p>
+            </div>
+          </li>
+
+          <li class="prod-node sea-node">
+            <div class="prod-card">
+              <div class="prod-top"><span class="prod-date">2026-09-02</span><h4>剧本围读 #2</h4></div>
+              <p class="p-desc">第二次围读。Jimmy、Sea、Dunk、Sammy 四人举剧本合影。</p>
+              <div class="prod-photos">
+                <figure class="prod-fig"><button type="button" data-prod aria-label="查看大图：Jimmy、Sea、Dunk、Sammy 四人举剧本合影"><img src="assets/ac5ddf2bcd2dc.jpg" alt="剧本围读 #2：Jimmy、Sea、Dunk、Sammy 四人举剧本合影" loading="lazy" /></button><figcaption>四人举剧本合影</figcaption></figure>
+                <figure class="prod-fig"><button type="button" data-prod aria-label="查看大图：第二次围读花絮"><img src="assets/a3df8761e8e0b.jpg" alt="剧本围读 #2：围读花絮" loading="lazy" /></button><figcaption>围读花絮</figcaption></figure>
+              </div>
+              <p class="prod-src"><span>来源：</span><a href="https://www.instagram.com/p/Dcybc0hjOtp/" target="_blank" rel="noopener">官方 X 当日分享的报道转载（Instagram）</a></p>
+            </div>
+          </li>
+
+          <li class="prod-node">
+            <div class="prod-card">
+              <div class="prod-top"><span class="prod-date">2026-09-16</span><h4>Q1 开拍</h4></div>
+              <p class="p-desc">正式开拍第一天。片场照按 Q 场次归档在下面的片场照片墙。</p>
+              <a class="prod-jump" href="#gallery">看片场照片墙 →</a>
+            </div>
+          </li>
+
+          <li class="prod-node sea-node">
+            <div class="prod-card">
+              <div class="prod-top"><span class="prod-date">2026-09-16 至今</span><h4>拍摄进行中</h4></div>
+              <p class="p-desc">Q 系列持续更新。截至 2026-12-09，拍到 Q23（待确认）。</p>
+              <a class="prod-jump" href="#qTrack">看 Q 进度 ↓</a>
+            </div>
+          </li>
+
+          <li class="prod-node">
+            <div class="prod-card">
+              <div class="prod-top"><span class="prod-date">2026-12-03</span><h4>预告片发布</h4></div>
+              <p class="p-desc">官方正式预告片上线，并官宣定档 12 月 19 日开播。</p>
+              <a class="prod-jump" href="#trailerCard">看预告片 ↑</a>
+            </div>
+          </li>
+
+          <li class="prod-node air-node">
+            <div class="prod-card">
+              <div class="prod-top"><span class="prod-date">2026-12-19</span><h4>首映 EP1</h4></div>
+              <p class="p-desc">Save the First Date 首映活动，曼谷 BHIRAJ HALL BITEC BANGNA；当晚 GMM25 泰时 20:30（北京 21:30）播出 EP1。</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="q-progress">
+          <div class="q-big">拍到 Q23（待确认）</div>
+          <p class="q-sub">Q1（9/16 开拍）→ Q23（12/9，待确认）</p>
+        </div>
+
+        <div class="q-track" id="qTrack"></div>
+      </section>
+
+      <!-- ============ 塔罗小占卜 ============ -->
+      <section id="tarot">
+        <div class="sec-head">
+          <h2>🔮 塔罗小占卜</h2>
+          <span class="sec-sub">INTHU 的牌组 · My Magic Prophecy</span>
+        </div>
+        <p class="sec-lede">《My Magic Prophecy》里 Inthu 的牌组搬进档案了：每天抽一张今日牌，或者摆一个过去 / 现在 / 未来三张牌阵。抽到的牌会收进下面的图鉴，看看能不能集齐 78 张。</p>
+
+        <div class="tarot-card">
+          <h3>每日一抽<span class="tarot-h3sub" id="tarotDailyDate"></span></h3>
+          <div id="tarotDailyStage"></div>
+          <div id="tarotDailyReading"></div>
+        </div>
+
+        <div class="tarot-card">
+          <h3>三张牌阵</h3>
+          <p class="tarot-hint">心里想一个问题，抽三张牌，依次翻开过去、现在与未来。</p>
+          <div id="tarotSpreadStage"></div>
+          <div id="tarotSpreadReading"></div>
+        </div>
+
+        <div class="tarot-card">
+          <h3>收藏图鉴<span class="tarot-h3sub tarot-progress" id="tarotProgress"></span></h3>
+          <p class="tarot-hint">抽到过的牌会点亮，点一张已收集的牌可以看它的牌义。图鉴保存在这台设备的浏览器里。</p>
+          <div id="tarotDetail" hidden></div>
+          <div class="tarot-grid" id="tarotGrid"></div>
+          <div class="tarot-col-foot">
+            <span id="tarotDrawCount" class="tarot-hint" style="margin:0"></span>
+            <span class="spacer"></span>
+            <span id="tarotResetArea"></span>
+          </div>
+        </div>
+        <p class="src-note">牌面来自 GMMTV 官方 INTHU TAROT CARDS · 娱乐向占卜，别当真哦。</p>
+      </section>
+
+      <!-- ============ 照片墙 ============ -->
+      <section id="gallery">
+        <div class="sec-head">
+          <h2>片场照片墙</h2>
+          <span class="sec-sub">《小保护》官方片场照</span>
+        </div>
+        <p class="sec-lede">以下照片全部来自剧方官方账号 @alwayssaveyou 发布的小保护片场图，共 56 张，按 Q 场次分组归档：Q1–Q20 的片场照 51 张（Q14 官号未发帖、无图），另有 11 月 9 日录歌与打戏排练 5 张（不算 Q，单独一组）。Q18、Q19 的官图已于 12 月 3 日补齐，各 2 张；Q20 于 12 月 4 日拍摄（定版），官图已收 2 张（官号 12 月 7 日泰时 21:16 发双人剧照：居家场景 + 厨房场景）；Q21（12 月 7 日，已确认）官图待补，未计入 56 张。点开可看大图。</p>
+        <div class="filterbar" id="galFilters" role="group" aria-label="照片筛选"></div>
+        <div id="galGroups"></div>
+        <p class="src-note">照片来源：剧方官方账号 @alwayssaveyou（X / IG）。Q 场次按官号发布当天计，同拍戏日官号发的所有帖都算，含前一晚的预告帖；Q5 即 10 月 7 日官号未标编号的那条拍戏帖，已确认。Q18 定版 11 月 30 日、官号帖 12 月 1 日发出，Q19（12 月 1 日拍摄）官号帖 12 月 2 日发出，两组轮播各 2 张均已归档；Q20 于 12 月 4 日拍摄（定版），官号 12 月 7 日泰时 21:16 发双人剧照（居家场景，<a href="https://www.instagram.com/p/Dgpn2YpEwco/" target="_blank" rel="noopener">instagram.com/p/Dgpn2YpEwco</a>），官图已收 2 张（居家 + 厨房场景）；Q21 12 月 7 日已确认，官图待补；Q14 官号未发帖，仍无图。</p>
+      </section>
+
+      <!-- ============ 里程碑 ============ -->
+      <section id="milestones">
+        <div class="sec-head">
+          <h2>2026 里程碑</h2>
+          <span class="sec-sub">共 25 项 · 这一年值得记住的日子</span>
+        </div>
+        <div class="mile-list" id="mileList"></div>
+      </section>
+
+      <!-- ============ nomnom 评论区 ============ -->
+      <section id="nomnom">
+        <div class="sec-head">
+          <h2>nomnom</h2>
+          <span class="sec-sub">留言</span>
+        </div>
+        <div class="nomnom-card">
+          <div id="garrul" data-slug="nomnom" data-api="https://garrul.ao4712137.workers.dev" data-lang="zh-Hant"><p class="garrul-loading">留言加载中…</p></div>
+        </div>
+        <p class="garrul-fallback"><a href="https://garrul.ao4712137.workers.dev/embed/?slug=nomnom&amp;lang=zh-Hant" target="_blank" rel="noopener">留言框没出来？点这里打开留言页</a></p>
+        <script src="https://garrul.ao4712137.workers.dev/embed.js" defer></script>
+        <script>
+          (function () {
+            var GARRUL_ORIGIN = "https://garrul.ao4712137.workers.dev";
+            var frame = null;
+            window.addEventListener("message", function (event) {
+              if (event.origin !== GARRUL_ORIGIN || !frame) return;
+              var data = event.data;
+              if (data && data.type === "garrul:height" && typeof data.height === "number" && data.height > 0) {
+                frame.style.height = Math.ceil(data.height) + "px";
+              }
+            });
+            setTimeout(function () {
+              var host = document.getElementById("garrul");
+              if (!host) return;
+              if (host.shadowRoot && host.shadowRoot.querySelector("textarea")) return;
+              var src = GARRUL_ORIGIN + "/embed/?slug=nomnom&lang=zh-Hant";
+              if (location.origin && location.origin.indexOf("http") === 0) {
+                src += "&parent_origin=" + encodeURIComponent(location.origin);
+              }
+              frame = document.createElement("iframe");
+              frame.src = src;
+              frame.title = "nomnom 留言";
+              frame.style.width = "100%";
+              frame.style.border = "0";
+              frame.style.minHeight = "520px";
+              frame.style.display = "block";
+              host.parentNode.replaceChild(frame, host);
+            }, 8000);
+          })();
+        </script>
+      </section>
+
+      <footer>
+        <h3>数据来源与口径</h3>
+        <ul>
+          <li>工作清单：三个官方粉丝站的月度行程单（@Jimmyseathai、@JimmyyjpHome、@seatawinanfc）与 GMMTV 官方发布交叉核对，2026-11-30 经 X 逐项校对更新。</li>
+          <li>11 月行程单原帖：Jimmy <a href="https://x.com/JimmyyjpHome/status/2116734474948063322" target="_blank" rel="noopener">x.com/JimmyyjpHome</a> · Sea <a href="https://x.com/seatawinanfc/status/2120883459275276525" target="_blank" rel="noopener">x.com/seatawinanfc</a> · Avocean <a href="https://x.com/Avocean_nursery/status/2120161149400584654" target="_blank" rel="noopener">x.com/Avocean_nursery</a></li>
+          <li>小保护拍戏进度与照片：剧方官方账号 @alwayssaveyou；进度拍到 Q23（12 月 9 日，待确认：粉丝页照片带「Q23」贴纸，Q21=12/7、Q22=12/8 顺延支持，剧组官号尚未发帖，待官方确认）；Q22（12 月 8 日）同样待确认；Q21（12 月 7 日，已确认，官帖待发，官图待补）；Q20 于 12 月 4 日拍摄（2026-12-09 定版），官号 12 月 7 日泰时 21:16 发双人剧照（居家场景，<a href="https://www.instagram.com/p/Dgpn2YpEwco/" target="_blank" rel="noopener">instagram.com/p/Dgpn2YpEwco</a>），官图已收 2 张（居家 + 厨房场景）；Q18 定版 11 月 30 日、官号帖 2026-12-01 发出，Q19（12 月 1 日拍摄）官号帖 12 月 2 日发出，两组轮播各 2 张已于 12 月 3 日归档，照片总数 56 张。</li>
+          <li>12 月行程：GMMTV 官方 12 月行程图、品牌与商场官方发布逐项核对（2026-12-07 审计同步）。12/12 马德里 White Christmas 2026: Jimmy Sea Madrid Fan Meeting（Paul VI Foundation auditorium，当地时间 16:30 CET）已开票，Ticketmelon / Billetto 约 €56.4–460.27；12/31 ROAD TO EM DISTRICT BANGKOK EXTRAVAGANZA COUNTDOWN 2027（泰时 22:00 为商场官方阵容帖时间）计入合体总数。窝窝 12 月工作 10 天（按天计；12/2 两条 Reel、12/6 MEDIHEAL、12/7 THE MALL LIFESTORE POP CUTIES 商场出场——商场官方 @themalllifestore 发布、12/9 SEA LIFE Bangkok「Ocean of Wonders」、12/11 大阪快闪店到场日、12/12–13 CHARACTER EXPO IN RINKU 2026 两天、12/25 SF Friends Screening 一家三口观影、12/31 Siam Paragon Giggle Gang 跨年），全年 Avocean 共 65 天（按天计；另 9 项待核实未计入）。大阪快闪店：窝窝到场日 12/11（日本时间 14:00–15:00 来店 + 1:1 拍照会，心斋桥 Organic Building，问候时段待官方放出）；快闪店 12/4 起周边在售，但 12/4–5 窝窝本人不在场。Rinku 已确认：舞台日本时间 11:00–11:05，Asahi Chintai Rinku Stage + Rinku Ice Park。窝窝 12/31 泰时 21:00 在 Parc Paragon MF 随 Giggle Gang 阵容跨年，与 papa 们的 EM District 分开两地。12/19《小保护》首映活动 Save the First Date 为 GMMTV 官宣场次，计入合体总数；EP1（12/19）与 EP2（12/26）为播出安排，已同步记于小保护专区，并在时间线与日历视图中改用电视符号单列为「播出」标记、注明集数，不计入活动总数（合体 58 / Jimmy 88 / Sea 105）。注：官方 home 行程表所列 12/26 EP2 时间与预告片官方播出信息不一致，本站播出时间按预告片官方信息记载（GMM25 泰时 20:30、OneD 泰时 21:30）。</li>
+          <li>口径：A 版只计公开活动（合体 56 / Jimmy 85 / Sea 100）；B 版再加已核实参与人条目与 2/22 窝窝生日，再加 12 月已确认行程（合体 58 / Jimmy 88 / Sea 105；Avocean 65 天，按天计）。一家三口口径（2026-12-09 重算）：Jimmy、Sea、Avocean 同属同一活动节目（同一舞台段、放映、见面会、综艺集数，或同一活动的不同节目段）计一家三口；仅吉祥物区展示不计（如 LOL Fan Fest）。B 版合体 58 = 纯双人 39 + 一家三口 19；Jimmy 88 = 一家三口 19 + 双人 39 + 单人 30；Sea 105 = 19 + 39 + 47；Avocean 65 天 = 一家三口 19 + 与 papa 同台 6 + solo 40。窝窝工作量按天计：多日活动逐日计入（TCEX 3天、Character Fest 2天、Fanival 5天、羽生 2天、Rinku 2天）；一家三口按活动计 19 场（均为单日）；Jimmy/Sea 计数不变。本次重算纠正：2/8 Mascot Games（Japan Expo Thailand）JimmySea 未出席（2025 照片混淆），改窝窝 solo（合体、Jimmy、Sea 各 −1）；3/28 The Mall Korat 双人与窝窝同场合并为一家三口 1 项；《STAY AWAKE》EP.3（7/30）改一家三口合体；另核实 2/9、3/15、4/5、4/9、4/24、5/1、6/23、10/4、11/3 等场窝窝同场，升级一家三口。12/19 首映窝窝出席未核实，按双人计。2026-12-09 定版修订：上海两场签售（Sea 6/13、Jimmy 6/14）延期后于 2026-08-18 被主办方取消、未举办，不计入（Jimmy 6/14 此前误计，已删除）；9/24 华为 WATCH GT 7 发布会（EMSPHERE）为 Jimmy 与 Sea 双人出席，改按合体计；Q20 定版 12 月 4 日。2026-12-09 官方核查修订：综艺按集计入出席者（双人嘉宾集计合体）——《STAY AWAKE》全季 5 集隔周播出（EP.1 7/2、EP.2 7/16、EP.3 7/30、EP.4 8/13、EP.5 8/27），Jimmy 常驻 5 集，Sea 仅 EP.3（7/30）嘉宾，Avocean 为 EP.3（7/30）与 EP.4（8/13）嘉宾；补录 ARM SHARE EP.199（3/11，Jimmy + Sea + Avocean）、EP.200（3/25，Sea）、EP.203（5/6，Sea）、Trend to ร่างทอง EP.1（3/22，Sea）、แก้เกมโกง NEXT GEN EP.4（7/12，Jimmy + Sea 双人嘉宾，计合体）、3เกลอชวน EAT EP.4（9/25，Jimmy）；School Rangers EP.16（3/7）、GMMTV LIVE HOUSE（6/2）、Sea EFM Fandom Live（4/9）经官方核查不成立，已移除；Avocean 补录群马 Local Character Carnival 第 2 天（9/27，第 1 天为 9/26）与 GMMTV STARLYMPICS（11/28，窝窝出场，多方佐证），呵叻 The Mall Korat 场次日期更正为 3/28（17:00）；Avocean 8 月娃娃活动为 Character Fest Thailand 第 2 届（8/15、8/17 两天出场）；2026 年 9 月无书展；另有 9 项待核实未计入（BOOK EXPO 2026 10/15、10/18——该展实际展期为 10/23–11/01；东京 SHIBUYA109 快闪 7/25、7/26、8/2、8/8、8/9、8/23 共 6 天；8/30 GMMTV LIVE HOUSE 吉祥物日——X 月度海报未读到，待核实后另行补计）；香港 DREAMSCAPE Fancon Day 1（7/17）与 Day 2（7/18）日历分别显示、计 1 项。2026-12-07 数据可靠性审计裁决：11/5 GMMTV Live House 当期嘉宾为 Tay / Tu / Ciize，非 JimmySea 活动，已从时间线移除、合体数减 1；11/7 马来西亚 Pop Up（Sea 签名会 14:00–15:30、Avocean 拍照会 16:00–17:00，马来西亚时间）与 11/11 MOON SERUM MOMENT WITH SEA &amp; AVOCEAN（TikTok Shop 线上直播，泰时 18:00–19:00）补计窝窝出场；11/27 TOSHIBA OriginTech（SCB Next Tech，Siam Paragon 4 楼）计入 Jimmy 个人；11/12 House of TEA+ 与 11/18 GrabFood Mega Gale 确认为窝窝已确认条目；11/18 Adman Awards & Symposium 2026（Samyan Mitrtown Hall）经 @avocean.gmmtv 官方帖核实，计入窝窝 solo；12/3 品牌拼写 SmartHeart，整场泰时 19:30–21:30（Jimmy + Lunar 段 20:00–21:00，19:30 正式开播），按 Jimmy 个人计；12/20 普吉 Infinity Medical Clinic 按 Sea 个人计、12/25 SF 观影按合体计、12/7 men's uno HK 12 月号封面（Sea 个人，Balenciaga 服装，摄影 Bert Sivakorn，官方图取自 <a href="https://www.instagram.com/p/DgohhgUp3fi/" target="_blank" rel="noopener">@mensuno.asia 封面帖</a> 等 4 帖；采访提 2027 年初带 Avocean 再度登陆大马）按 Sea 个人计。2027-01-31 吉隆坡 Sea + Avocean 见面会（马来西亚时间 18:00，票价 RM368–1,288）为明年行程，不计入 2026 年总数。CK 纽约行程只计 9/11 大秀 1 项，9/15 拍摄为同行不单独计。Jimmy 8 月无月度海报，该月可能仍有遗漏；上海签售会两场（Sea 6/13、Jimmy 6/14）均已取消未办，未计入。</li>
+          <li>STARLYMPICS 总冠军归属 GMMTV 官方尚未宣布，新闻站报道的 Shadow Eagle 3–1 未经官方确认，本站按“未确认”记载。</li>
+        </ul>
+        <p>粉丝自建档案，非官方页面。活动信息以 GMMTV 与各官方粉丝站发布为准。</p>
+      </footer>
+    </main>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="照片大图">
+      <img id="lbImg" alt="" />
+      <div class="lb-cap" id="lbCap"></div>
+      <div class="lb-btns">
+        <button id="lbPrev" type="button">← 上一张</button>
+        <button id="lbClose" type="button">关闭</button>
+        <button id="lbNext" type="button">下一张 →</button>
+      </div>
+    </div>
+
+    <script>
+    /* ================= 数据 ================= */
+    /* cat: duo 合体 / jim Jimmy个人 / sea Sea个人 / avo Avocean */
+    var EVENTS = [
+      /* ---- 合体 58（纯双人 39 + 一家三口 19；A版56 + B版核实参与人2） ---- */
+      {d:"01-12", m:1, t:"Y Universe Awards 2025", x:"颁奖礼", cat:"duo"},
+      {d:"01-13", m:1, t:"DREAMSCAPE 写真书发售", x:"GMMTV SHOP 上架", cat:"duo"},
+      {d:"01-21", m:1, t:"DREAMSCAPE 写真书签售会", x:"GMM Grammy Place", cat:"duo"},
+      {d:"01-23", m:1, t:"GMMTV 周边签售会", x:"Samyan Mitrtown 5楼 · 19:00 · 一家三口同台", cat:"duo", trio:true},
+      {d:"02-09", m:2, t:"SF Friends 放映《HUMAN RESOURCE》", x:"SFW Cinema 15 · 一家三口观影", cat:"duo", trio:true},
+      {d:"02-10", m:2, t:"Bestie Tasty by AJINOMOTO 第3季", x:"GMMTV YouTube", cat:"duo"},
+      {d:"02-13", m:2, t:"Maybelline Love at First Glaze", x:"Central Ladprao · 19:00", cat:"duo"},
+      {d:"02-16", m:2, t:"新春 Joy Luck Love", x:"The Mall Ngamwongwan", cat:"duo"},
+      {d:"03-11", m:3, t:"ARM SHARE EP.199", x:"GMMTV YouTube · Jimmy + Sea + Avocean 综艺嘉宾 · Arm Share Beach Club · 按集计 · 一家三口", cat:"duo", trio:true},
+      {d:"03-14", m:3, t:"La Roche-Posay 网球会", x:"", cat:"duo"},
+      {d:"03-15", m:3, t:"THE MALL SUMMER", x:"The Mall Lifestore Bangkapi · 一家三口（The Mall 官方 Jimmy-Sea + AVOCEAN）", cat:"duo", trio:true},
+      {d:"03-17", m:3, t:"CentralwOrld The Summer Club", x:"", cat:"duo"},
+      {d:"03-19", m:3, t:"LOL Fan Fest 2026 Press Tour", x:"", cat:"duo"},
+      {d:"03-21", m:3, t:"GMMTV FANDAY 30 IN TOKYO", x:"东京 Nissho Hall · 14:30 · 双人场（窝窝当日 在曼谷）", cat:"duo"},
+      {d:"03-28", m:3, t:"THE MALL SUMMER 第二场", x:"The Mall Korat · 一家三口（与窝窝 House of Friends 同场合并计 1 项）", cat:"duo", trio:true},
+      {d:"04-05", m:4, t:"GMMTV FANIVAL 2026", x:"centralwOrld 签售 · 一家三口", cat:"duo", trio:true},
+      {d:"04-09", m:4, t:"King Power 宋干节巡游 / 见面会", x:"King Power Rangnam · 一家三口（官方 Meet & Greet with AVOCEAN）", cat:"duo", trio:true},
+      {d:"04-18", m:4, t:"Garnier Top Spenders 旅行", x:"清莱 · 4/18–19 两天一夜", cat:"duo"},
+      {d:"04-24", m:4, t:"“Back With You” Fan Meeting in Taipei", x:"台北 Legacy TERA · 18:00 · 窝窝惊喜出场 · 一家三口", cat:"duo", trio:true},
+      {d:"05-01", m:5, t:"SFxCOKE《穿普拉达的女王 2》放映", x:"SF World Cinema centralwOrld · 15:00 · 一家三口（SF 官方 #sfxjimmyseaavocean）", cat:"duo", trio:true},
+      {d:"05-10", m:5, t:"Fineline Care to be Closer with JIMMYSEA", x:"Lotus's Bang Kapi 2楼", cat:"duo"},
+      {d:"05-16", m:5, t:"HUAWEI FANFIT DAY（WATCH FIT 5）", x:"ICONSIAM River Park · 17:30", cat:"duo"},
+      {d:"05-20", m:5, t:"LOL FAN FEST 2026: HEART RACE LIVE", x:"正场预热直播 · GMMTV 多平台", cat:"duo"},
+      {d:"05-22", m:5, t:"LOL Fan Fest 2026（JIMMY-SEA RACING）", x:"曼谷 IMPACT ARENA · 5/22–24 · 窝窝仅吉祥物区展示，未计一家三口", cat:"duo"},
+      {d:"06-11", m:6, t:"Meiji Bulgaria 品牌视频", x:"GMMTV YouTube", cat:"duo"},
+      {d:"06-16", m:6, t:"GMMTV Outing 2026", x:"公司出游", cat:"duo"},
+      {d:"06-21", m:6, t:"DREAMSCAPE Fancon 新加坡", x:"新加坡 Mediacorp", cat:"duo"},
+      {d:"06-23", m:6, t:"SF Friends 放映《Toy Story 5》", x:"一家三口观影", cat:"duo", trio:true},
+      {d:"07-02", m:7, t:"The World in One Bite", x:"Central Embassy", cat:"duo"},
+      {d:"07-06", m:7, t:"Sunsilk Bouncy Big Hair x JimmySea", x:"TikTok Sunsilk Thailand · 20:00", cat:"duo"},
+      {d:"07-12", m:7, t:"แก้เกมโกง NEXT GEN EP.4", x:"GMM25 节目 · Jimmy + Sea 综艺嘉宾 · 按集计", cat:"duo"},
+      {d:"07-17", m:7, t:"DREAMSCAPE Fancon 香港 Day 1 / Day 2", x:"香港 · Day 1（7/17）+ Day 2（7/18）· 日历两天分别显示 · 计1项", cat:"duo", dl:[17,18]},
+      {d:"07-30", m:7, t:"《STAY AWAKE》EP.3", x:"GMMTV YouTube · Jimmy 常驻 + Sea 与 Avocean 嘉宾 · 按集计 · 一家三口合体", cat:"duo", trio:true},
+      {d:"08-08", m:8, t:"GMMTV FANFEST 澳门", x:"威尼斯人澳门 · 17:00(TH)", cat:"duo"},
+      {d:"08-21", m:8, t:"《I Will Always Save You》试装 Fitting", x:"小保护开机准备", cat:"duo"},
+      {d:"09-01", m:9, t:"Into the Fizzers World", x:"Siam Paragon", cat:"duo"},
+      {d:"09-05", m:9, t:"“Written in the Stars” Fan Meeting in Vietnam", x:"胡志明市 C30 Hoa Binh · 13:30", cat:"duo"},
+      {d:"09-06", m:9, t:"NEKKO Pick a Cat Card", x:"", cat:"duo"},
+      {d:"09-16", m:9, t:"《I Will Always Save You》Q1 开拍", x:"小保护正式开机", cat:"duo"},
+      {d:"09-19", m:9, t:"GMMTV FANDAY 33 大阪", x:"", cat:"duo"},
+      {d:"10-01", m:10, t:"7-Eleven Thailand 直播", x:"19:00", cat:"duo"},
+      {d:"10-04", m:10, t:"《I Will Always Save You》小说发售会", x:"", cat:"duo"},
+      {d:"10-04", m:10, t:"GMMTV FANIVAL 2026 Happy Family 签售会", x:"同日第二场 · 一家三口（同台照片核实）", cat:"duo", trio:true},
+      {d:"10-25", m:10, t:"GMMTV FANDAY 38 IN SAN ANTONIO", x:"圣安东尼奥 Woodlawn Theatre", cat:"duo"},
+      {d:"10-28", m:10, t:"JimmySea & Avocean Fanmeeting in Mexico", x:"墨西哥城 Teatro Metropólitan · 一家三口", cat:"duo", trio:true},
+      {d:"11-03", m:11, t:"GMMTVNEXT: GENERATION HAPPY", x:"Union Hall · GMMTV 年度发布会 · 一家三口（窝窝 Happy Family 主舞台段 + JimmySea 阵容段，同场节目）", cat:"duo", trio:true},
+      {d:"11-15", m:11, t:"Dnee Thailand x JimmySea Avocean", x:"Lotus's Rattanathibet · 16:00–17:30 · 一家三口（同台核实）", cat:"duo", trio:true},
+      {d:"11-21", m:11, t:"JimmySea Fanmeeting in Korea", x:"首尔 Xscala · 韩国时间 15:00", cat:"duo"},
+      {d:"11-26", m:11, t:"oneD Exclusive LIVE", x:"TikTok @oneDofficialTH · 19:00 · 一家三口", cat:"duo", trio:true},
+      {d:"11-26", m:11, t:"LINE Stickers x AVOCEAN ver.2 上线", x:"LINE 贴纸", cat:"duo", avoTag:true},
+      {d:"11-28", m:11, t:"GMMTV STARLYMPIC 2026", x:"IMPACT Arena · 窝窝出场：GFDC Speed Run 吉祥物赛跑 + 场边医护（多方佐证）· 一家三口（吉祥物赛跑为同场节目段）", cat:"duo", trio:true},
+      /* ---- Jimmy 个人 30（含窝窝生日条目；STAY AWAKE 常驻 EP.3 已改一家三口合体，其余 4 集按集计） ---- */
+      {d:"01-16", m:1, t:"GPO Pharmaceutical Summit 2026", x:"Icon Siam Hall · 15:00", cat:"jim"},
+      {d:"01-18", m:1, t:"Jimmy 毕业典礼", x:"法政大学体育中心5号馆 · 13:30–14:30 · 个人里程碑", cat:"jim"},
+      {d:"01-28", m:1, t:"NUFORMULA Grand Opening with Jimmy", x:"Siam Center · Jimmy 代言品牌", cat:"jim"},
+      {d:"02-01", m:2, t:"Ralph Lauren × 澳网决赛", x:"墨尔本", cat:"jim"},
+      {d:"02-14", m:2, t:"Secret Date · L'Oréal Professionnel", x:"19:00", cat:"jim"},
+      {d:"02-22", m:2, t:"Avocean 生日", x:"窝窝 2024 年 2 月 22 日出生 · 列于两家2月行程单 · 计入 Jimmy 与 Sea 总数（不计合体）", cat:"jim", bday:true, both:true},
+      {d:"02-27", m:2, t:"GOHAIR Double Shine Day with Jimmy", x:"EVEANDBOY Siam Square One · 14:00", cat:"jim"},
+      {d:"03-29", m:3, t:"REMY Crafty Workshop with JIMMY", x:"品牌工作坊", cat:"jim"},
+      {d:"04-11", m:4, t:"广州见面会", x:"Jimmy 个人场", cat:"jim"},
+      {d:"05-05", m:5, t:"CeraVe Sun x Jimmy", x:"TikTok CeraVe Thailand 直播 · 16:00", cat:"jim"},
+      {d:"05-27", m:5, t:"BEAUTRIUM Midyear Sale × NUFORMULA", x:"Jimmy + Avocean", cat:"jim", avoTag:true},
+      {d:"05-28", m:5, t:"Kiss Me Heroine Make 睫毛膏活动", x:"Eveandboy Mega Bangna · 16:00", cat:"jim"},
+      {d:"06-06", m:6, t:"City of Pets Fun Fair", x:"", cat:"jim"},
+      {d:"07-02", m:7, t:"《STAY AWAKE》EP.1", x:"GMMTV YouTube · Jimmy 常驻综艺 · 全季 5 集隔周播出 · 按集计", cat:"jim"},
+      {d:"07-16", m:7, t:"《STAY AWAKE》EP.2", x:"GMMTV YouTube · Jimmy 常驻综艺 · 按集计", cat:"jim"},
+      {d:"08-13", m:8, t:"《STAY AWAKE》EP.4", x:"GMMTV YouTube · Jimmy 常驻综艺 · Avocean 嘉宾 · 按集计", cat:"jim", avoTag:true},
+      {d:"08-27", m:8, t:"《STAY AWAKE》EP.5", x:"GMMTV YouTube · Jimmy 常驻综艺 · 最终集 · 按集计", cat:"jim"},
+      {d:"07-05", m:7, t:"COKE ZERO TikTok 直播", x:"", cat:"jim"},
+      {d:"07-11", m:7, t:"NU FORMULA “Jimmy's Secret” 专属活动", x:"限 50 人", cat:"jim"},
+      {d:"09-23", m:9, t:"Ralph Lauren 吉隆坡开业", x:"Suria KLCC", cat:"jim"},
+      {d:"09-24", m:9, t:"华为 WATCH GT 7 发布会", x:"EMSPHERE · Jimmy 与 Sea 双人出席 🤍 · 智能手表新品", cat:"duo"},
+      {d:"09-25", m:9, t:"3เกลอชวน EAT BY PEPSI EP.4", x:"GMMTV YouTube · Jimmy 综艺嘉宾 · 按集计", cat:"jim"},
+      {d:"10-09", m:10, t:"VCare 直播", x:"", cat:"jim"},
+      {d:"10-10", m:10, t:"BSC 直播", x:"Jimmy 个人场", cat:"jim"},
+      {d:"10-15", m:10, t:"CIBIO'2 新唇部产品代言人官宣", x:"Jimmy 代言官宣", cat:"jim"},
+      {d:"11-07", m:11, t:"Biore UV x Jimmy", x:"ONES Tower · 14:00–17:00", cat:"jim"},
+      {d:"11-12", m:11, t:"CIBIO'2 Sweet Glow Sweet Kiss", x:"Union Mall", cat:"jim"},
+      {d:"11-27", m:11, t:"DNA Soy Milk x Jimmy 直播", x:"TikTok @DutchMillDelivery · 泰时 19:10–20:10（北京 20:10–21:10）", cat:"jim"},
+      {d:"11-27", m:11, t:"TOSHIBA OriginTech", x:"SCB Next Tech，Siam Paragon 4楼 · Jimmy 个人", cat:"jim"},
+      /* ---- Sea 个人 46（CK 只计大秀1项；另窝窝生日计入 Sea 总数；STAY AWAKE EP.3 已改一家三口合体） ---- */
+      {d:"01-24", m:1, t:"Friendly Me: Riverlight Symphony with Sea", x:"17:00 · 私人活动", cat:"sea"},
+      {d:"01-31", m:1, t:"GMMTV MUSICON 2026", x:"15:00 · Sea 个人", cat:"sea"},
+      {d:"02-02", m:2, t:"L'Oréal Paris 直播", x:"", cat:"sea"},
+      {d:"02-14", m:2, t:"Sea You My Valentine", x:"情人节活动", cat:"sea"},
+      {d:"02-22", m:2, t:"ESTÉE LAUDER x Sea", x:"Central World", cat:"sea"},
+      {d:"02-27", m:2, t:"L'Oréal Paris Glycolic Universe", x:"Central Ladprao · 18:00", cat:"sea"},
+      {d:"03-03", m:3, t:"Special Guests", x:"Union Hall", cat:"sea"},
+      {d:"03-04", m:3, t:"SRICHAND GLOWolution", x:"", cat:"sea"},
+      {d:"03-08", m:3, t:"Dream Moment with SEA", x:"", cat:"sea"},
+      {d:"03-22", m:3, t:"Trend to ร่างทอง EP.1", x:"GMMTV YouTube · Sea 综艺嘉宾 · 按集计", cat:"sea"},
+      {d:"03-25", m:3, t:"ARM SHARE EP.200", x:"GMMTV YouTube · Sea 综艺嘉宾 · Run Club · 按集计", cat:"sea"},
+      {d:"04-02", m:4, t:"MOO Bangkok", x:"", cat:"sea"},
+      {d:"04-04", m:4, t:"ART OF BEAUTY × ALLERGAN", x:"", cat:"sea"},
+      {d:"04-12", m:4, t:"广州见面会", x:"Sea 个人场", cat:"sea"},
+      {d:"04-26", m:4, t:"The Ultimate Starry Spotlight", x:"", cat:"sea"},
+      {d:"05-03", m:5, t:"3CE 生日直播", x:"", cat:"sea"},
+      {d:"05-05", m:5, t:"La Roche-Posay Bright Unlocked", x:"", cat:"sea"},
+      {d:"05-06", m:5, t:"ARM SHARE EP.203", x:"GMMTV YouTube · Sea 综艺嘉宾 · 按集计", cat:"sea"},
+      {d:"05-07", m:5, t:"Friendly Me 直播", x:"", cat:"sea"},
+      {d:"05-30", m:5, t:"《Ticket To Heaven》播出", x:"GMM25 / Viu · 5/30–6/27", cat:"sea"},
+      {d:"05-31", m:5, t:"Dr.Choice x SEA", x:"", cat:"sea"},
+      {d:"06-06", m:6, t:"Friendly Me Beauty Black Carpet", x:"", cat:"sea"},
+      {d:"06-11", m:6, t:"Secret of Joseon", x:"", cat:"sea"},
+      {d:"06-15", m:6, t:"Narciso Rodriguez Musc Santal", x:"Central Ladprao 1楼 · 15:00", cat:"sea"},
+      {d:"06-18", m:6, t:"Chang U Champion Cup 4", x:"", cat:"sea"},
+      {d:"06-25", m:6, t:"Matin Kim 旗舰店开业", x:"", cat:"sea"},
+      {d:"06-26", m:6, t:"Magic of Hair Fortune", x:"", cat:"sea"},
+      {d:"06-27", m:6, t:"Dutch Mill × 7-Eleven 直播", x:"Sea + Avocean", cat:"sea", avoTag:true},
+      {d:"07-05", m:7, t:"La Roche-Posay Effaclar Supramolecular", x:"One Bangkok · 14:00", cat:"sea"},
+      {d:"07-07", m:7, t:"L'Oréal Paris Shopee 直播", x:"12:00–13:00", cat:"sea"},
+      {d:"07-12", m:7, t:"PROTEN × 7-Eleven Milk Run", x:"", cat:"sea"},
+      {d:"07-24", m:7, t:"MOANA · SF Friends 放映", x:"SFW Central World · 17:00 · Sea 个人", cat:"sea"},
+      {d:"08-15", m:8, t:"MAMI x Sea", x:"", cat:"sea"},
+      {d:"09-11", m:9, t:"Calvin Klein Collection 2027 春夏大秀", x:"纽约（当地时间）· 9/15 同行拍摄（Zoe Ghertner）不单独计", cat:"sea"},
+      {d:"09-18", m:9, t:"《WEIRDO 101》第 6 集出演", x:"", cat:"sea"},
+      {d:"10-03", m:10, t:"IT'S SKIN x Sea", x:"", cat:"sea"},
+      {d:"10-09", m:10, t:"VISTRA", x:"", cat:"sea"},
+      {d:"10-10", m:10, t:"Central Park 活动", x:"", cat:"sea"},
+      {d:"10-18", m:10, t:"Infinity Medical Clinic", x:"清迈", cat:"sea"},
+      {d:"11-01", m:11, t:"Head and Shoulders x SEA", x:"", cat:"sea"},
+      {d:"11-04", m:11, t:"Eden Zone 活动", x:"centralwOrld", cat:"sea"},
+      {d:"11-07", m:11, t:"马来西亚 Pop Up 店活动", x:"Sea 签名会 14:00–15:30 · Avocean 拍照会 16:00–17:00（马来西亚时间）· Sea + 窝窝", cat:"sea", avoTag:true},
+      {d:"11-11", m:11, t:"MOON SERUM MOMENT WITH SEA & AVOCEAN（欧莱雅）", x:"TikTok Shop 线上直播 · 泰时 18:00–19:00（北京 19:00–20:00）· Sea + 窝窝", cat:"sea", avoTag:true},
+      {d:"11-20", m:11, t:"Maybelline Tanghulu Live Festival", x:"TikTok Shop 直播 · 12:00", cat:"sea"},
+      /* ---- Avocean solo 40 天（按天计：多日活动逐日一条；含 2/8 Mascot Games 改窝窝 solo、11/18 Adman；BOOK EXPO、SHIBUYA109 快闪、8/30 吉祥物日共 9 项待核实未计入） ---- */
+      {d:"02-08", m:2, t:"Mascot Games", x:"Japan Expo Thailand · 窝窝 solo 出场（JimmySea 未出席；此前误记合体源于 2025 照片混淆，2026-12-09 一家三口重算纠正）", cat:"avo"},
+      {d:"04-04", m:4, t:"Force-Book Funtopia Fancon（Day 2）", x:"Union Hall, Union Mall · 与 Tomafox、Jummo 等吉祥物一起", cat:"avo"},
+      {d:"04-14", m:4, t:"GMMTV Summer Funival", x:"Fashion Island", cat:"avo"},
+      {d:"04-19", m:4, t:"FWD Music Live Fest 5", x:"centralwOrld · 宋干节 · 与 Permpoon 一起", cat:"avo"},
+      {d:"04-27", m:4, t:"L'Oréal Paris Glycolic-Bright Matte Luminizing Cream 活动", x:"窝窝 solo 出席 · 地点未注明", cat:"avo"},
+      {d:"05-06", m:5, t:"Thailand Golf & Dive Expo + Outdoor Fest 2026（TGDO）新闻发布会", x:"Queen Sirikit National Convention Center（QSNCC）", cat:"avo"},
+      {d:"05-31", m:5, t:"SHEEP x Polcasan: Doodle the Confidence", x:"M Fashion Hall 1, The Mall Lifestore Bangkapi · 16:00 · 与 Polcasan、Samruay 一起", cat:"avo"},
+      {d:"06-13", m:6, t:"The M.O.V.E. by Honda: Happy Paw Month", x:"Em Glass G 层，Emsphere · 14:00 · 特邀嘉宾", cat:"avo"},
+      {d:"07-09", m:7, t:"TCEX 2026（Thailand Character & Content Expo）", x:"Paragon Hall 5 层，Siam Paragon · 7/9、7/11、7/12 三天出场（第 1 天）", cat:"avo"},
+      {d:"07-11", m:7, t:"TCEX 2026（Thailand Character & Content Expo）", x:"Paragon Hall 5 层，Siam Paragon · 7/9、7/11、7/12 三天出场（第 2 天）", cat:"avo"},
+      {d:"07-12", m:7, t:"TCEX 2026（Thailand Character & Content Expo）", x:"Paragon Hall 5 层，Siam Paragon · 7/9、7/11、7/12 三天出场（第 3 天）", cat:"avo"},
+      {d:"07-25", m:7, t:"NESCAFÉ Blend & Brew 有氧操活动", x:"地点未注明", cat:"avo"},
+      {d:"08-03", m:8, t:"Happy Family 官方 MV 发布", x:"媒体类", cat:"avo"},
+      {d:"08-15", m:8, t:"Character Fest Thailand 第2届 POP STAR PARTY", x:"Eden Zone centralwOrld · 8/15 出场 · Parade 13:30 & 18:00 · On Stage 18:45 · Private Photo 19:30", cat:"avo"},
+      {d:"08-17", m:8, t:"Character Fest Thailand 第2届 POP STAR PARTY", x:"Eden Zone centralwOrld · 8/17 出场 · Parade 13:30 & 18:00 · On Stage 18:45 · Private Photo 19:30", cat:"avo"},
+      {d:"08-20", m:8, t:"T-POP STAGE: Happy Family", x:"Workpoint23 / YouTube · 21:45", cat:"avo"},
+      {d:"08-24", m:8, t:"GEMM HOUSE PRESS OPEN HOUSE", x:"15:00 · 私人活动", cat:"avo"},
+      {d:"09-04", m:9, t:"Praew Awards 2026", x:"NEX HALL Siam Paragon · 17:00", cat:"avo"},
+      {d:"09-26", m:9, t:"Local Character Carnival in Gunma 2026 第1天", x:"日本群马县政府 · 11:00", cat:"avo"},
+      {d:"09-27", m:9, t:"Local Character Carnival in Gunma 2026 第2天", x:"日本群马县政府 · 14:00 1:1 拍照会", cat:"avo"},
+      {d:"10-01", m:10, t:"GMMTV Fanival 2026 Happy Family 出场", x:"Union Hall · 12:00 · 10/1、6、8、10、13 五天出场（第 1 天）", cat:"avo"},
+      {d:"10-06", m:10, t:"GMMTV Fanival 2026 Happy Family 出场", x:"Union Hall · 12:00 · 10/1、6、8、10、13 五天出场（第 2 天）", cat:"avo"},
+      {d:"10-08", m:10, t:"GMMTV Fanival 2026 Happy Family 出场", x:"Union Hall · 12:00 · 10/1、6、8、10、13 五天出场（第 3 天）", cat:"avo"},
+      {d:"10-10", m:10, t:"GMMTV Fanival 2026 Happy Family 出场", x:"Union Hall · 12:00 · 10/1、6、8、10、13 五天出场（第 4 天）", cat:"avo"},
+      {d:"10-13", m:10, t:"GMMTV Fanival 2026 Happy Family 出场", x:"Union Hall · 12:00 · 10/1、6、8、10、13 五天出场（第 5 天）", cat:"avo"},
+      {d:"10-20", m:10, t:"HOWE 14th Awards Anniversary", x:"BITEC Bangna · 16:00", cat:"avo"},
+      {d:"11-12", m:11, t:"House of TEA+", x:"Empire Tower · 泰时 12:00–13:00（北京 13:00–14:00）· 窝窝 · 已确认", cat:"avo"},
+      {d:"11-18", m:11, t:"GrabFood Mega Gale", x:"Central Bangna · 泰时 19:30–20:30（北京 20:30–21:30）· 窝窝 · 已确认", cat:"avo"},
+      {d:"11-18", m:11, t:"Adman Awards & Symposium 2026", x:"Samyan Mitrtown Hall · 窝窝 solo 出场（@avocean.gmmtv 官方帖，2026-11-18）", cat:"avo"},
+      {d:"11-21", m:11, t:"World Character Summit in Hanyu 2026", x:"日本埼玉县羽生市 · 11/21–22 两天（第 1 天；窝窝在日本，未去首尔场）", cat:"avo"},
+      {d:"11-22", m:11, t:"World Character Summit in Hanyu 2026", x:"日本埼玉县羽生市 · 11/21–22 两天（第 2 天；窝窝在日本，未去首尔场）", cat:"avo"},
+      {d:"11-29", m:11, t:"BSC Unfilter 直播", x:"TikTok @bsc_cosmetology · 窝窝首次 solo 直播", cat:"avo"},
+      /* ---- 12 月（Jimmy 官方 home 12 月行程表已确认） ---- */
+      {d:"12-02", m:12, t:"DNA 新年礼盒推广 Reel", x:"@avocean.gmmtv Reel · 7-Eleven DNA Gift set New Year 2027 · 窝窝单人品牌内容", cat:"avo"},
+      {d:"12-02", m:12, t:"与 Babii 跳舞 Reel", x:"@avocean.gmmtv Reel · 窝窝与吉祥物 Babii 合拍", cat:"avo"},
+      {d:"12-03", m:12, t:"SmartHeart 直播", x:"TikTok SmartHeart Gold Thailand · 泰时 19:30–21:30（北京 20:30–22:30）正式开播 · Jimmy + Lunar 段泰时 20:00–21:00", cat:"jim"},
+      {d:"12-04", m:12, t:"NESCAFÉ 直播", x:"TikTok @NESCAFE.TH · 泰时 18:30（北京 19:30）· Jimmy + Sea + Leo", cat:"duo"},
+      {d:"12-05", m:12, t:"NU FORMULA", x:"Jimmy 品牌活动", cat:"jim"},
+      {d:"12-06", m:12, t:"MEDIHEAL", x:"Siam Square Block I · 舞台泰时 19:35–20:35（北京 20:35–21:35）· 一家三口", cat:"duo", trio:true},
+      {d:"12-07", m:12, t:"THE MALL LIFESTORE POP CUTIES", x:"The Mall Lifestore Ngamwongwan · Dining Garden 5楼 · 泰时 18:00（北京 19:00）· 窝窝出场 · 商场官方 @themalllifestore 发布 · 两位 papa 未列入，非合体", cat:"avo"},
+      {d:"12-07", m:12, t:"men's uno HK 12 月号封面", x:"Sea 登封面 · Balenciaga 服装 · 摄影 Bert Sivakorn · 官方图 @mensuno.asia 当日连发 4 帖 · 按 Sea 个人计", cat:"sea"},
+      {d:"12-09", m:12, t:"SEA LIFE Bangkok「Ocean of Wonders」", x:"Siam Paragon 地下层 · 泰时 11:00 起（北京 12:00）· 窝窝个人出场，与水族馆海洋朋友们同场 · papa Jimmu / papa Nong Sea 不参加 · 已确认 · GMMTV 12/8–12/11 日程图（12/7 发布）显示同场 Leo Saussay（@leo_saussay，角色未注明）· 商场官方现场帖见来源链接", cat:"avo", link:"https://www.instagram.com/reel/Dgt9HsNErSC/", linkLabel:"Siam Paragon 官方现场帖（IG reel）"},
+      {d:"12-11", m:12, t:"GMMTV 快闪店 · 大阪（窝窝到场日）", x:"心斋桥 Organic Building · 日本时间 14:00–15:00 来店 + 1:1 拍照会 · 快闪店 12/4 起窝窝周边在售，12/4–5 窝窝本人不在场（已核实）· 问候时段待官方放出", cat:"avo"},
+      {d:"12-12", m:12, t:"CHARACTER EXPO IN RINKU 2026", x:"大阪泉佐野 · Asahi Chintai Rinku Stage + Rinku Ice Park · 舞台日本时间 11:00–11:05（北京 10:00–10:05）· 12/12–13 两天到场（第 1 天）", cat:"avo"},
+      {d:"12-13", m:12, t:"CHARACTER EXPO IN RINKU 2026", x:"大阪泉佐野 · Asahi Chintai Rinku Stage + Rinku Ice Park · 舞台日本时间 11:00–11:05（北京 10:00–10:05）· 12/12–13 两天到场（第 2 天）", cat:"avo"},
+      {d:"12-12", m:12, t:"White Christmas 2026: Jimmy Sea Madrid Fan Meeting", x:"Paul VI Foundation auditorium · 当地时间 16:30 CET（北京 23:30）· 已开票：Ticketmelon / Billetto 约 €56.4–460.27", cat:"duo"},
+      {d:"12-19", m:12, t:"《小保护》首映活动 Save the First Date", x:"BHIRAJ HALL BITEC BANGNA · 泰时 19:30（北京 20:30）· 票价 890–2,500 泰铢 · 12/12 泰时 10:00（北京 11:00）ThaiTicketMajor 开票 · 已记入日历，不抢票 · 窝窝出席未核实，按双人计", cat:"duo"},
+      {d:"12-19", m:12, t:"《小保护》EP1 播出", x:"开播日 · GMM25 泰时 20:30（北京 21:30）· OneD 泰时 21:30（北京 22:30）回放 · 播出标记，不计入活动总数", cat:"air", air:true},
+      {d:"12-20", m:12, t:"Infinity Medical Clinic · 普吉", x:"Central Phuket Festival Grand Hall 1 楼 · 泰时 17:00（北京 18:00）· Sea 个人 · 品牌海报只列 Sea · 按 Sea 个人计", cat:"sea"},
+      {d:"12-25", m:12, t:"SF Friends Screening《复仇者联盟：毁灭日》观影", x:"SF World Cinema, CentralWorld（World Max Cinema）· 泰时 12:00（北京 13:00），SF 官方 12/8 改时（原 17:30）· 出席：Off、Gun、papa Jimmu、papa Nong Sea、Babii、窝窝 · 票价 800 泰铢含爆米花 · 12/13 泰时 13:00 7-Eleven Counter Service、15:00 allticket.com 开票 · 已确认", cat:"duo", trio:true},
+      {d:"12-26", m:12, t:"《小保护》EP2 播出", x:"GMM25 泰时 20:30（北京 21:30）· OneD 泰时 21:30（北京 22:30）回放 · 播出标记，不计入活动总数", cat:"air", air:true},
+      {d:"12-31", m:12, t:"ROAD TO EM DISTRICT BANGKOK EXTRAVAGANZA COUNTDOWN 2027", x:"曼谷 Emquartier Quartier Parc MF · 泰时 22:00（北京 23:00）为商场官方阵容帖时间 · papa 们跨年 · 窝窝同晚在 Siam Paragon 跨年，一家三口分开两地", cat:"duo"},
+      {d:"12-31", m:12, t:"Siam Paragon 跨年 · Giggle Gang", x:"Parc Paragon MF · 泰时 21:00（北京 22:00）· The Magical Celebration 2027 · 窝窝在 Giggle Gang 阵容跨年 · 已确认 · papa 们同晚在 EM District 跨年，一家三口分开两地", cat:"avo"},
+      /* ---- 2027 年 1 月已确认行程（y:2027，不计入 2026 年总数、统计卡、工作量图与地图落点） ---- */
+      {d:"01-10", m:1, y:2027, t:"MAMI", x:"Jimmy 个人活动 · 泰时 15:00–17:00（北京 16:00–18:00）· 地点待公布（品牌官方帖未公布；帖中 Central Rama 9、The Mall Bangkae 为购买渠道，非活动地点）· 参加方式：12/9–12/23 购买 MAMI Criollo Blocko Set（1,580 泰铢），Top Spender 前 20 + Lucky Fan 抽 10，共 30 名；12/28 泰时 18:00 公布名单 · 品牌官方确认（@mamicosofficial 2026-12-09 帖）", cat:"jim", link:"https://www.instagram.com/p/Dgt4qVDiG3G/", linkLabel:"@mamicosofficial 官方帖"}
+    ];
+
+    var BRANDS = [
+      {name:"Calvin Klein", who:"sea", kind:"fashion", items:[["09-11","Collection 2027 春夏大秀 · 纽约"],["09-15","拍摄 · 摄影 Zoe Ghertner（同行，不单独计数）"]]},
+      {name:"men's uno HK", who:"sea", kind:"fashion", items:[["12-07","12 月号封面 · Balenciaga 服装 · 摄影 Bert Sivakorn · 采访提 2027 年初带 Avocean 再度登陆大马"]]},
+      {name:"CIBIO'2", who:"jim", kind:"endorse", items:[["10-15","新唇部产品代言人官宣"],["11-12","Sweet Glow Sweet Kiss · Union Mall"]]},
+      {name:"Anker soundcore", who:"sea", kind:"endorse", items:[["10-21","泰国首位品牌大使官宣 · 主推 AeroClip 2"]]},
+      {name:"HUAWEI 华为", who:"duo", kind:"endorse", items:[["05-16","🤍 双人 · FANFIT DAY · WATCH FIT 5 · ICONSIAM"],["09-24","🤍 双人 · WATCH GT 7 发布会 · EMSPHERE"]]},
+      {name:"Ralph Lauren", who:"jim", kind:"event", items:[["02-01","澳网决赛 · 墨尔本"],["09-23","吉隆坡 Suria KLCC 开业"]]},
+      {name:"L'Oréal Paris 欧莱雅", who:"sea", kind:"event", items:[["02-02","直播"],["02-27","Glycolic Universe · Central Ladprao"],["07-07","Shopee 直播"],["11-11","MOON SERUM MOMENT WITH SEA & AVOCEAN · TikTok Shop 线上直播 · 泰时 18:00–19:00"]]},
+      {name:"La Roche-Posay 理肤泉", who:"duo", kind:"event", items:[["03-14","🤍 双人 · 网球会"],["05-05","Sea 单人 · Bright Unlocked"],["07-05","Sea 单人 · Effaclar Supramolecular · One Bangkok"]]},
+      {name:"Maybelline 美宝莲", who:"duo", kind:"event", items:[["02-13","🤍 双人 · Love at First Glaze · Central Ladprao"],["11-20","Sea 单人 · Tanghulu Live Festival · TikTok 直播"]]},
+      {name:"Friendly Me", who:"sea", kind:"event", items:[["01-24","Riverlight Symphony"],["05-07","直播"],["06-06","Beauty Black Carpet"]]},
+      {name:"NUFORMULA / NU FORMULA", who:"jim", kind:"endorse", items:[["01-28","Grand Opening · Siam Center"],["05-27","BEAUTRIUM Midyear Sale（+Avocean）"],["07-11","“Jimmy's Secret” 专属活动"],["12-05","品牌活动（12 月行程）"]]},
+      {name:"AJINOMOTO 味之素", who:"duo", kind:"event", items:[["02-10","Bestie Tasty 第3季 · GMMTV YouTube"]]},
+      {name:"Garnier 卡尼尔", who:"duo", kind:"event", items:[["04-18","Top Spenders 旅行 · 清莱（4/18–19）"]]},
+      {name:"Fineline", who:"duo", kind:"event", items:[["05-10","Care to be Closer with JIMMYSEA · Lotus's Bang Kapi"]]},
+      {name:"SF × COKE", who:"duo", kind:"event", items:[["05-01","《穿普拉达的女王 2》放映 · SFW"]]},
+      {name:"Meiji Bulgaria 明治", who:"duo", kind:"event", items:[["06-11","品牌视频 · GMMTV YouTube"]]},
+      {name:"Sunsilk 清扬", who:"duo", kind:"event", items:[["07-06","Bouncy Big Hair x JimmySea · TikTok 直播"]]},
+      {name:"7-Eleven Thailand", who:"duo", kind:"event", items:[["10-01","🤍 双人直播 · 19:00"]]},
+      {name:"NEKKO", who:"duo", kind:"event", items:[["09-06","Pick a Cat Card"]]},
+      {name:"Into the Fizzers World", who:"duo", kind:"event", items:[["09-01","Siam Paragon（品牌性质待确认）"]]},
+      {name:"Dnee", who:"trio", kind:"event", items:[["11-15","一家三口 · Lotus's Rattanathibet · 16:00–17:30"]]},
+      {name:"L'Oréal Professionnel", who:"jim", kind:"event", items:[["02-14","Secret Date · 19:00"]]},
+      {name:"GOHAIR", who:"jim", kind:"event", items:[["02-27","Double Shine Day · EVEANDBOY"]]},
+      {name:"REMY", who:"jim", kind:"event", items:[["03-29","Crafty Workshop"]]},
+      {name:"CeraVe 适乐肤", who:"jim", kind:"event", items:[["05-05","Sun x Jimmy · TikTok 直播"]]},
+      {name:"Kiss Me Heroine Make", who:"jim", kind:"event", items:[["05-28","Power Up Strong Proof Mascara · Eveandboy"]]},
+      {name:"COKE ZERO", who:"jim", kind:"event", items:[["07-05","TikTok 直播"]]},
+      {name:"VCare", who:"jim", kind:"event", items:[["10-09","直播"]]},
+      {name:"BSC", who:"jim", kind:"event", items:[["10-10","Jimmy 单人直播"],["11-29","Avocean 单人 · Unfilter 直播（首次 solo）"]]},
+      {name:"Biore UV 碧柔", who:"jim", kind:"event", items:[["11-07","ONES Tower · 14:00–17:00"]]},
+      {name:"DNA Soy Milk", who:"jim", kind:"event", items:[["11-27","TikTok 直播 · 泰时 19:10–20:10"]]},
+      {name:"TOSHIBA", who:"jim", kind:"event", items:[["11-27","OriginTech · SCB Next Tech，Siam Paragon 4楼 · Jimmy 个人"]]},
+      {name:"House of TEA+", who:"avo", kind:"event", items:[["11-12","窝窝 · Empire Tower · 泰时 12:00–13:00"]]},
+      {name:"GrabFood", who:"avo", kind:"event", items:[["11-18","Mega Gale · 窝窝 · Central Bangna · 泰时 19:30–20:30"]]},
+      {name:"ESTÉE LAUDER 雅诗兰黛", who:"sea", kind:"event", items:[["02-22","Central World"]]},
+      {name:"SRICHAND", who:"sea", kind:"event", items:[["03-04","GLOWolution"]]},
+      {name:"ART OF BEAUTY × ALLERGAN", who:"sea", kind:"event", items:[["04-04","品牌活动"]]},
+      {name:"Dr.Choice", who:"sea", kind:"event", items:[["05-31","品牌活动"]]},
+      {name:"Secret of Joseon", who:"sea", kind:"event", items:[["06-11","品牌活动"]]},
+      {name:"Narciso Rodriguez", who:"sea", kind:"event", items:[["06-15","Musc Santal · Central Ladprao"]]},
+      {name:"Chang U", who:"sea", kind:"event", items:[["06-18","Champion Cup 4"]]},
+      {name:"Matin Kim", who:"sea", kind:"event", items:[["06-25","旗舰店开业"]]},
+      {name:"Dutch Mill × 7-Eleven", who:"sea", kind:"event", items:[["06-27","直播（Sea + Avocean）"]]},
+      {name:"PROTEN × 7-Eleven", who:"sea", kind:"event", items:[["07-12","Milk Run"]]},
+      {name:"MAMI", who:"sea", kind:"event", items:[["08-15","品牌活动"]]},
+      {name:"IT'S SKIN", who:"sea", kind:"event", items:[["10-03","品牌活动"]]},
+      {name:"VISTRA", who:"sea", kind:"event", items:[["10-09","品牌活动"]]},
+      {name:"Infinity Medical Clinic", who:"sea", kind:"event", items:[["10-18","清迈"],["12-20","普吉 · Central Phuket Festival · 泰时 17:00"]]},
+      {name:"Head and Shoulders 海飞丝", who:"sea", kind:"event", items:[["11-01","品牌活动"]]},
+      {name:"3CE", who:"sea", kind:"event", items:[["05-03","生日直播"]]},
+      {name:"LINE Stickers × AVOCEAN", who:"trio", kind:"event", items:[["11-26","Avocean 贴纸 ver.2 上线"]]},
+      {name:"MEDIHEAL", who:"trio", kind:"event", items:[["12-06","一家三口 · Siam Square Block I · 舞台泰时 19:35–20:35（北京 20:35–21:35）"]]},
+      {name:"SF", who:"trio", kind:"event", items:[["12-25","一家三口 · Friends Screening《复仇者联盟：毁灭日》· SF World Cinema, CentralWorld · 泰时 12:00，SF 官方 12/8 改时（原 17:30） （+Off、Gun、Babii）"]]},
+      {name:"SEA LIFE Bangkok", who:"avo", kind:"event", items:[["12-09","窝窝 solo · Ocean of Wonders · Siam Paragon 地下层 · 泰时 11:00 起"]]},
+      {name:"NESCAFÉ", who:"duo", kind:"event", items:[["12-04","直播 · TikTok @NESCAFE.TH · 泰时 18:30（+Leo）"]]},
+      {name:"SmartHeart", who:"jim", kind:"event", items:[["12-03","直播 · TikTok SmartHeart Gold Thailand · 泰时 19:30–21:30 正式开播（Jimmy + Lunar 段 20:00–21:00）"]]},
+      {name:"DNA 新年礼盒", who:"avo", kind:"event", items:[["12-02","窝窝 Reel 推广 · 7-Eleven DNA Gift set New Year 2027"]]}
+    ];
+
+    /* [Q号, 日期, 是否待确认] */
+    var QLIST = [
+      ["Q1","9/16"],["Q2","9/30"],["Q3","10/2"],["Q4","10/5"],["Q5","10/7"],["Q6","10/12"],
+      ["Q7","10/14"],["Q8","10/19"],["Q9","10/20"],["Q10","11/2"],["Q11","11/4"],["Q12","11/10"],
+      ["Q13","11/16"],["Q14","11/17–18"],["Q15","11/23"],["Q16","11/24"],["Q17","11/25"],
+      ["Q18","11/30"],["Q19","12/1"],["Q20","12/4"],["Q21","12/7"],
+      ["Q22","12/8",true],["Q23","12/9",true]
+    ];
+
+    var GAL_GROUPS = [
+      {key:"Q1", title:"Q1", meta:"9月16日 · 开拍日"},
+      {key:"Q2", title:"Q2", meta:"9月30日（含 9月29日晚预告帖）"},
+      {key:"Q3", title:"Q3", meta:"10月2日（含 10月1日晚预告帖）"},
+      {key:"Q4", title:"Q4", meta:"10月5日（含 10月4日晚预告帖）"},
+      {key:"Q5", title:"Q5", meta:"10月7日 · 官号当日未标编号，已确认"},
+      {key:"Q6", title:"Q6", meta:"10月12日"},
+      {key:"Q7", title:"Q7", meta:"10月14日"},
+      {key:"Q8", title:"Q8", meta:"10月19日"},
+      {key:"Q9", title:"Q9", meta:"10月20日"},
+      {key:"Q10", title:"Q10", meta:"11月2日"},
+      {key:"Q11", title:"Q11", meta:"11月4日"},
+      {key:"Q12", title:"Q12", meta:"11月10日"},
+      {key:"Q13", title:"Q13", meta:"11月16日"},
+      {key:"Q14", title:"Q14", meta:"11月17日晚–18日凌晨 · 夜戏", empty:"官号这两天没发帖，暂无照片。"},
+      {key:"Q15", title:"Q15", meta:"11月23日 · 曼谷河边场景"},
+      {key:"Q16", title:"Q16", meta:"11月24日"},
+      {key:"Q17", title:"Q17", meta:"11月25日"},
+      {key:"Q18", title:"Q18", meta:"11月30日 · 定版 · 官帖12月1日发"},
+      {key:"Q19", title:"Q19", meta:"12月1日拍摄 · 12月2日帖发出"},
+      {key:"Q20", title:"Q20", meta:"12月4日拍摄 · 定版 · 官号12/7泰时21:16发双人剧照（居家+厨房场景）"},
+      {key:"Q21", title:"Q21", meta:"12月7日拍摄 · 已确认", empty:"Q21 已确认，官帖待发，官图待补。"},
+      {key:"prep", title:"11月9日 · 特别记录", meta:"录歌 + 打戏排练（不算 Q）"}
+    ];
+
+    var PHOTOS = [
+      {f:"Q1-0916-1.jpg", grp:"Q1", q:"Q1", d:"9月16日", g:"q", alt:"小保护 Q1 片场照：开拍日"},
+      {f:"Q1-0916-2.jpg", grp:"Q1", q:"Q1", d:"9月16日", g:"q", alt:"小保护 Q1 片场照：晚餐帖"},
+      {f:"Q1-0916-3.jpg", grp:"Q1", q:"Q1", d:"9月16日", g:"q", alt:"小保护 Q1 片场照：晚餐帖之二"},
+      {f:"Q1-0917-1.jpg", grp:"Q1", q:"Q1", d:"9月17日", g:"q", alt:"小保护 Q1 片场照：9月17日帖"},
+      {f:"Q2-0930-1.jpg", grp:"Q2", q:"Q2", d:"9月29日", g:"q", alt:"小保护 Q2 片场照：前一晚预告帖"},
+      {f:"Q2-0930-2.jpg", grp:"Q2", q:"Q2", d:"9月30日", g:"q", alt:"小保护 Q2 片场照"},
+      {f:"Q2-0930-3.jpg", grp:"Q2", q:"Q2", d:"9月30日", g:"q", alt:"小保护 Q2 片场照：收工帖"},
+      {f:"Q3-1002-1.jpg", grp:"Q3", q:"Q3", d:"10月1日", g:"q", alt:"小保护 Q3 片场照：前一晚预告帖"},
+      {f:"Q3-1002-2.jpg", grp:"Q3", q:"Q3", d:"10月2日", g:"q", alt:"小保护 Q3 片场照"},
+      {f:"Q3-1002-3.jpg", grp:"Q3", q:"Q3", d:"10月2日", g:"q", alt:"小保护 Q3 片场照：收工帖"},
+      {f:"Q3-1002-4.jpg", grp:"Q3", q:"Q3", d:"10月2日", g:"q", alt:"小保护 Q3 片场照之二"},
+      {f:"Q4-1005-1.jpg", grp:"Q4", q:"Q4", d:"10月4日", g:"q", alt:"小保护 Q4 片场照：前一晚预告帖"},
+      {f:"Q4-1005-2.jpg", grp:"Q4", q:"Q4", d:"10月5日", g:"q", alt:"小保护 Q4 片场照"},
+      {f:"Q4-1005-3.jpg", grp:"Q4", q:"Q4", d:"10月5日", g:"q", alt:"小保护 Q4 片场照：当晚帖"},
+      {f:"Q5-1007-1.jpg", grp:"Q5", q:"Q5", d:"10月7日", g:"q", alt:"小保护 Q5 片场照（10月7日，官号当日未标编号）"},
+      {f:"Q5-1007-2.jpg", grp:"Q5", q:"Q5", d:"10月7日", g:"q", alt:"小保护 Q5 片场照之二（10月7日）"},
+      {f:"Q6-1012-1.jpg", grp:"Q6", q:"Q6", d:"10月12日", g:"q", alt:"小保护 Q6 片场照"},
+      {f:"Q6-1012-2.jpg", grp:"Q6", q:"Q6", d:"10月12日", g:"q", alt:"小保护 Q6 片场照：收工帖"},
+      {f:"Q7-1014-1.jpg", grp:"Q7", q:"Q7", d:"10月14日", g:"q", alt:"小保护 Q7 片场照"},
+      {f:"Q7-1014-2.jpg", grp:"Q7", q:"Q7", d:"10月14日", g:"q", alt:"小保护 Q7 片场照之二"},
+      {f:"Q7-1014-3.jpg", grp:"Q7", q:"Q7", d:"10月14日", g:"q", alt:"小保护 Q7 片场照：收工帖"},
+      {f:"Q8-1019a-1.jpg", grp:"Q8", q:"Q8", d:"10月19日", g:"q", alt:"小保护 Q8 片场照"},
+      {f:"Q8-1019c-1.jpg", grp:"Q8", q:"Q8", d:"10月19日", g:"q", alt:"小保护 Q8 片场照之二"},
+      {f:"Q8-1019b-1.jpg", grp:"Q8", q:"Q8", d:"10月19日", g:"q", alt:"小保护 Q8 片场照：收工帖"},
+      {f:"Q9-1020-2.jpg", grp:"Q9", q:"Q9", d:"10月20日", g:"q", alt:"小保护 Q9 片场照：吉他"},
+      {f:"Q9-1020-3.jpg", grp:"Q9", q:"Q9", d:"10月20日", g:"q", alt:"小保护 Q9 片场照：晚餐"},
+      {f:"Q9-1020-1.jpg", grp:"Q9", q:"Q9", d:"10月20日", g:"q", alt:"小保护 Q9 片场照：收工帖"},
+      {f:"Q10-1102-1.jpg", grp:"Q10", q:"Q10", d:"11月2日", g:"q", alt:"小保护 Q10 片场照"},
+      {f:"Q10-1102-2.jpg", grp:"Q10", q:"Q10", d:"11月2日", g:"q", alt:"小保护 Q10 片场照之二"},
+      {f:"Q10-1102-3.jpg", grp:"Q10", q:"Q10", d:"11月2日", g:"q", alt:"小保护 Q10 片场照之三"},
+      {f:"Q11-1104-1.jpg", grp:"Q11", q:"Q11", d:"11月4日", g:"q", alt:"小保护 Q11 片场照"},
+      {f:"Q11-1104-2.jpg", grp:"Q11", q:"Q11", d:"11月4日", g:"q", alt:"小保护 Q11 片场照之二"},
+      {f:"Q11-1104-3.jpg", grp:"Q11", q:"Q11", d:"11月4日", g:"q", alt:"小保护 Q11 片场照之三"},
+      {f:"Q11-1104-4.jpg", grp:"Q11", q:"Q11", d:"11月4日", g:"q", alt:"小保护 Q11 片场照之四"},
+      {f:"Q11-1104-5.jpg", grp:"Q11", q:"Q11", d:"11月4日", g:"q", alt:"小保护 Q11 片场照之五"},
+      {f:"Q12-1110-1.jpg", grp:"Q12", q:"Q12", d:"11月10日", g:"q", alt:"小保护 Q12 片场照：Jimmy 的警察造型"},
+      {f:"Q12-1110-2.jpg", grp:"Q12", q:"Q12", d:"11月10日", g:"q", alt:"小保护 Q12 片场照之二"},
+      {f:"Q12-1110-3.jpg", grp:"Q12", q:"Q12", d:"11月10日", g:"q", alt:"小保护 Q12 片场照：收工帖"},
+      {f:"Q13-1116-1.jpg", grp:"Q13", q:"Q13", d:"11月16日", g:"q", alt:"小保护 Q13 片场照"},
+      {f:"Q13-1116-2.jpg", grp:"Q13", q:"Q13", d:"11月16日", g:"q", alt:"小保护 Q13 片场照：goodnight 帖"},
+      {f:"Q15-1123-1.jpg", grp:"Q15", q:"Q15", d:"11月23日", g:"q", alt:"小保护 Q15 片场照：Sea 的歌手造型，白色西装"},
+      {f:"Q15-1123-2.jpg", grp:"Q15", q:"Q15", d:"11月23日", g:"q", alt:"小保护 Q15 片场照之二"},
+      {f:"Q16-1124-1.jpg", grp:"Q16", q:"Q16", d:"11月24日", g:"q", alt:"小保护 Q16 片场照"},
+      {f:"Q17-1125-1.jpg", grp:"Q17", q:"Q17", d:"11月25日", g:"q", alt:"小保护 Q17 片场照"},
+      {f:"Q17-1125-2.jpg", grp:"Q17", q:"Q17", d:"11月25日", g:"q", alt:"小保护 Q17 片场照之二"},
+      {f:"Q18-1201-1.jpg", grp:"Q18", q:"Q18", d:"12月1日", g:"q", alt:"小保护 Q18 片场照：餐厅里 Sea 喂 Jimmy 吃炒饭"},
+      {f:"Q18-1201-2.jpg", grp:"Q18", q:"Q18", d:"12月1日", g:"q", alt:"小保护 Q18 片场照之二：Jimmy 拿着筷子坐在 Sea 身旁"},
+      {f:"Q19-1202-1.jpg", grp:"Q19", q:"Q19", d:"12月2日", g:"q", alt:"小保护 Q19 片场照：Jimmy 黑皮衣与 Sea 灰色西装并肩站在大理石大厅"},
+      {f:"Q19-1202-2.jpg", grp:"Q19", q:"Q19", d:"12月2日", g:"q", alt:"小保护 Q19 片场照之二：暗光下 Sea 与 Jimmy 对视"},
+      {f:"Q20-1207-1.jpg", grp:"Q20", q:"Q20", d:"12月7日官帖", g:"q", alt:"小保护 Q20 双人剧照：居家场景，两人坐在餐桌旁对视"},
+      {f:"Q20-1207-2.jpg", grp:"Q20", q:"Q20", d:"12月7日官帖", g:"q", alt:"小保护 Q20 双人剧照之二：厨房场景，Sea 双手搭在 Jimmy 肩颈上对视"},
+      {f:"1109-recording-1.jpg", grp:"prep", q:"录歌", d:"11月9日", g:"prep", alt:"11月9日上午录歌环节"},
+      {f:"1109-recording-2.jpg", grp:"prep", q:"录歌", d:"11月9日", g:"prep", alt:"11月9日上午录歌环节之二"},
+      {f:"1109-fight-rehearsal-1.jpg", grp:"prep", q:"打戏排练", d:"11月9日", g:"prep", alt:"11月9日下午打戏排练"},
+      {f:"1109-fight-rehearsal-2.jpg", grp:"prep", q:"打戏排练", d:"11月9日", g:"prep", alt:"11月9日下午打戏排练之二"},
+      {f:"1109-fight-rehearsal-3.jpg", grp:"prep", q:"打戏排练", d:"11月9日", g:"prep", alt:"11月9日下午打戏排练之三"}
+    ];
+
+    var MILES = [
+      ["01-18","Jimmy 毕业典礼（法政大学）"],
+      ["02-01","墨尔本 · Jimmy Ralph Lauren × 澳网决赛"],
+      ["03-21","东京 · GMMTV FANDAY 30"],
+      ["04-11–12","广州 · Jimmy（4/11）、Sea（4/12）见面会"],
+      ["04-24","台北 · \"Back With You\" 见面会（窝窝惊喜出场，一家三口）"],
+      ["05-02","窝窝第一次说话（@avocean.gmmtv 官方视频发布，窝窝惊喜 papa 们）"],
+      ["05-16","华为 FANFIT DAY WITH JIMMYSEA"],
+      ["05-22–24","LOL Fan Fest 2026 · 空中星星表演"],
+      ["06-21","新加坡 · DREAMSCAPE Fancon"],
+      ["07-17–18","香港 · DREAMSCAPE Fancon"],
+      ["08-08","澳门 · GMMTV FANFEST"],
+      ["09-05","胡志明 · \"Written in the Stars\" 见面会"],
+      ["09-11","纽约 · Calvin Klein 2027 春夏大秀（Sea 首登纽约时装周）"],
+      ["09-16","《小保护》Q1 开拍"],
+      ["09-19","大阪 · GMMTV FANDAY 33"],
+      ["09-23","吉隆坡 · Jimmy Ralph Lauren Suria KLCC 开业"],
+      ["09-24","华为 WATCH GT 7 发布会（JimmySea 双人出席）"],
+      ["10-25","圣安东尼奥 · GMMTV FANDAY 38"],
+      ["10-28","墨西哥城 · JimmySea & Avocean 见面会"],
+      ["11-07","马来西亚 · Pop Up（Sea 签名会 + Avocean 拍照会）"],
+      ["11-21","首尔 · JimmySea Fanmeeting in Korea"],
+      ["12-01","Jimmy Sea Concert 2027 官宣（2027-03-20–21 曼谷 Paragon Hall）"],
+      ["12-07","men's uno HK 12 月号封面（Sea）"],
+      ["12-12","马德里 · White Christmas 见面会"],
+      ["12-19","《小保护》首映 · Save the First Date / 正式开播"]
+    ];
+
+    /* ================= 工具 ================= */
+    function el(id){ return document.getElementById(id); }
+    function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+    var CATNAME = {duo:"🤍 合体", jim:"Jimmy", sea:"Sea", avo:"Avocean", trio:"一家三口", air:"播出"};
+    function tagsFor(e){
+      var out = [];
+      if (e.trio) out.push('<span class="tag trio">一家三口</span>');
+      else if (e.cat === "duo") out.push('<span class="tag duo">🤍 合体</span>');
+      if (e.cat === "jim") out.push('<span class="tag jim">Jimmy</span>');
+      if (e.cat === "sea") out.push('<span class="tag seap">Sea</span>');
+      if (e.seaTag && e.cat !== "sea") out.push('<span class="tag seap">Sea 嘉宾</span>');
+      if (e.cat === "avo") out.push('<span class="tag avo">Avocean</span>');
+      if (e.avoTag && e.cat !== "avo") out.push('<span class="tag avo">+窝窝</span>');
+      if (e.air) out.push('<span class="tag air"><img src="assets/af7126284f71a.png" alt="" />播出</span>');
+      if (e.unconf) out.push('<span class="tag fashion">未确认</span>');
+      return out.join("");
+    }
+    function matchFilter(e, f){
+      if (f === "all") return true;
+      if (f === "duo") return e.cat === "duo" && !e.trio;
+      if (f === "trio") return !!e.trio;
+      if (f === "jim") return e.cat === "jim" || e.cat === "duo";
+      if (f === "sea") return e.cat === "sea" || e.cat === "duo" || !!e.both || !!e.seaTag;
+      if (f === "avo") return (e.cat === "avo" && !e.unconf) || !!e.trio || !!e.avoTag;
+      return true;
+    }
+    function makeFilters(containerId, defs, current, onPick){
+      var c = el(containerId); c.innerHTML = "";
+      defs.forEach(function(df){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "fbtn";
+        b.setAttribute("aria-pressed", df.key === current ? "true" : "false");
+        b.innerHTML = esc(df.label) + (df.count != null ? '<span class="cnt">' + df.count + "</span>" : "");
+        b.addEventListener("click", function(){ onPick(df.key); });
+        c.appendChild(b);
+      });
+    }
+
+    /* ================= 总览统计卡（数字从 EVENTS 计算） ================= */
+    (function(){
+      function cnt(f){ return EVENTS.filter(function(e){ return (!e.y || e.y === 2026) && f(e); }).length; }
+      var trio = cnt(function(e){ return !!e.trio; });
+      var duoOnly = cnt(function(e){ return e.cat === "duo" && !e.trio; });
+      var duoTotal = cnt(function(e){ return e.cat === "duo"; });
+      var jimSingle = cnt(function(e){ return e.cat === "jim"; });
+      var seaSingle = cnt(function(e){ return e.cat === "sea"; }) +
+        cnt(function(e){ return !!e.both; }) + cnt(function(e){ return !!e.seaTag; });
+      var avoWithPapa = cnt(function(e){ return !!e.avoTag && !e.trio; });
+      var avoSolo = cnt(function(e){ return e.cat === "avo"; });
+      var jimTotal = trio + duoOnly + jimSingle;
+      var seaTotal = trio + duoOnly + seaSingle;
+      var avoTotal = trio + avoWithPapa + avoSolo;
+      var trioIco = '<img src="assets/a291feba37343.png" alt="" /><img src="assets/aed042fdd1ba3.png" alt="" />🐶';
+      var cards = [
+        {cls:"duo", num:duoTotal, who:"🤍 合体活动", detail:""},
+        {cls:"trio", num:trio, who:trioIco + " 一家三口", detail:""},
+        {cls:"jim", num:jimTotal, who:"Jimmy 全年总数", detail:"一家三口 " + trio + " · 双人 " + duoOnly + " · 单人 " + jimSingle},
+        {cls:"seap", num:seaTotal, who:"Sea 全年总数", detail:"一家三口 " + trio + " · 双人 " + duoOnly + " · 单人 " + seaSingle},
+        {cls:"avo", num:avoTotal, who:"Avocean 全年总数", detail:"一家三口 " + trio + " · 与 papa 同台 " + avoWithPapa + " · solo " + avoSolo + "（按天计）"}
+      ];
+      el("statGrid").innerHTML = cards.map(function(c){
+        return '<div class="stat ' + c.cls + '"><div class="num">' + c.num + '</div>' +
+          '<div class="who">' + c.who + '</div>' +
+          (c.detail ? '<div class="detail">' + c.detail + '</div>' : '') + '</div>';
+      }).join("");
+    })();
+
+    /* ================= 生日倒计时 ================= */
+    (function(){
+      var people = [
+        {n:"Avocean 窝窝", e:'<span style="font-size:36px;line-height:1;display:block" role="img" aria-label="狗">🐶</span>', m:2, d:22, born:"2024 年生"},
+        {n:"Sea Tawinan", e:'<img src="assets/aed042fdd1ba3.png" alt="海浪" />', m:4, d:13, born:"1999 年生"},
+        {n:"Jimmy Jitaraphol", e:'<img src="assets/a291feba37343.png" alt="牛油果" />', m:8, d:21, born:"1994 年生"}
+      ];
+      var now = new Date(); now.setHours(0,0,0,0);
+      var html = "";
+      people.forEach(function(p){
+        var next = new Date(now.getFullYear(), p.m - 1, p.d);
+        if (next < now) next = new Date(now.getFullYear() + 1, p.m - 1, p.d);
+        var days = Math.round((next - now) / 86400000);
+        html += '<div class="bday"><div class="b-emoji">' + p.e + '</div>' +
+          '<div><div class="b-name">' + p.n + '</div><div class="b-date">' + p.m + ' 月 ' + p.d + ' 日' + (p.born ? ' · ' + p.born : '') + '</div></div>' +
+          '<div class="b-count"><span class="n">' + (days === 0 ? "今天" : days) + '</span>' + (days === 0 ? "" : '<div class="u">天后</div>') + '</div></div>';
+      });
+      el("bdayRow").innerHTML = html;
+    })();
+
+    /* ================= 每月工作量图（小多图：每类一张独立迷你折线图） ================= */
+    (function(){
+      var SERIES = [
+        {key:"duo", label:"🤍 双人", color:"#8a94a0"},
+        {key:"trio", label:"🥑🌊🐶 一家三口", color:"#166534"},
+        {key:"jim", label:"🥑 Jimmy 个人", color:"#7c3aed"},
+        {key:"sea", label:"🌊 Sea 个人", color:"#2563eb"},
+        {key:"avo", label:"🐶 窝窝 solo", color:"#14b8a6"}
+      ];
+      var months = [];
+      for (var m = 1; m <= 12; m++){
+        var row = {m:m, duo:0, trio:0, jim:0, sea:0, avo:0};
+        EVENTS.forEach(function(e){
+          if (e.m !== m || e.unconf || e.air || (e.y && e.y !== 2026)) return;
+          if (e.trio) row.trio++;
+          else row[e.cat]++;
+        });
+        row.total = row.duo + row.trio + row.jim + row.sea + row.avo;
+        months.push(row);
+      }
+      var W = 330, H = 158, L = 26, R = 10, T = 20, B = 24;
+      var iw = W - L - R, ih = H - T - B;
+      function X(i){ return L + iw * i / 11; }
+      var minis = SERIES.map(function(sr){
+        var max = 0, maxMonth = 1;
+        months.forEach(function(r){ if (r[sr.key] > max){ max = r[sr.key]; maxMonth = r.m; } });
+        var axisMax = Math.max(2, Math.ceil(max * 1.25));
+        function Y(v){ return T + ih * (1 - v / axisMax); }
+        var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + sr.label + '每月工作量，最高 ' + max + ' 项（' + maxMonth + '月）">';
+        [0, Math.ceil(axisMax / 2), axisMax].forEach(function(g){
+          svg += '<line class="lc-grid" x1="' + L + '" y1="' + Y(g) + '" x2="' + (W - R) + '" y2="' + Y(g) + '"></line>' +
+            '<text class="lc-axis" x="' + (L - 5) + '" y="' + (Y(g) + 4) + '" text-anchor="end">' + g + '</text>';
+        });
+        months.forEach(function(r, i){
+          svg += '<text class="lc-axis" x="' + X(i) + '" y="' + (H - 7) + '" text-anchor="middle">' + r.m + '月</text>';
+        });
+        var pts = months.map(function(r, i){ return X(i).toFixed(1) + "," + Y(r[sr.key]).toFixed(1); }).join(" ");
+        svg += '<polygon fill="' + sr.color + '" opacity="0.12" points="' + X(0).toFixed(1) + "," + Y(0).toFixed(1) + " " + pts + " " + X(11).toFixed(1) + "," + Y(0).toFixed(1) + '"></polygon>';
+        svg += '<polyline class="lc-line" stroke="' + sr.color + '" stroke-width="2.6" points="' + pts + '"></polyline>';
+        months.forEach(function(r, i){
+          var isMax = r[sr.key] === max && r.m === maxMonth;
+          svg += '<circle class="lc-dot" fill="' + sr.color + '" cx="' + X(i).toFixed(1) + '" cy="' + Y(r[sr.key]).toFixed(1) + '" r="' + (isMax ? 4.6 : 3.2) + '"><title>' + r.m + '月 ' + sr.label + ' ' + r[sr.key] + ' 项</title></circle>';
+          if (isMax){
+            var anchor = i === 0 ? "start" : (i === 11 ? "end" : "middle");
+            svg += '<text class="mini-maxlabel" fill="' + sr.color + '" x="' + X(i).toFixed(1) + '" y="' + (Y(max) - 9).toFixed(1) + '" text-anchor="' + anchor + '">' + max + '</text>';
+          }
+        });
+        svg += '</svg>';
+        return '<div class="mini-chart"><div class="mini-head"><span class="mini-title">' + sr.label + '</span>' +
+          '<span class="mini-max">最高 ' + max + ' 项（' + maxMonth + '月）</span></div>' + svg + '</div>';
+      }).join("");
+      var tbl = '<table class="lc-table"><thead><tr><th>类别</th>' + months.map(function(r){ return '<th>' + r.m + '月</th>'; }).join("") + '</tr></thead><tbody>';
+      SERIES.forEach(function(sr){
+        tbl += '<tr><td>' + sr.label + '</td>' + months.map(function(r){ return '<td>' + r[sr.key] + '</td>'; }).join("") + '</tr>';
+      });
+      tbl += '<tr><td>当月总量</td>' + months.map(function(r){ return '<td><strong>' + r.total + '</strong></td>'; }).join("") + '</tr>';
+      tbl += '</tbody></table>';
+      el("monthChart").innerHTML = '<div class="mini-grid">' + minis + '</div><div class="lc-table-wrap">' + tbl + '</div>';
+    })();
+
+    /* ================= 商务 ================= */
+    var bizFilter = "all";
+    function bizMatch(b, f){
+      if (f === "all") return true;
+      if (f === "endorse") return b.kind === "endorse" || b.kind === "fashion";
+      if (f === "trio") return b.who === "trio" || b.who === "avo";
+      return b.who === f;
+    }
+    function renderBiz(){
+      var defs = [
+        {key:"all", label:"全部品牌", count:BRANDS.length},
+        {key:"duo", label:"🤍 双人", count:BRANDS.filter(function(b){return b.who==="duo";}).length},
+        {key:"jim", label:"Jimmy 单人", count:BRANDS.filter(function(b){return b.who==="jim";}).length},
+        {key:"sea", label:"Sea 单人", count:BRANDS.filter(function(b){return b.who==="sea";}).length},
+        {key:"trio", label:"一家三口 / 窝窝", count:BRANDS.filter(function(b){return b.who==="trio" || b.who==="avo";}).length},
+        {key:"endorse", label:"代言与高光", count:BRANDS.filter(function(b){return b.kind!=="event";}).length}
+      ];
+      makeFilters("bizFilters", defs, bizFilter, function(k){ bizFilter = k; renderBiz(); });
+      var html = "";
+      BRANDS.filter(function(b){ return bizMatch(b, bizFilter); }).forEach(function(b){
+        var tagCls = b.who === "sea" ? "seap" : b.who, tagTxt = b.who === "duo" ? "🤍 双人" : CATNAME[b.who];
+        var kindTag = "";
+        if (b.kind === "endorse") kindTag = '<span class="tag fashion">代言 / 大使</span>';
+        if (b.kind === "fashion") kindTag = '<span class="tag fashion">时尚高光</span>';
+        html += '<article class="brand"><div class="b-top"><h3>' + esc(b.name) + '</h3>' +
+          '<span class="tag ' + tagCls + '">' + tagTxt + '</span>' + kindTag +
+          '<span class="b-count">' + b.items.length + ' 场</span></div><ul>' +
+          b.items.map(function(it){ return '<li><span class="d">' + it[0] + '</span><span>' + esc(it[1]) + '</span></li>'; }).join("") +
+          "</ul></article>";
+      });
+      el("brandGrid").innerHTML = html || '<p class="tl-empty">这一类暂时没有品牌条目。</p>';
+    }
+    renderBiz();
+
+    /* ================= 时间线 ================= */
+    var tlFilter = "all", tlQuery = "";
+    var MONTHNAME = ["","1 月","2 月","3 月","4 月","5 月","6 月","7 月","8 月","9 月","10 月","11 月","12 月"];
+    function filteredEvents(){
+      var q = tlQuery.trim().toLowerCase();
+      /* 先按月/日排序再分组，月份标题只出现一次、计数正确（原始条目按类别存放，未按日期排） */
+      return EVENTS.filter(function(e){
+        if (!matchFilter(e, tlFilter)) return false;
+        if (q && (e.t + " " + e.x).toLowerCase().indexOf(q) === -1) return false;
+        return true;
+      }).slice().sort(function(a, b){
+        return ((a.y || 2026) - (b.y || 2026)) || (a.m - b.m) ||
+          ((parseInt(a.d.split("-")[1], 10) || 0) - (parseInt(b.d.split("-")[1], 10) || 0));
+      });
+    }
+    function renderTl(){
+      function cnt2026(f){ return EVENTS.filter(function(e){ return (!e.y || e.y === 2026) && matchFilter(e, f); }).length; }
+      var defs = [
+        {key:"all", label:"全部", count:EVENTS.length},
+        {key:"duo", label:"🤍 合体", count:cnt2026("duo")},
+        {key:"jim", label:"Jimmy", count:cnt2026("jim")},
+        {key:"sea", label:"Sea", count:cnt2026("sea")},
+        {key:"trio", label:"一家三口", count:cnt2026("trio")},
+        {key:"avo", label:"Avocean", count:cnt2026("avo")}
+      ];
+      makeFilters("tlFilters", defs, tlFilter, function(k){ tlFilter = k; renderTl(); });
+      var list = filteredEvents();
+      var airN = list.filter(function(e){ return e.air; }).length;
+      el("tlCount").textContent = "共 " + list.length + " 项" + (tlFilter !== "all" || tlQuery.trim() ? "（已筛选）" : " · 2026 年 1–12 月（12 月为已确认部分）+ 2027 年 1 月已确认行程") + (airN ? " · 含播出标记 " + airN + " 项（电视符号 · EP1 / EP2，不计活动总数）" : "");
+      var html = "", curKey = "";
+      list.forEach(function(e){
+        var y = e.y || 2026, key = y + "-" + e.m;
+        if (key !== curKey){
+          curKey = key;
+          var mc = list.filter(function(x){ return (x.y || 2026) === y && x.m === e.m; }).length;
+          html += '<div class="month-block"><h3>' + (y !== 2026 ? y + " 年 " : "") + MONTHNAME[e.m] + '<span class="m-count">' + mc + ' 项</span></h3>';
+        }
+        html += '<div class="entry"><span class="e-date">' + e.d + '</span>' +
+          '<span><span class="e-title">' + (e.air ? '<img class="air-ico" src="assets/af7126284f71a.png" alt="播出" />' : "") + esc(e.t) + '</span>' +
+          (e.x ? '<span class="e-detail">' + esc(e.x) + '</span>' : "") +
+          (e.link ? '<span class="e-detail"><a href="' + e.link + '" target="_blank" rel="noopener">' + esc(e.linkLabel || "来源链接") + '</a></span>' : "") + '</span>' +
+          '<span class="e-tags">' + tagsFor(e) + '</span></div>';
+      });
+      el("tlBody").innerHTML = html || '<p class="tl-empty">没有符合条件的条目，换个关键词试试。</p>';
+      renderCal();
+    }
+    el("tlSearch").addEventListener("input", function(ev){ tlQuery = ev.target.value; renderTl(); });
+
+    /* ================= 日历视图 ================= */
+    var tlView = "list", calMonth = 12, calDay = null;
+    function evDayList(e){
+      if (e.dl) return e.dl;
+      return [parseInt(e.d.split("-")[1], 10)];
+    }
+    function markFor(e){
+      var avo = '<span aria-hidden="true">🐶</span>';
+      var jim = '<img src="assets/a291feba37343.png" alt="" />';
+      var sea = '<img src="assets/aed042fdd1ba3.png" alt="" />';
+      var m;
+      if (e.air) m = '<img src="assets/af7126284f71a.png" alt="" />';
+      else if (e.trio) m = jim + sea + avo;
+      else if (e.cat === "duo") m = '<span aria-hidden="true">🤍</span>' + (e.avoTag ? avo : "");
+      else if (e.cat === "jim") m = e.bday ? avo : jim + (e.seaTag ? sea : "") + (e.avoTag ? avo : "");
+      else if (e.cat === "sea") m = sea + (e.avoTag ? avo : "");
+      else m = avo;
+      return '<span class="cal-mark">' + m + '</span>';
+    }
+    function renderCal(){
+      var list = filteredEvents();
+      var monthList = list.filter(function(e){ return e.m === calMonth && (!e.y || e.y === 2026); });
+      el("calTitle").textContent = "2026 年 " + calMonth + " 月";
+      var mAir = monthList.filter(function(e){ return e.air; }).length;
+      el("calCount").textContent = "本月 " + monthList.length + " 项" + (mAir ? "（含播出标记 " + mAir + " 项）" : "工作");
+      el("calPrev").disabled = calMonth <= 1;
+      el("calNext").disabled = calMonth >= 12;
+      var daysWith = {};
+      monthList.forEach(function(e){
+        evDayList(e).forEach(function(d){ (daysWith[d] = daysWith[d] || []).push(e); });
+      });
+      if (!calDay || !daysWith[calDay]){
+        var ks = Object.keys(daysWith);
+        calDay = ks.length ? parseInt(ks[0], 10) : 1;
+      }
+      var lead = (new Date(2026, calMonth - 1, 1).getDay() + 6) % 7;
+      var dim = new Date(2026, calMonth, 0).getDate();
+      var now = new Date();
+      var html = "";
+      for (var i = 0; i < lead; i++) html += '<div class="cal-cell empty"></div>';
+      for (var d = 1; d <= dim; d++){
+        var evs = daysWith[d] || [];
+        var isToday = now.getFullYear() === 2026 && now.getMonth() + 1 === calMonth && now.getDate() === d;
+        html += '<button type="button" class="cal-cell' + (d === calDay ? " sel" : "") + (isToday ? " today" : "") + '" data-day="' + d + '" aria-label="' + calMonth + '月' + d + '日' + (isToday ? "（今天）" : "") + '，共 ' + evs.length + ' 项工作">' +
+          '<span class="cd-row"><span class="cd">' + d + '</span>' + (evs.length ? '<span class="cc">' + evs.length + '项</span>' : "") + '</span>' +
+          (evs.length ? '<span class="cal-marks">' + evs.slice(0, 4).map(markFor).join("") + (evs.length > 4 ? '<span class="cc">+' + (evs.length - 4) + '</span>' : "") + '</span>' : "") +
+          (evs.length ? '<span class="cal-mini">' + esc(evs[0].t) + '</span>' : "") +
+          "</button>";
+      }
+      el("calGrid").innerHTML = html;
+      var cells = el("calGrid").querySelectorAll("[data-day]");
+      for (var j = 0; j < cells.length; j++){
+        cells[j].addEventListener("click", function(){ calDay = parseInt(this.getAttribute("data-day"), 10); renderCal(); });
+      }
+      var devs = daysWith[calDay] || [];
+      var dh = '<h4>' + calMonth + ' 月 ' + calDay + ' 日 · ' + devs.length + ' 项</h4>';
+      if (!devs.length) dh += '<p class="tl-empty">这一天没有符合当前筛选的工作。</p>';
+      devs.forEach(function(e){
+        dh += '<div class="entry"><span class="e-date">' + e.d + '</span>' +
+          '<span><span class="e-title">' + (e.air ? '<img class="air-ico" src="assets/af7126284f71a.png" alt="播出" />' : "") + esc(e.t) + '</span>' +
+          (e.x ? '<span class="e-detail">' + esc(e.x) + '</span>' : "") +
+          (e.link ? '<span class="e-detail"><a href="' + e.link + '" target="_blank" rel="noopener">' + esc(e.linkLabel || "来源链接") + '</a></span>' : "") + '</span>' +
+          '<span class="e-tags">' + tagsFor(e) + '</span></div>';
+      });
+      el("calDayDetail").innerHTML = dh;
+    }
+    function setView(v){
+      tlView = v;
+      el("viewListBtn").setAttribute("aria-pressed", v === "list" ? "true" : "false");
+      el("viewCalBtn").setAttribute("aria-pressed", v === "cal" ? "true" : "false");
+      el("tlListWrap").hidden = v !== "list";
+      el("tlCalWrap").hidden = v !== "cal";
+      if (v === "cal") renderCal();
+    }
+    el("viewListBtn").addEventListener("click", function(){ setView("list"); });
+    el("viewCalBtn").addEventListener("click", function(){ setView("cal"); });
+    el("calPrev").addEventListener("click", function(){ if (calMonth > 1){ calMonth--; calDay = null; renderCal(); } });
+    el("calNext").addEventListener("click", function(){ if (calMonth < 12){ calMonth++; calDay = null; renderCal(); } });
+    renderTl();
+
+
+    /* ================= 活动地图 ================= */
+    (function(){
+      /* 22 城：km 为与曼谷的大圆约距，flight 为飞行（或陆路）时间 */
+      var MAP_CITIES = [
+        {key:"bangkok", label:"曼谷", km:"", flight:"", hub:true},
+        {key:"korat", label:"呵叻", km:"约220 km", flight:"陆路约3h"},
+        {key:"chiangmai", label:"清迈", km:"约580 km", flight:"飞约1.5h"},
+        {key:"chiangrai", label:"清莱", km:"约690 km", flight:"飞约1.5h"},
+        {key:"phuket", label:"普吉", km:"约690 km", flight:"飞约1.5h"},
+        {key:"hochiminh", label:"胡志明", km:"约740 km", flight:"飞约1.5h"},
+        {key:"kualalumpur", label:"吉隆坡", km:"约1190 km", flight:"飞约2.1h"},
+        {key:"singapore", label:"新加坡", km:"约1430 km", flight:"飞约2.3h"},
+        {key:"macau", label:"澳门", km:"约1670 km", flight:"飞约2.6h"},
+        {key:"guangzhou", label:"广州", km:"约1700 km", flight:"飞约2.7h"},
+        {key:"hongkong", label:"香港", km:"约1730 km", flight:"飞约2.7h"},
+        {key:"taipei", label:"台北", km:"约2530 km", flight:"飞约3.7h"},
+        {key:"seoul", label:"首尔", km:"约3720 km", flight:"飞约5.1h"},
+        {key:"osaka", label:"大阪", km:"约4210 km", flight:"飞约5.7h"},
+        {key:"gunma", label:"群马", km:"约4580 km", flight:"经东京约6h"},
+        {key:"tokyo", label:"东京", km:"约4600 km", flight:"飞约6.2h"},
+        {key:"hanyu", label:"羽生", km:"约4610 km", flight:"经东京约6h"},
+        {key:"melbourne", label:"墨尔本", km:"约7370 km", flight:"飞约9h"},
+        {key:"madrid", label:"马德里", km:"约10180 km", flight:"飞约13h"},
+        {key:"newyork", label:"纽约", km:"约13930 km", flight:"飞约17h+转机"},
+        {key:"sanantonio", label:"圣安东尼奥", km:"约14800 km", flight:"飞约19h+转机"},
+        {key:"mexicocity", label:"墨西哥城", km:"约15740 km", flight:"飞约19h+转机"}
+      ];
+      var CITY_RULES = [
+        ["korat", /Korat|呵叻/],
+        ["chiangrai", /清莱/],
+        ["chiangmai", /清迈/],
+        ["phuket", /普吉|Phuket/],
+        ["hochiminh", /胡志明|Vietnam/],
+        ["kualalumpur", /吉隆坡|KLCC/],
+        ["singapore", /新加坡/],
+        ["macau", /澳门/],
+        ["hongkong", /香港/],
+        ["guangzhou", /广州/],
+        ["taipei", /台北|Taipei/],
+        ["seoul", /首尔 Xscala|Fanmeeting in Korea/],
+        ["osaka", /大阪/],
+        ["gunma", /群马/],
+        ["hanyu", /羽生/],
+        ["tokyo", /东京|TOKYO/],
+        ["melbourne", /墨尔本/],
+        ["madrid", /Madrid|马德里/],
+        ["newyork", /纽约/],
+        ["sanantonio", /圣安东尼奥|SAN ANTONIO/],
+        ["mexicocity", /墨西哥城|Mexico/]
+      ];
+      var OTHER_CITY = /马来西亚 Pop Up/;
+      var NOT_ON_MAP = /YouTube|TikTok|直播|Reel|线上|上架|官宣|播出|节目|第 6 集|MV 发布|媒体类|LINE 贴纸|地点未注明|公司出游|HEART RACE LIVE|oneD Exclusive LIVE|Workpoint23|12 月号封面/;
+      function mapCat(e){
+        if (e.trio) return "trio";
+        return e.cat;
+      }
+      function mapCityFor(e){
+        if (e.air || e.t === "Avocean 生日" || (e.y && e.y !== 2026)) return null;
+        var txt = e.t + " " + e.x;
+        for (var i = 0; i < CITY_RULES.length; i++){
+          if (CITY_RULES[i][1].test(txt)) return CITY_RULES[i][0];
+        }
+        if (OTHER_CITY.test(txt) || NOT_ON_MAP.test(txt)) return null;
+        return "bangkok";
+      }
+      var jimIco = '<img src="assets/a291feba37343.png" alt="" />';
+      var seaIco = '<img src="assets/aed042fdd1ba3.png" alt="" />';
+      var CAT_MARK = {
+        duo: "🤍",
+        trio: jimIco + seaIco + "🐶",
+        jim: jimIco,
+        sea: seaIco,
+        avo: "🐶"
+      };
+      var CAT_LABEL = {duo:"双人", trio:"一家三口", jim:"Jimmy 个人", sea:"Sea 个人", avo:"窝窝个人"};
+      function entryMark(e){
+        var mark = CAT_MARK[mapCat(e)];
+        if (e.seaTag && mapCat(e) === "jim") mark += seaIco;
+        if (e.avoTag && !e.trio && e.cat !== "avo") mark += "🐶";
+        return mark;
+      }
+      var byCity = {};
+      MAP_CITIES.forEach(function(c){ byCity[c.key] = []; });
+      EVENTS.forEach(function(e){
+        var key = mapCityFor(e);
+        if (key && byCity[key]) byCity[key].push(e);
+      });
+      MAP_CITIES.forEach(function(c){
+        byCity[c.key].sort(function(a, b){ return a.m - b.m || (a.d < b.d ? -1 : a.d > b.d ? 1 : 0); });
+      });
+      function entryHtml(e){
+        return '<div class="map-entry"><span class="map-entry-date">' + e.d + '</span>' +
+          '<span><span class="map-entry-title">' + esc(e.t) + '</span>' +
+          '<span class="map-entry-detail">' + esc(e.x || "场馆未注明") + '</span></span>' +
+          '<span class="map-entry-mark" title="' + CAT_LABEL[mapCat(e)] + '">' + entryMark(e) + '</span></div>';
+      }
+      var html = "";
+      MAP_CITIES.forEach(function(c, idx){
+        var list = byCity[c.key];
+        var counts = {duo:0, trio:0, jim:0, sea:0, avo:0};
+        list.forEach(function(e){ counts[mapCat(e)]++; });
+        var chips = ["duo","trio","jim","sea","avo"].filter(function(k){ return counts[k] > 0; }).map(function(k){
+          return '<span class="city-chip" title="' + CAT_LABEL[k] + '">' + CAT_MARK[k] + " " + counts[k] + "</span>";
+        }).join("");
+        var panel = "";
+        if (c.key === "bangkok"){
+          var curM = 0;
+          list.forEach(function(e){
+            if (e.m !== curM){
+              curM = e.m;
+              var mc = list.filter(function(x){ return x.m === curM; }).length;
+              panel += '<div class="map-month">' + MONTHNAME[curM] + ' · ' + mc + ' 项</div>';
+            }
+            panel += entryHtml(e);
+          });
+        } else {
+          ["duo","trio","jim","sea","avo"].forEach(function(k){
+            var sub = list.filter(function(e){ return mapCat(e) === k; });
+            if (!sub.length) return;
+            panel += '<div class="map-cat-head">' + CAT_MARK[k] + " " + CAT_LABEL[k] + " · " + sub.length + " 项</div>" + sub.map(entryHtml).join("");
+          });
+          if (!list.length) panel = '<p class="tl-empty">该城市暂无已落点活动。</p>';
+        }
+        html += '<article class="city-row' + (idx === 0 ? " map-selected" : "") + '" data-city-index="' + idx + '">' +
+          '<button type="button" class="city-head" aria-expanded="' + (idx === 0 ? "true" : "false") + '" aria-controls="cityPanel' + idx + '">' +
+          '<span class="city-num">' + (idx + 1) + '</span>' +
+          '<span><span class="city-name">' + c.label + '</span><span class="city-total">' + list.length + ' 项</span>' + (c.hub ? '' : '<span class="city-dist">' + c.km + ' · ' + c.flight + '</span>') +
+          '<span class="city-chips">' + chips + '</span></span>' +
+          '<span class="city-chevron" aria-hidden="true">' + (idx === 0 ? "▴" : "▾") + '</span></button>' +
+          '<div class="city-panel' + (c.key === "bangkok" ? " bangkok-panel" : "") + '" id="cityPanel' + idx + '"' + (idx === 0 ? "" : " hidden") + '>' + panel + '</div></article>';
+      });
+      el("cityList").innerHTML = html;
+      var mappedTotal = MAP_CITIES.reduce(function(sum, c){ return sum + byCity[c.key].length; }, 0);
+      el("mapNote").textContent = "已落点 " + mappedTotal + " 项（22 座城市），其中曼谷 " + byCity.bangkok.length + " 项（含周边场馆；泰国线下活动未写场馆者归入曼谷，清单中注明）。线上直播、播出标记与未注明城市的活动（如 11/7 马来西亚 Pop Up 店，档案未标城市）不落点，仍保留在上方时间线。类别计数按活动主类别计；嘉宾同场的活动，清单标记另加对应图标。上海签售会两场已取消未办，不落点。";
+
+      var rows = Array.prototype.slice.call(el("cityList").querySelectorAll(".city-row"));
+      /* 真实底图：落点坐标为图片百分比（Web-Mercator 投影对位）；
+         pins 每项 [城市key, x, y, 标签中心x, 标签中心y, 手机标签x, 手机标签y]，密集处标签引线错开 */
+      var MAP_VIEWS = [
+        {id:"asia", title:"", file:"assets/af5f34ae06de3.jpg", w:1400, h:1329, hub:"bangkok", alt:"亚洲真实地图底图，曼谷为枢纽连到各活动城市", pins:[
+          ["bangkok",10.21,71.23,20,75,46,73],
+          ["korat",13.46,68.51,24,68.5,18,67],
+          ["chiangmai",7.11,59.96,19,62,44,62],
+          ["chiangrai",8.86,57.4,19,55,18,56],
+          ["phuket",5.9,84.09,16,84,15,83],
+          ["hochiminh",22.71,77.68,37,80.5,66,84],
+          ["kualalumpur",12.63,94.33,20,91.5,17,93.5],
+          ["singapore",16.98,98.17,34,96.5,48,94.5],
+          ["macau",36.82,52.13,20,47.5,16,46],
+          ["guangzhou",36.25,49.97,40,42,40,37],
+          ["hongkong",38.1,51.85,50,55,56,52],
+          ["taipei",53.19,45.49,65,44,70,41],
+          ["seoul",64.24,13.86,60,7,74,6],
+          ["osaka",81.64,21.5,72,27,56,28],
+          ["gunma",88.9,17.02,80,10.5,42,14],
+          ["tokyo",90.1,18.92,89,28.5,86,27],
+          ["hanyu",89.89,17.6,79,18,72,16]
+        ]},
+        {id:"thailand", title:"泰国放大", file:"assets/a14d7ae766eb7.jpg", w:760, h:1733, hub:"bangkok", alt:"泰国真实地图底图放大图", pins:[
+          ["bangkok",50.03,49.02,50,57],
+          ["korat",74.21,40.63,68,34],
+          ["chiangmai",27.05,14.2,66,19],
+          ["chiangrai",40.01,6.3,68,9],
+          ["phuket",18.07,88.76,48,88.5]
+        ]},
+        {id:"europe", title:"欧洲", file:"assets/ae49f54a61146.jpg", w:760, h:659, hub:null, alt:"欧洲真实地图底图，马德里落点", pins:[
+          ["madrid",41.03,59.87,64,60]
+        ]},
+        {id:"americas", title:"美洲", file:"assets/a2df37fee96ad.jpg", w:900, h:661, hub:null, alt:"美洲真实地图底图，纽约、圣安东尼奥、墨西哥城落点", pins:[
+          ["newyork",82.53,31.99,78,17],
+          ["sanantonio",43.66,61.83,29,50],
+          ["mexicocity",42.65,85.54,68,86]
+        ]},
+        {id:"australia", title:"澳洲", file:"assets/a25b2d3f7a8ac.jpg", w:640, h:579, hub:null, alt:"澳洲真实地图底图，墨尔本落点", pins:[
+          ["melbourne",49.66,65.24,50,80]
+        ]}
+      ];
+      var cityIndexByKey = {};
+      MAP_CITIES.forEach(function(c, idx){ cityIndexByKey[c.key] = idx; });
+      var allPins = []; /* {idx, btn, label}，同一城市可在多张图出现 */
+      var viewState = []; /* {view, leadersSvg, items:[{pin, labelEl}]} */
+      function arcPath(x1, y1, x2, y2){
+        var mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+        var dx = x2 - x1, dy = y2 - y1;
+        var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+        var bow = Math.min(dist * 0.16, 90);
+        var cx = mx - dy / dist * bow, cy = my + dx / dist * bow;
+        return "M" + x1.toFixed(1) + " " + y1.toFixed(1) + " Q" + cx.toFixed(1) + " " + cy.toFixed(1) + " " + x2.toFixed(1) + " " + y2.toFixed(1);
+      }
+      function buildMapView(view){
+        var vh = Math.round(1000 * view.h / view.w);
+        var hubPin = null;
+        view.pins.forEach(function(pin){ if (pin[0] === view.hub) hubPin = pin; });
+        var arcs = "";
+        if (hubPin){
+          view.pins.forEach(function(pin){
+            if (pin[0] === view.hub) return;
+            arcs += '<path class="map-arc" d="' + arcPath(hubPin[1] * 10, hubPin[2] * vh / 100, pin[1] * 10, pin[2] * vh / 100) + '"></path>';
+          });
+        }
+        var wrap = document.createElement("div");
+        wrap.className = "real-map" + (view.id === "asia" ? "" : " inset-map");
+        wrap.style.aspectRatio = view.w + " / " + view.h;
+        wrap.setAttribute("role", "group");
+        wrap.setAttribute("aria-label", view.alt);
+        wrap.innerHTML = '<img class="map-bg" src="' + view.file + '" alt="' + view.alt + '" loading="lazy" />' +
+          '<svg class="map-svg" viewBox="0 0 1000 ' + vh + '" aria-hidden="true" focusable="false">' + arcs + '<g class="map-leaders"></g></svg>' +
+          '<span class="map-attr">Esri, HERE, Garmin, © OpenStreetMap contributors</span>';
+        var items = [];
+        view.pins.forEach(function(pin){
+          var idx = cityIndexByKey[pin[0]];
+          var c = MAP_CITIES[idx];
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "map-pin" + (c.hub ? " pin-hub" : "") + (idx === 0 ? " pin--on" : "");
+          btn.setAttribute("aria-label", c.label + (c.hub ? "，枢纽城市" : "，" + c.km + "，" + c.flight) + "，" + byCity[c.key].length + " 项活动，查看清单");
+          btn.setAttribute("aria-expanded", idx === 0 ? "true" : "false");
+          btn.setAttribute("aria-controls", "cityPanel" + idx);
+          btn.style.left = pin[1] + "%";
+          btn.style.top = pin[2] + "%";
+          btn.innerHTML = '<span class="pin-dot">' + (idx + 1) + "</span>";
+          btn.addEventListener("click", function(){ setCityOpen(idx, true, true); });
+          wrap.appendChild(btn);
+          var label = document.createElement("div");
+          label.className = "map-label" + (idx === 0 ? " label--on" : "");
+          label.innerHTML = c.label + "<small>" + (c.hub ? byCity[c.key].length + " 项" : c.km + " · " + c.flight) + "</small>";
+          label.addEventListener("click", function(){ setCityOpen(idx, true, true); });
+          wrap.appendChild(label);
+          allPins.push({idx: idx, btn: btn, label: label});
+          items.push({pin: pin, labelEl: label});
+        });
+        viewState.push({view: view, vh: vh, leaders: wrap.querySelector(".map-leaders"), items: items});
+        return wrap;
+      }
+      (function(){
+        var host = el("mapWrap");
+        host.appendChild(buildMapView(MAP_VIEWS[0]));
+        var cap = document.createElement("p");
+        cap.className = "map-caption";
+        cap.textContent = "亚洲主图：曼谷为枢纽，弧线连到各城；标签为距曼谷约距与飞行时间。最远是墨西哥城，约15740 km、飞约19h+转机；最近的呵叻约220 km，陆路约3h。";
+        host.appendChild(cap);
+        var grid = document.createElement("div");
+        grid.className = "inset-grid";
+        MAP_VIEWS.slice(1).forEach(function(view){
+          var card = document.createElement("div");
+          card.className = "inset-card " + view.id + "-card";
+          var h = document.createElement("h3");
+          h.textContent = view.title;
+          card.appendChild(h);
+          card.appendChild(buildMapView(view));
+          grid.appendChild(card);
+        });
+        host.appendChild(grid);
+      })();
+      function layoutMapLabels(){
+        var mobile = window.innerWidth <= 720;
+        viewState.forEach(function(st){
+          var leaders = "";
+          st.items.forEach(function(it){
+            var pin = it.pin;
+            var lx = (mobile && pin[5] != null) ? pin[5] : pin[3];
+            var ly = (mobile && pin[6] != null) ? pin[6] : pin[4];
+            it.labelEl.style.left = lx + "%";
+            it.labelEl.style.top = ly + "%";
+            leaders += '<line class="map-leader-line" x1="' + (pin[1] * 10) + '" y1="' + (pin[2] * st.vh / 100) +
+              '" x2="' + (lx * 10) + '" y2="' + (ly * st.vh / 100) + '"></line>';
+          });
+          st.leaders.innerHTML = leaders;
+        });
+      }
+      layoutMapLabels();
+      var mapResizeTimer = null;
+      window.addEventListener("resize", function(){
+        clearTimeout(mapResizeTimer);
+        mapResizeTimer = setTimeout(layoutMapLabels, 120);
+      });
+      function setCityOpen(index, open, scroll){
+        rows.forEach(function(row, i){
+          var head = row.querySelector(".city-head");
+          var panel = row.querySelector(".city-panel");
+          var chev = row.querySelector(".city-chevron");
+          var isOpen = i === index && open;
+          panel.hidden = !isOpen;
+          head.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          chev.textContent = isOpen ? "▴" : "▾";
+          row.classList.toggle("map-selected", isOpen);
+        });
+        allPins.forEach(function(p){
+          var isOpen = p.idx === index && open;
+          p.btn.classList.toggle("pin--on", isOpen);
+          p.btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          p.label.classList.toggle("label--on", isOpen);
+        });
+        if (scroll && index !== null && open && rows[index]) rows[index].scrollIntoView({block:"start"});
+      }
+      rows.forEach(function(row, index){
+        row.querySelector(".city-head").addEventListener("click", function(){
+          var panel = row.querySelector(".city-panel");
+          setCityOpen(index, panel.hidden, false);
+        });
+      });
+    })();
+
+    /* ================= Q 进度 ================= */
+    (function(){
+      var html = "";
+      QLIST.forEach(function(q, i){
+        html += '<div class="q-item' + (i === QLIST.length - 1 ? " latest" : "") + '">' +
+          q[1] + ' · ' + q[0] +
+          (q[2] ? '<span class="q-pending">待确认</span>' : '') + '</div>';
+      });
+      el("qTrack").innerHTML = html;
+    })();
+
+    /* ================= 照片墙 + 大图 ================= */
+    var galFilter = "all", visiblePhotos = PHOTOS.slice(), lbIndex = 0;
+    function renderGal(){
+      var defs = [
+        {key:"all", label:"全部", count:PHOTOS.length},
+        {key:"q", label:"Q 系列片场", count:PHOTOS.filter(function(p){return p.g==="q";}).length},
+        {key:"prep", label:"录歌 / 打戏排练", count:PHOTOS.filter(function(p){return p.g==="prep";}).length}
+      ];
+      makeFilters("galFilters", defs, galFilter, function(k){ galFilter = k; renderGal(); });
+      visiblePhotos = [];
+      var html = "";
+      GAL_GROUPS.forEach(function(gr){
+        var isQ = gr.key !== "prep";
+        if (galFilter === "q" && !isQ) return;
+        if (galFilter === "prep" && isQ) return;
+        var items = PHOTOS.filter(function(p){ return p.grp === gr.key; });
+        html += '<div class="gal-group"><div class="gal-group-head"><h3>' + esc(gr.title) + '</h3>' +
+          '<span class="g-meta">' + esc(gr.meta) + (items.length ? ' · ' + items.length + ' 张' : '') + '</span></div>';
+        if (items.length){
+          html += '<div class="gal-grid">' + items.map(function(p){
+            var idx = visiblePhotos.length;
+            visiblePhotos.push(p);
+            return '<figure class="gal-item"><button type="button" data-lb="' + idx + '" aria-label="查看大图：' + esc(p.alt) + '">' +
+              '<img src="assets/' + p.f + '" alt="' + esc(p.alt) + '" loading="lazy" /></button>' +
+              '<figcaption><span>' + esc(p.q) + (p.g === "q" ? ' · 片场' : '') + '</span><span class="g-d">' + p.d + '</span></figcaption></figure>';
+          }).join("") + '</div>';
+        } else if (gr.empty){
+          html += '<div class="gal-empty">' + esc(gr.empty) + '</div>';
+        }
+        html += '</div>';
+      });
+      el("galGroups").innerHTML = html;
+      var btns = el("galGroups").querySelectorAll("[data-lb]");
+      for (var i = 0; i < btns.length; i++){
+        btns[i].addEventListener("click", function(){ openLb(parseInt(this.getAttribute("data-lb"), 10)); });
+      }
+    }
+    var lbList = [];
+    function openLb(i){
+      lbList = visiblePhotos.map(function(p){
+        return {src: "assets/" + p.f, alt: p.alt,
+          cap: p.q + " · " + p.d + " · 《I Will Always Save You》片场 · 来源 @alwayssaveyou"};
+      });
+      showLb(i);
+    }
+    function showLb(i){
+      if (!lbList.length) return;
+      lbIndex = (i + lbList.length) % lbList.length;
+      var p = lbList[lbIndex];
+      el("lbImg").src = p.src;
+      el("lbImg").alt = p.alt;
+      el("lbCap").textContent = p.cap + "（" + (lbIndex + 1) + " / " + lbList.length + "）";
+      el("lightbox").classList.add("open");
+    }
+    /* 高光照片复用同一灯箱：在各自高光带内前后翻 */
+    (function(){
+      var grids = document.querySelectorAll(".uno-grid");
+      grids.forEach(function(grid){
+        var btns = grid.querySelectorAll("[data-hl]");
+        if (!btns.length) return;
+        var srcLine = grid.parentNode.querySelector(".hl-src");
+        var items = Array.prototype.map.call(btns, function(btn){
+          var img = btn.querySelector("img");
+          var cap = btn.parentNode.querySelector("figcaption");
+          return {src: img.getAttribute("src"), alt: img.alt,
+            cap: (cap ? cap.textContent : "") + (srcLine ? " · " + srcLine.textContent : "")};
+        });
+        btns.forEach(function(btn, idx){
+          btn.addEventListener("click", function(){ lbList = items; showLb(idx); });
+        });
+      });
+    })();
+    /* 制作历程照片复用同一灯箱：在各自节点内前后翻 */
+    (function(){
+      var grids = document.querySelectorAll(".prod-photos");
+      grids.forEach(function(grid){
+        var btns = grid.querySelectorAll("[data-prod]");
+        if (!btns.length) return;
+        var card = grid.closest(".prod-card");
+        var dateEl = card ? card.querySelector(".prod-date") : null;
+        var titleEl = card ? card.querySelector("h4") : null;
+        var nodeCap = (titleEl ? titleEl.textContent : "制作历程") + (dateEl ? " · " + dateEl.textContent : "");
+        var items = Array.prototype.map.call(btns, function(btn){
+          var img = btn.querySelector("img");
+          var cap = btn.parentNode.querySelector("figcaption");
+          return {src: img.getAttribute("src"), alt: img.alt,
+            cap: nodeCap + (cap ? " · " + cap.textContent : "") + " · 《I Will Always Save You》制作历程"};
+        });
+        btns.forEach(function(btn, idx){
+          btn.addEventListener("click", function(){ lbList = items; showLb(idx); });
+        });
+      });
+    })();
+    function closeLb(){ el("lightbox").classList.remove("open"); }
+    el("lbClose").addEventListener("click", closeLb);
+    el("lbPrev").addEventListener("click", function(){ showLb(lbIndex - 1); });
+    el("lbNext").addEventListener("click", function(){ showLb(lbIndex + 1); });
+    el("lightbox").addEventListener("click", function(ev){ if (ev.target === this) closeLb(); });
+    document.addEventListener("keydown", function(ev){
+      if (!el("lightbox").classList.contains("open")) return;
+      if (ev.key === "Escape") closeLb();
+      if (ev.key === "ArrowLeft") showLb(lbIndex - 1);
+      if (ev.key === "ArrowRight") showLb(lbIndex + 1);
+    });
+    renderGal();
+
+    /* ================= 预告片 / 招商片字幕切换（两个播放器互不干扰） ================= */
+    (function(){
+      ["trailerVideo", "pilotVideo"].forEach(function(id){
+        var v = el(id);
+        if (!v) return;
+        var btns = document.querySelectorAll('[data-video="' + id + '"][data-track]');
+        function setTrack(idx){
+          for (var i = 0; i < v.textTracks.length; i++){
+            v.textTracks[i].mode = (i === idx) ? "showing" : "hidden";
+          }
+          btns.forEach(function(b){
+            b.setAttribute("aria-pressed", parseInt(b.getAttribute("data-track"), 10) === idx ? "true" : "false");
+          });
+        }
+        btns.forEach(function(b){
+          b.addEventListener("click", function(){ setTrack(parseInt(b.getAttribute("data-track"), 10)); });
+        });
+        setTrack(-1);
+      });
+    })();
+
+    /* ================= 里程碑 ================= */
+    el("mileList").innerHTML = MILES.map(function(m){
+      return '<div class="mile"><span class="m-date">' + m[0] + '</span><span><span class="m-title">' + esc(m[1]) + '</span>' + (m[2] ? '<br /><span class="m-detail">' + esc(m[2]) + '</span>' : '') + '</span></div>';
+    }).join("");
+    </script>
+    <script>
+    /* ================= 塔罗小占卜（INTHU TAROT CARDS） ================= */
+    (function(){
+      /* [牌面文件, 英文名, 中文名, 剧集(null 或 1-10), 关键词, 牌义, 祝福] */
+      var CARDS = [["assets/aaed5e9282414.jpg", "The Fool", "愚者", 3, "新的开始、冒险、自由", "一张白纸在你面前摊开。今天适合迈出那一步，不必想得太远，先出发，风景会在路上出现。", "愿你像第一次追星那样，眼睛亮亮地往前走。"], ["assets/a78d29078b240.jpg", "The Magician", "魔术师", null, "创造力、行动、资源俱足", "你手里的工具比你以为的多。把想法变成行动的一天，主动开口、主动争取，好事会回应你。", "愿你所想即所得，动手就有回响。"], ["assets/a2c20d0a0fa73.jpg", "The High Priestess", "女祭司", null, "直觉、潜意识、静待", "答案不在吵闹处，在你心里。今天少说话、多感受，梦里或直觉里的小声音值得听一听。", "愿你安安静静，也被温柔以待。"], ["assets/aca3eb470c2bd.jpg", "The Empress", "皇后", null, "丰盛、滋养、创造", "适合享受和照顾自己的一天。吃点好吃的，亲近自然，你的温柔会让身边的人都舒服。", "愿你被生活好好滋养，日子丰盛。"], ["assets/a401b61b1a68d.jpg", "The Emperor", "皇帝", null, "秩序、掌控、稳定", "把事情排好顺序，局面就会稳下来。今天适合定计划、守承诺，稳稳地推进比冲刺更有效。", "愿你脚下有地，心里有数。"], ["assets/a48959f01079b.jpg", "The Hierophant", "教皇", null, "传统、指引、学习", "向有经验的人请教会有收获。今天适合学习、听劝，规矩里藏着捷径。", "愿你遇见愿意拉你一把的前辈。"], ["assets/ac9c7bcec7caa.jpg", "The Lovers", "恋人", 6, "爱情、选择、契合", "心与心的靠近。今天适合表白心意、做跟随内心的选择，契合的人和事会向你靠拢。", "愿你喜欢的，也正好喜欢你。"], ["assets/a0ed1781028d9.jpg", "The Chariot", "战车", null, "意志、前进、胜利", "方向定了就别回头。今天适合全力推进一件事，你的意志力足够带你冲过终点。", "愿你一路绿灯，旗开得胜。"], ["assets/a44eb96c4ebe4.jpg", "Strength", "力量", null, "温柔的坚定、耐心", "真正的力量是柔软的。今天用耐心代替较劲，慢慢来，反而走得更远。", "愿你温柔而有力，被世界轻轻抱住。"], ["assets/ad82495575dbd.jpg", "The Hermit", "隐者", null, "内省、独处、寻光", "给自己留一段独处时间。今天适合复盘、读书、想清楚一件事，灯在你自己手里。", "愿你在安静里找到自己的光。"], ["assets/a4f0f55bf2359.jpg", "Wheel of Fortune", "命运之轮", 1, "转机、命运、周期", "轮子在转，好运正在靠近。意外的机会可能今天出现，张开手接住它。", "愿好运的轮子正好停在你面前。"], ["assets/a06ff8478fb61.jpg", "Justice", "正义", null, "公平、因果、平衡", "种什么得什么。今天适合把账算清、把话说清，公平的决定会带来长久的安心。", "愿你的每一分努力都被看见。"], ["assets/a918f9a376547.jpg", "The Hanged Man", "倒吊人", null, "换个角度、等待、放下", "暂时停一停不是认输。换个角度看问题，答案可能就在你倒过来看的那一刻出现。", "愿你放下包袱，轻装上路。"], ["assets/ab4bb174bdf71.jpg", "Death", "死神", null, "结束与新生、蜕变", "一段旧章节合上了，新的一页正在打开。告别不可怕，它是给更好的人和事腾位置。", "愿你告别旧的，迎来新的好。"], ["assets/a56c00594a4a2.jpg", "Temperance", "节制", 4, "调和、耐心、恰到好处", "不急不缓，恰到好处。今天适合调和关系、平衡作息，细水长流的节奏最养人。", "愿你的日子不慌不忙，刚刚好。"], ["assets/ae24c832b48dd.jpg", "The Devil", "恶魔", 8, "欲望、束缚、看清执念", "看看有什么正在悄悄绑住你——熬夜、刷手机、放不下的人。看清了，就能松绑。", "愿你挣脱小执念，睡个好觉。"], ["assets/ae3dd798c8861.jpg", "The Tower", "高塔", 7, "突变、打破重建", "计划可能被打乱，但打乱的是不牢固的部分。今天适合顺势重建，新的结构会更结实。", "愿你遇变不惊，越挫越勇。"], ["assets/a1c8fbec764ea.jpg", "The Star", "星星", 5, "希望、疗愈、灵感", "星星在夜空里亮着，希望也是。今天适合许愿、创作、给自己打气，灵感会来敲门。", "愿你抬头有星，心里有光。"], ["assets/a62e00d08b520.jpg", "The Moon", "月亮", 9, "梦境、不安、潜意识", "心里有点雾蒙蒙是正常的。今天别急着下结论，先睡一觉，明天雾会散一些。", "愿你今晚做个甜甜的梦。"], ["assets/a5478df10cc74.jpg", "The Sun", "太阳", null, "快乐、成功、明朗", "阳光满格的一天！适合出门、见朋友、庆祝小胜利，你的笑容会感染身边的人。", "愿你像太阳一样，明亮又温暖。"], ["assets/a3ae715f81629.jpg", "Judgement", "审判", 2, "觉醒、召唤、新生", "心里有个声音在召唤你做决定。今天适合翻开新篇章，过去的经验都在为这一刻铺路。", "愿你听见召唤，勇敢回应。"], ["assets/a8d83cf46c402.jpg", "The World", "世界", 10, "圆满、完成、整合", "一个圆满的句号。今天适合收尾、庆祝完成，所有的努力拼成了完整的图。", "愿你所求皆圆满，所行皆坦途。"], ["assets/a59bfa0d51c82.jpg", "Ace of Cups", "圣杯王牌", null, "情感新芽、喜悦", "心里涌起新的情感或灵感。今天适合表达好感、开始一段温暖的关系。", "愿你的心杯装满甜甜的喜悦。"], ["assets/ab2de18245031.jpg", "Two of Cups", "圣杯二", null, "相遇、默契", "一对一的美好连接。今天适合和重要的人好好聊聊，默契会在对话里生长。", "愿你遇见懂你的人。"], ["assets/a2912ee4a1564.jpg", "Three of Cups", "圣杯三", null, "欢聚、友情", "朋友相聚的快乐。今天适合约饭、分享好消息，快乐翻倍。", "愿你身边总有一起笑的人。"], ["assets/a5c00e4e7f13a.jpg", "Four of Cups", "圣杯四", null, "倦怠、错过", "有点提不起劲？抬头看看，机会可能就在你没注意的地方。今天适合换个环境透透气。", "愿你抬头看见送上门的好。"], ["assets/a58cd0a9314bd.jpg", "Five of Cups", "圣杯五", null, "失落、放下", "为打翻的杯子难过也没关系，记得身后还有没倒的。今天适合安慰自己，然后转身向前。", "愿你放下遗憾，抱住还在的。"], ["assets/a1321093d7e9b.jpg", "Six of Cups", "圣杯六", null, "回忆、纯真", "旧时光的温暖找上门。今天适合联系老朋友、翻翻旧照片，童年的快乐还在。", "愿你被美好的回忆轻轻抱住。"], ["assets/a993a7e9d52e1.jpg", "Seven of Cups", "圣杯七", null, "幻想、选择", "选项太多眼花缭乱。今天把幻想落地，选一个最想要的，先做起来。", "愿你选的，就是对的。"], ["assets/af5cb59b6b84d.jpg", "Eight of Cups", "圣杯八", null, "离开、寻找", "是时候离开不再滋养你的地方了。今天适合放下消耗，走向更想要的生活。", "愿你转身的背影也帅气。"], ["assets/af4114a02f165.jpg", "Nine of Cups", "圣杯九", null, "满足、心愿", "心愿卡！想要的正在靠近。今天适合许愿并享受当下的满足感。", "愿你心想事成，美梦成真。"], ["assets/a84d457bc981b.jpg", "Ten of Cups", "圣杯十", null, "幸福、圆满", "情感的圆满。今天适合和家人朋友在一起，幸福就在日常里。", "愿你爱的人都在身边。"], ["assets/a6cfc18a2a544.jpg", "Page of Cups", "圣杯侍从", null, "好消息、好奇", "一封带着情感的好消息在路上。今天保持好奇，惊喜可能来自一句话。", "愿好消息快快敲你的门。"], ["assets/a2316d660b097.jpg", "Knight of Cups", "圣杯骑士", null, "浪漫、追求", "带着心意出发。今天适合表达浪漫、为喜欢的人和事主动一点。", "愿你的真心被温柔接住。"], ["assets/aaa5407b314c8.jpg", "Queen of Cups", "圣杯皇后", null, "体贴、直觉", "你的体贴是天赋。今天适合倾听和陪伴，也别忘了照顾自己的情绪。", "愿你被世界温柔以待。"], ["assets/aaa6006b4eb7f.jpg", "King of Cups", "圣杯国王", null, "包容、沉稳", "情绪稳定，包容大度。今天适合做那个让大家安心的人。", "愿你心宽似海，波澜不惊。"], ["assets/a0609775badbb.jpg", "Ace of Pentacles", "星币王牌", null, "机会、财富新芽", "一个实在的机会出现。今天适合谈钱、谈合作，种子种下就会发芽。", "愿你财运亨通，机会多多。"], ["assets/aee2071ca25ed.jpg", "Two of Pentacles", "星币二", null, "平衡、周转", "多件事要平衡。今天排好优先级，忙而不乱，你能兼顾得很好。", "愿你游刃有余，左右逢源。"], ["assets/a0a81944bcf16.jpg", "Three of Pentacles", "星币三", null, "合作、技艺", "团队合作出成果。今天适合请教、协作，你的专业会被认可。", "愿你和伙伴配合默契，事半功倍。"], ["assets/ae90f341f2c9f.jpg", "Four of Pentacles", "星币四", null, "守成、安全感", "守住已有的成果。今天适合理财、整理，给自己一份安全感。", "愿你稳稳当当，积少成多。"], ["assets/a76bead9511c9.jpg", "Five of Pentacles", "星币五", null, "困境、求助", "有点难的时候，别硬撑。今天适合开口求助，门外其实有人愿意拉你。", "愿你困难时总有人伸手。"], ["assets/a977346f4f755.jpg", "Six of Pentacles", "星币六", null, "给予、分享", "给予带来流动。今天适合分享和帮忙，你的好意会以别的方式回来。", "愿你给予的，都变成福气回来。"], ["assets/a8149e9699715.jpg", "Seven of Pentacles", "星币七", null, "等待收获、耐心", "种下的还在长。今天适合耐心等待、评估进度，收获在路上了。", "愿你的等待都有回响。"], ["assets/aea751794c881.jpg", "Eight of Pentacles", "星币八", null, "勤奋、精进", "埋头苦干的一天。今天适合练习和打磨技能，熟能生巧。", "愿你的每一分努力都算数。"], ["assets/ad147d2947727.jpg", "Nine of Pentacles", "星币九", null, "富足、独立", "靠自己过得很好。今天适合享受成果、犒劳自己，你值得。", "愿你独立又富足，闪闪发光。"], ["assets/a322179956a2a.jpg", "Ten of Pentacles", "星币十", null, "家业、长久", "长久的安稳。今天适合陪家人、规划未来，根基扎稳了什么都好。", "愿你家宅安宁，福泽绵长。"], ["assets/aead5aeabed17.jpg", "Page of Pentacles", "星币侍从", null, "学习、新计划", "一个值得学习的新方向。今天适合报名课程、做新计划，踏实起步。", "愿你学什么会什么。"], ["assets/aa1988a086b22.jpg", "Knight of Pentacles", "星币骑士", null, "踏实、可靠", "一步一个脚印。今天适合处理琐事、兑现承诺，可靠就是你的魅力。", "愿你稳扎稳打，步步为营。"], ["assets/aac8d0a1a62bb.jpg", "Queen of Pentacles", "星币皇后", null, "务实、滋养", "把日子过得有滋有味。今天适合打理生活、照顾家人，温暖又务实。", "愿你的生活热气腾腾。"], ["assets/a14c76eff503d.jpg", "King of Pentacles", "星币国王", null, "成就、稳健", "事业与财富的稳健。今天适合做长远决定，你的经验是最好的底气。", "愿你事业有成，财源稳健。"], ["assets/a5c5595169c9b.jpg", "Ace of Swords", "宝剑王牌", null, "突破、真相", "思路豁然开朗。今天适合做决定、说真话，真相会带来自由。", "愿你拨云见日，思路清明。"], ["assets/a48351f3cf259.jpg", "Two of Swords", "宝剑二", null, "僵局、抉择", "两个选项卡住了？摘下眼罩看看，其实答案已经在心里了。", "愿你做出不后悔的选择。"], ["assets/aceccace80b39.jpg", "Three of Swords", "宝剑三", null, "心痛、释怀", "有点扎心的话或事。今天允许自己难过一下，然后让它过去，伤口会愈合。", "愿你的心被轻轻治愈。"], ["assets/a30213c7a1b5c.jpg", "Four of Swords", "宝剑四", null, "休息、恢复", "该休息了。今天适合放空、睡觉、什么都不做，恢复也是一种前进。", "愿你睡个好觉，满血复活。"], ["assets/ad74a297e16dc.jpg", "Five of Swords", "宝剑五", null, "争执、放下胜负", "赢了争论输了关系不划算。今天适合退一步，留一点体面给彼此。", "愿你放下胜负，赢得人心。"], ["assets/ac5a010ad38ff.jpg", "Six of Swords", "宝剑六", null, "过渡、远行", "正在驶向平静的水域。今天适合启程、过渡到新阶段，风浪在身后了。", "愿你一路顺风，抵达平静。"], ["assets/a2159f45d8187.jpg", "Seven of Swords", "宝剑七", null, "机敏、策略", "需要动点脑筋。今天适合用巧劲解决问题，但记得光明磊落。", "愿你机智过人，化险为夷。"], ["assets/a14148c5c437e.jpg", "Eight of Swords", "宝剑八", null, "束缚、突破", "觉得被困住了？绳子其实很松。今天动一动、试一试，出口就在眼前。", "愿你挣脱束缚，自由呼吸。"], ["assets/a613ad616d3c8.jpg", "Nine of Swords", "宝剑九", null, "焦虑、夜不能寐", "夜里想太多。今天把担忧写下来，关灯睡觉，明天的你会更有办法。", "愿你放下焦虑，安睡整夜。"], ["assets/abe9524f581d0.jpg", "Ten of Swords", "宝剑十", null, "触底、重生", "最难的已经过去了。触底之后就是反弹，今天适合重新开始。", "愿你否极泰来，重新出发。"], ["assets/ad50d41fb25d6.jpg", "Page of Swords", "宝剑侍从", null, "消息、警觉", "留意新消息。今天保持警觉和好奇，信息就是机会。", "愿你耳聪目明，抢占先机。"], ["assets/ab1ac4bf703cd.jpg", "Knight of Swords", "宝剑骑士", null, "果断、冲刺", "说干就干。今天适合快速行动、直奔目标，犹豫只会错过。", "愿你雷厉风行，所向披靡。"], ["assets/ae078ccb09a23.jpg", "Queen of Swords", "宝剑皇后", null, "理智、独立", "头脑清醒，边界清晰。今天适合理性分析、说不，你的独立很迷人。", "愿你清醒独立，自有光芒。"], ["assets/a19fb7c1cfa0e.jpg", "King of Swords", "宝剑国王", null, "权威、公正", "用理智主持局面。今天适合做决策、定规则，公正会赢得尊重。", "愿你运筹帷幄，公正果断。"], ["assets/aaff65293bd29.jpg", "Ace of Wands", "权杖王牌", null, "灵感、热情", "一团火被点燃了！今天适合开始新项目，热情就是最好的燃料。", "愿你灵感迸发，热血沸腾。"], ["assets/ae21b7fef2957.jpg", "Two of Wands", "权杖二", null, "规划、远望", "站在高处看远方。今天适合做规划、定目标，世界比你想象的大。", "愿你眼界开阔，前程远大。"], ["assets/aed40d64a1879.jpg", "Three of Wands", "权杖三", null, "进展、远方消息", "船已经出海，进展在路上。今天适合等待远方的回音，顺便推进手头的事。", "愿你等待的都有好消息。"], ["assets/a748ec855993a.jpg", "Four of Wands", "权杖四", null, "庆祝、归属", "值得庆祝的时刻。今天适合聚会、庆祝小成就，归属感满满。", "愿你被热闹和爱包围。"], ["assets/ab11d1cd73f8c.jpg", "Five of Wands", "权杖五", null, "竞争、切磋", "小竞争小摩擦。今天把切磋当练习，吵吵闹闹里也能长本事。", "愿你越战越勇，脱颖而出。"], ["assets/a78c61748a5ca.jpg", "Six of Wands", "权杖六", null, "胜利、荣誉", "凯旋！努力被看见了。今天适合接受掌声，你值得这份荣誉。", "愿你载誉而归，光芒万丈。"], ["assets/a29423480eb5a.jpg", "Seven of Wands", "权杖七", null, "坚守、捍卫", "守住你的位置。今天适合坚持立场、捍卫成果，你站得住。", "愿你坚守到底，寸步不让。"], ["assets/ab96523340294.jpg", "Eight of Wands", "权杖八", null, "迅速、消息", "事情加速推进，消息接踵而至。今天适合快速回应、乘势而上。", "愿你好消息连连，势如破竹。"], ["assets/a9d1a82d3c554.jpg", "Nine of Wands", "权杖九", null, "韧性、警戒", "有点累但还在坚持。最后一段路了，今天适合咬牙撑住，终点在望。", "愿你坚持到底，迎来胜利。"], ["assets/a2d282bde470d.jpg", "Ten of Wands", "权杖十", null, "负担、放下", "担子太重了。今天学会分担和放下，不是所有事都要你一个人扛。", "愿你卸下重担，轻装前行。"], ["assets/a651f4248a8a2.jpg", "Page of Wands", "权杖侍从", null, "探索、热情", "对世界充满好奇。今天适合尝试新事物，热情会带你遇见新朋友。", "愿你探索不停，惊喜不断。"], ["assets/aa1bbc7aedbf2.jpg", "Knight of Wands", "权杖骑士", null, "行动、冒险", "说走就走！今天适合冒险和行动，冲劲会带来好运。", "愿你勇往直前，好运相随。"], ["assets/ad6c1a1134a6a.jpg", "Queen of Wands", "权杖皇后", null, "自信、魅力", "自信放光芒。今天适合展示自己，你的魅力挡不住。", "愿你自信耀眼，魅力四射。"], ["assets/aba533163993a.jpg", "King of Wands", "权杖国王", null, "领导、远见", "天生的领导者。今天适合带头做事、指方向，大家愿意跟你走。", "愿你领袖群伦，成就大事。"]];
+      var SUCCESS = ["assets/abb64cb39000d.jpg", "SUCCESS (Special Card)", "特典卡·成功", "成就、超预期", "成就正在前方等你。无论你在为什么努力，这张牌都说：结果会比预期更好。", "愿你所愿皆成，超乎期待。"];
+      var BACK = "assets/a1b9d24872048.jpg";
+      var LS_KEY = "jimmysea-tarot-v1";
+
+      function esc(s){
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+          return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+        });
+      }
+      function el(id){ return document.getElementById(id); }
+
+      /* ---- 存档：图鉴 / 每日一抽 / 历史（localStorage） ---- */
+      var store = { col: [], success: false, daily: null, draws: 0, history: [] };
+      try {
+        var raw = localStorage.getItem(LS_KEY);
+        if (raw){
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object"){
+            if (Array.isArray(parsed.col)) store.col = parsed.col.filter(function(i){ return i >= 0 && i < CARDS.length; });
+            store.success = !!parsed.success;
+            if (parsed.daily && parsed.daily.date && parsed.daily.idx >= 0 && parsed.daily.idx < CARDS.length) store.daily = parsed.daily;
+            if (typeof parsed.draws === "number") store.draws = parsed.draws;
+            if (Array.isArray(parsed.history)) store.history = parsed.history.slice(-50);
+          }
+        }
+      } catch (e) { /* localStorage 不可用时按无存档处理 */ }
+      function save(){
+        try { localStorage.setItem(LS_KEY, JSON.stringify(store)); } catch (e) {}
+      }
+      function collect(idx){
+        if (store.col.indexOf(idx) === -1) store.col.push(idx);
+      }
+      function record(mode, idxs){
+        store.draws++;
+        store.history.push({ t: Date.now(), mode: mode, cards: idxs });
+        if (store.history.length > 50) store.history = store.history.slice(-50);
+        save();
+        renderProgress();
+      }
+
+      /* ---- 牌义文案 ---- */
+      function kwHtml(kw){
+        return '<ul class="tarot-kw">' + kw.split("、").map(function(k){
+          return "<li>" + esc(k) + "</li>";
+        }).join("") + "</ul>";
+      }
+      function readingHtml(card, posLabel){
+        var html = '<div class="tarot-reading">';
+        if (posLabel) html += '<div class="r-pos">' + esc(posLabel) + "</div>";
+        html += '<p class="r-name">' + esc(card[2]) + "</p>" +
+          '<p class="r-en">' + esc(card[1]) + "</p>" +
+          kwHtml(card[4]) +
+          '<p class="r-meaning">' + esc(card[5]) + "</p>" +
+          '<p class="r-blessing">🛟 ' + esc(card[6]) + "</p>";
+        if (card[3]) html += '<p class="r-episode">📺 这张牌是《My Magic Prophecy》第' + card[3] + "集的标题牌</p>";
+        return html + "</div>";
+      }
+      function flipCardHtml(card, cls){
+        return '<div class="tarot-flip ' + (cls || "") + '"><div class="tarot-flip-inner">' +
+          '<div class="tarot-face front"><img src="' + BACK + '" alt="牌背" /></div>' +
+          '<div class="tarot-face back"><img src="' + esc(card[0]) + '" alt="' + esc(card[2]) + " " + esc(card[1]) + '" /></div>' +
+          "</div></div>";
+      }
+
+      /* ================= 每日一抽（按日期种子，当天固定） ================= */
+      function todayStr(){
+        var d = new Date();
+        var m = d.getMonth() + 1, day = d.getDate();
+        return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+      }
+      function dailyIdx(dateStr){
+        var h = 2166136261;
+        for (var i = 0; i < dateStr.length; i++){
+          h ^= dateStr.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0) % CARDS.length;
+      }
+      var today = todayStr();
+      var todayParts = today.split("-");
+      el("tarotDailyDate").textContent = parseInt(todayParts[1], 10) + " 月 " + parseInt(todayParts[2], 10) + " 日";
+      var drawnToday = store.daily && store.daily.date === today;
+
+      function showDailyResult(idx, animate){
+        var card = CARDS[idx];
+        el("tarotDailyStage").innerHTML =
+          '<div class="tarot-daily-result">' +
+            '<div class="tarot-daily-card">' + flipCardHtml(card, "tarot-daily-flip") + "</div>" +
+            '<div>' + readingHtml(card) +
+              '<p style="margin:14px 0 0"><span class="tarot-badge">今日已抽 · 明天再来</span></p>' +
+            "</div>" +
+          "</div>";
+        el("tarotDailyReading").innerHTML = "";
+        var flip = el("tarotDailyStage").querySelector(".tarot-daily-flip");
+        if (animate){
+          requestAnimationFrame(function(){
+            requestAnimationFrame(function(){ flip.classList.add("flipped"); });
+          });
+        } else {
+          flip.classList.add("flipped");
+        }
+      }
+
+      function fanTransform(i, stageW){
+        var step = Math.min(52, Math.max(34, (stageW - 84) / 4));
+        var rot = (i - 2) * 9;
+        return "translateX(" + ((i - 2) * step) + "px) rotate(" + rot + "deg)";
+      }
+      function renderFan(){
+        var stage = el("tarotDailyStage");
+        var html = '<p class="tarot-hint">心里想着今天，点一张牌，看看 Inthu 给你的今日牌面。</p><div class="tarot-fan" id="tarotFan">';
+        for (var i = 0; i < 5; i++){
+          html += '<button type="button" class="tarot-fan-card" data-fan="' + i + '" aria-label="抽第 ' + (i + 1) + ' 张牌">' +
+            '<img src="' + BACK + '" alt="" /></button>';
+        }
+        html += '</div><div class="tarot-actions"><button type="button" class="tarot-btn ghost small" id="tarotShuffle">洗牌</button></div>';
+        stage.innerHTML = html;
+        el("tarotDailyReading").innerHTML = "";
+        var fan = el("tarotFan");
+        var btns = Array.prototype.slice.call(fan.querySelectorAll(".tarot-fan-card"));
+        function spread(){
+          var w = fan.clientWidth || 320;
+          btns.forEach(function(b, i){
+            b.style.transitionDelay = (i * 45) + "ms";
+            b.style.transform = fanTransform(i, w);
+          });
+        }
+        requestAnimationFrame(function(){ requestAnimationFrame(spread); });
+        el("tarotShuffle").addEventListener("click", function(){
+          btns.forEach(function(b){ b.style.transitionDelay = "0ms"; b.style.transform = "translateX(0) rotate(0deg)"; });
+          fan.classList.remove("shuffling");
+          void fan.offsetWidth;
+          fan.classList.add("shuffling");
+          setTimeout(function(){ fan.classList.remove("shuffling"); spread(); }, 560);
+        });
+        btns.forEach(function(b){
+          b.addEventListener("click", function(){
+            var idx = dailyIdx(today);
+            store.daily = { date: today, idx: idx };
+            collect(idx);
+            record("daily", [idx]);
+            save();
+            renderCollection();
+            showDailyResult(idx, true);
+          });
+        });
+      }
+      if (drawnToday) showDailyResult(store.daily.idx, false);
+      else renderFan();
+
+      /* ================= 三张牌阵（过去 / 现在 / 未来） ================= */
+      var POSITIONS = ["过去", "现在", "未来"];
+      function renderSpreadIdle(){
+        el("tarotSpreadStage").innerHTML =
+          '<div class="tarot-actions" style="margin-top:0"><button type="button" class="tarot-btn" id="tarotDraw3">抽三张牌</button></div>';
+        el("tarotSpreadReading").innerHTML = "";
+        el("tarotDraw3").addEventListener("click", drawSpread);
+      }
+      function drawSpread(){
+        var pool = CARDS.map(function(_, i){ return i; });
+        var picked = [];
+        for (var n = 0; n < 3; n++){
+          var j = Math.floor(Math.random() * pool.length);
+          picked.push(pool.splice(j, 1)[0]);
+        }
+        var successHit = Math.random() < 0.03;
+        var flipped = [false, false, false];
+
+        var html = '<div class="tarot-spread">';
+        picked.forEach(function(idx, i){
+          var card = CARDS[idx];
+          html += '<div class="tarot-slot"><div class="slot-label">' + POSITIONS[i] + "</div>" +
+            '<button type="button" class="tarot-flip tarot-slot-flip" data-slot="' + i + '" aria-label="翻开' + POSITIONS[i] + '的牌">' +
+              '<span class="tarot-flip-inner" style="display:block">' +
+                '<span class="tarot-face front"><img src="' + BACK + '" alt="牌背" /></span>' +
+                '<span class="tarot-face back"><img src="' + esc(card[0]) + '" alt="' + esc(card[2]) + " " + esc(card[1]) + '" /></span>' +
+              "</span></button>" +
+            '<div class="slot-name" id="tarotSlotName' + i + '"></div></div>';
+        });
+        html += '</div><div class="tarot-actions">' +
+          '<button type="button" class="tarot-btn ghost small" id="tarotFlipAll">翻开全部</button>' +
+          '<button type="button" class="tarot-btn ghost small" id="tarotRedraw">重新抽牌</button></div>';
+        el("tarotSpreadStage").innerHTML = html;
+        el("tarotSpreadReading").innerHTML = '<div class="tarot-spread-readings" id="tarotSpreadReadings"></div><div id="tarotSpreadExtra"></div>';
+
+        function flipSlot(i){
+          if (flipped[i]) return;
+          flipped[i] = true;
+          var btn = el("tarotSpreadStage").querySelector('[data-slot="' + i + '"]');
+          btn.classList.add("flipped");
+          btn.setAttribute("aria-label", POSITIONS[i] + "：" + CARDS[picked[i]][2]);
+          el("tarotSlotName" + i).textContent = CARDS[picked[i]][2];
+          collect(picked[i]);
+          save();
+          renderCollection();
+          var readings = el("tarotSpreadReadings");
+          var div = document.createElement("div");
+          div.className = "tarot-spread-reading";
+          div.innerHTML = readingHtml(CARDS[picked[i]], POSITIONS[i]);
+          /* 按过去→现在→未来顺序插入 */
+          var inserted = false;
+          for (var k = 0; k < readings.children.length; k++){
+            var pos = readings.children[k].querySelector(".r-pos").textContent;
+            if (POSITIONS.indexOf(pos) > i){ readings.insertBefore(div, readings.children[k]); inserted = true; break; }
+          }
+          if (!inserted) readings.appendChild(div);
+          if (flipped.every(function(f){ return f; })) finishSpread();
+        }
+        function finishSpread(){
+          record("spread", picked.slice());
+          var kws = picked.map(function(idx){ return CARDS[idx][4].split("、")[0]; });
+          var extra = '<div class="tarot-combined">🔮 把三张连起来看：过去是「' + esc(kws[0]) + '」，现在是「' + esc(kws[1]) +
+            '」，未来指向「' + esc(kws[2]) + '」。' + esc(CARDS[picked[2]][6]) + "</div>";
+          if (successHit){
+            store.success = true;
+            save();
+            renderCollection();
+            var sparkles = "";
+            var spots = [[4,10],[92,8],[8,86],[94,80],[50,4],[96,45],[2,48]];
+            spots.forEach(function(s, i){
+              sparkles += '<span class="tarot-sparkle" style="left:' + s[0] + "%;top:" + s[1] + "%;animation-delay:" + (i * 0.18) + 's">✦</span>';
+            });
+            extra += '<div class="tarot-success">' + sparkles +
+              '<div class="tarot-daily-card">' + flipCardHtml([SUCCESS[0], SUCCESS[1], SUCCESS[2], null, SUCCESS[3], SUCCESS[4], SUCCESS[5]], "tarot-success-flip") + "</div>" +
+              "<div>" + readingHtml([SUCCESS[0], SUCCESS[1], SUCCESS[2], null, SUCCESS[3], SUCCESS[4], SUCCESS[5]], "✨ 特典卡出现了！SUCCESS") + "</div></div>";
+          }
+          el("tarotSpreadExtra").innerHTML = extra;
+          var sf = el("tarotSpreadExtra").querySelector(".tarot-success-flip");
+          if (sf) requestAnimationFrame(function(){ requestAnimationFrame(function(){ sf.classList.add("flipped"); }); });
+        }
+        Array.prototype.forEach.call(el("tarotSpreadStage").querySelectorAll(".tarot-slot-flip"), function(btn){
+          btn.addEventListener("click", function(){ flipSlot(parseInt(btn.getAttribute("data-slot"), 10)); });
+        });
+        el("tarotFlipAll").addEventListener("click", function(){
+          [0, 1, 2].forEach(function(i){ setTimeout(function(){ flipSlot(i); }, i * 220); });
+        });
+        el("tarotRedraw").addEventListener("click", drawSpread);
+      }
+      renderSpreadIdle();
+
+      /* ================= 收藏图鉴 ================= */
+      function renderProgress(){
+        el("tarotProgress").textContent = "已收集 " + store.col.length + "/78" +
+          (store.success ? " · 特典卡 SUCCESS 已收集 ✨" : "");
+        el("tarotDrawCount").textContent = store.draws ? "共抽牌 " + store.draws + " 次" : "";
+      }
+      function showDetail(card){
+        var detail = el("tarotDetail");
+        detail.hidden = false;
+        detail.innerHTML = '<div class="tarot-detail">' +
+          '<div class="tarot-daily-card"><img src="' + esc(card[0]) + '" alt="' + esc(card[2]) + " " + esc(card[1]) + '" /></div>' +
+          "<div>" + readingHtml(card) +
+          '<div class="tarot-actions"><button type="button" class="tarot-btn ghost small" id="tarotDetailClose">关闭</button></div></div></div>';
+        el("tarotDetailClose").addEventListener("click", function(){ detail.hidden = true; detail.innerHTML = ""; });
+        detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      function renderCollection(){
+        renderProgress();
+        var html = "";
+        CARDS.forEach(function(card, idx){
+          var got = store.col.indexOf(idx) !== -1;
+          html += '<div class="tarot-cell ' + (got ? "collected" : "uncollected") + '">';
+          if (got){
+            html += '<button type="button" class="cell-img" data-card="' + idx + '" aria-label="看' + esc(card[2]) + '的牌义">' +
+              '<img src="' + esc(card[0]) + '" alt="' + esc(card[2]) + '" loading="lazy" /></button>' +
+              '<div class="cell-name">' + esc(card[2]) + "</div>";
+          } else {
+            html += '<span class="cell-img"><img src="' + BACK + '" alt="" loading="lazy" /><span class="cell-q">？</span></span>' +
+              '<div class="cell-name">未收集</div>';
+          }
+          html += "</div>";
+        });
+        /* SUCCESS 特典卡单独一格 */
+        html += '<div class="tarot-cell success-cell ' + (store.success ? "collected" : "uncollected") + '">';
+        if (store.success){
+          html += '<button type="button" class="cell-img" data-card="success" aria-label="看特典卡 SUCCESS 的牌义">' +
+            '<img src="' + esc(SUCCESS[0]) + '" alt="特典卡 SUCCESS" loading="lazy" /></button>' +
+            '<div class="cell-name">✨ SUCCESS</div>';
+        } else {
+          html += '<span class="cell-img"><img src="' + BACK + '" alt="" loading="lazy" /><span class="cell-q">？</span></span>' +
+            '<div class="cell-name">特典卡 ？</div>';
+        }
+        html += "</div>";
+        el("tarotGrid").innerHTML = html;
+        Array.prototype.forEach.call(el("tarotGrid").querySelectorAll("[data-card]"), function(btn){
+          btn.addEventListener("click", function(){
+            var key = btn.getAttribute("data-card");
+            if (key === "success") showDetail([SUCCESS[0], SUCCESS[1], SUCCESS[2], null, SUCCESS[3], SUCCESS[4], SUCCESS[5]]);
+            else showDetail(CARDS[parseInt(key, 10)]);
+          });
+        });
+      }
+      function renderReset(){
+        el("tarotResetArea").innerHTML =
+          '<button type="button" class="tarot-btn danger small" id="tarotReset">重置图鉴</button>';
+        el("tarotReset").addEventListener("click", function(){
+          el("tarotResetArea").innerHTML =
+            '<span style="font-size:14.5px">确定要清空图鉴和今日抽牌吗？</span> ' +
+            '<button type="button" class="tarot-btn danger solid small" id="tarotResetYes">确定重置</button> ' +
+            '<button type="button" class="tarot-btn ghost small" id="tarotResetNo">取消</button>';
+          el("tarotResetNo").addEventListener("click", renderReset);
+          el("tarotResetYes").addEventListener("click", function(){
+            store = { col: [], success: false, daily: null, draws: 0, history: [] };
+            save();
+            el("tarotDetail").hidden = true;
+            el("tarotDetail").innerHTML = "";
+            renderCollection();
+            renderReset();
+            renderFan();
+            renderSpreadIdle();
+          });
+        });
+      }
+      renderCollection();
+      renderReset();
+    })();
+    </script>
+  </body>
+</html>
