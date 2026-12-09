@@ -1,0 +1,43 @@
+name: archive-test-fetch
+on:
+  push:
+    paths:
+      - 'archive-test-src/fetch-manifest.json'
+      - '.github/workflows/archive-test-fetch.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch archive-test assets and verify hashes
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, sys, urllib.request
+          man=json.load(open('archive-test-src/fetch-manifest.json'))
+          base=man['base']
+          for e in man['files']:
+              url=base+'/'+e['path']
+              req=urllib.request.Request(url,headers={'User-Agent':'archive-test-fetch'})
+              data=urllib.request.urlopen(req,timeout=120).read()
+              h=hashlib.sha256(data).hexdigest()
+              if h!=e['sha256'] or len(data)!=e['size']:
+                  print('MISMATCH',e['path'],len(data)); sys.exit(1)
+              out=os.path.join('archive-test',e['path'])
+              os.makedirs(os.path.dirname(out),exist_ok=True)
+              open(out,'wb').write(data)
+              print('ok',e['path'],len(data))
+          PY
+      - name: Commit fetched assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add archive-test
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "Archive test: fetch assets for GitHub Pages test"
+            git push origin HEAD:main
+          fi
