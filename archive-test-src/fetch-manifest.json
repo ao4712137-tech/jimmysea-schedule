@@ -1,15 +1,115 @@
 {
- "base": "https://archive-test-vq.ao4712137.workers.dev",
- "files": [
-  {
-   "path": "assets/a933637cb2fc4.mp4",
-   "sha256": "73f74f20e9e4b5e1e02152cc939802d655c333d693ee888830dab99eaddc5343",
-   "size": 44044817
-  },
-  {
-   "path": "assets/ac273e629c151.mp4",
-   "sha256": "fd8d407e014e9df4b35a83d1744fb524207f6b48bda22d211ea7fa0d460e45ab",
-   "size": 58295018
-  }
- ]
+  "base": "https://jimmysea-video-staging.ao4712137.workers.dev",
+  "files": [
+    {
+      "path": "assets/a933637cb2fc4.mp4",
+      "sha256": "73f74f20e9e4b5e1e02152cc939802d655c333d693ee888830dab99eaddc5343",
+      "size": 44044817
+    },
+    {
+      "path": "assets/ac273e629c151.mp4",
+      "sha256": "fd8d407e014e9df4b35a83d1744fb524207f6b48bda22d211ea7fa0d460e45ab",
+      "size": 58295018
+    },
+    {
+      "path": "assets/mv-better-days.mp4",
+      "sha256": "6a9123e5043b80a893262281dbe2d6cf17a09ae7c1f8d53380134c5d94c43fbe",
+      "size": 14522192
+    },
+    {
+      "path": "assets/mv-by-my-side.mp4",
+      "sha256": "f63a8e2a7a2e149020b201bf76851eabc360444f745e58c7670803f90cb82daf",
+      "size": 14491041
+    },
+    {
+      "path": "assets/mv-drunk-sea-cover.mp4",
+      "sha256": "ba89ab7697001bfc024cbf27511e2cef7db24647185786f8dc08e428a5debc35",
+      "size": 14514067
+    },
+    {
+      "path": "assets/mv-flirting-syndrome.mp4",
+      "sha256": "8fe963dd100f472cb901badf22ee8959eb306bd0bfa261abd3801a8c988a866c",
+      "size": 14464547
+    },
+    {
+      "path": "assets/mv-happy-family.mp4",
+      "sha256": "d5e65c1e5e7e3360fbabf5db89ca66306f1972a987059ce3e42761fa5f6cdd8c",
+      "size": 14503656
+    },
+    {
+      "path": "assets/mv-have-i-found.mp4",
+      "sha256": "abed811c8bf7e9fb363c354453a8a9058ec6ba3770aada18797889013a82ea31",
+      "size": 14457125
+    },
+    {
+      "path": "assets/mv-love-feels-so-fast.mp4",
+      "sha256": "b9c1ed25475c9ceb30ec2cf87ce4576379f72d5eb536fc9efb75cf9c019e957f",
+      "size": 14406730
+    },
+    {
+      "path": "assets/mv-love-is-you.mp4",
+      "sha256": "c368fc2e6cd449246b6503d06c60d936313d2824662ce70676a5d3c7d7cef43d",
+      "size": 14486562
+    },
+    {
+      "path": "assets/mv-madly-in-love.mp4",
+      "sha256": "9cff6a242a43c050870266bdeaf2671ae70185ca92bf118ce4a0c779a8a30f65",
+      "size": 14571647
+    },
+    {
+      "path": "assets/mv-meant-to-be-yours.mp4",
+      "sha256": "cff8f6f4a0daf7a225a4f95c10f7646e642a425ab50bcaa1a27fd87be82e8c96",
+      "size": 14403796
+    },
+    {
+      "path": "assets/mv-moonlight.mp4",
+      "sha256": "4ca1bb4d8cddaae46183538b1691afe7a414ca97cdb1e30f59df6deae4451e00",
+      "size": 14464469
+    },
+    {
+      "path": "assets/mv-my-tomorrow.mp4",
+      "sha256": "3c9a6939a138474fda1bdafeb7b85a5ba7737703b4c225a7bc18966b2a36bea8",
+      "size": 14458147
+    },
+    {
+      "path": "assets/mv-no-need-to-say.mp4",
+      "sha256": "424c8550df07de5afb5db9972409d35c47f77dfac3ad75bc6d635f3a0fabc89c",
+      "size": 14461524
+    },
+    {
+      "path": "assets/mv-save-all-memories-in-this-house.mp4",
+      "sha256": "31e8ffc51a0b0a55f24eb09772edc66381e1a013d624269e5bd8d3d5733a51ed",
+      "size": 14490007
+    },
+    {
+      "path": "assets/mv-supercarcare-nut-sea-cover.mp4",
+      "sha256": "618df9a7de5111b7db2c083e1492d041464106bebce3601a66e8f1058c710df6",
+      "size": 14687793
+    },
+    {
+      "path": "assets/mv-the-key.mp4",
+      "sha256": "57ed1664c114f69ad8efaab9386525cc6928f44bfa27b0d91c7ae7361c735834",
+      "size": 14586738
+    },
+    {
+      "path": "assets/mv-theres-only-you.mp4",
+      "sha256": "25009d4f95701604767244f323599f3a39e074eb727d7daf0ced82cbb4299205",
+      "size": 14449244
+    },
+    {
+      "path": "assets/mv-tong-tod-dao-day-version.mp4",
+      "sha256": "c9e7911bebb780a8def81f1e77f36fac4589a5c3f694ea2ef404ba8a7447c19d",
+      "size": 14387268
+    },
+    {
+      "path": "assets/mv-tong-tod-dao-mhok-version.mp4",
+      "sha256": "70cce4c3a9d7ed5adddd3e9a875056bf54d43517500ac0e77bdfb82c7fb8566b",
+      "size": 14507193
+    },
+    {
+      "path": "assets/mv-youre-my-treasure.mp4",
+      "sha256": "41354edcc73bc38238dee9483024cf6c53f356a510b07d3eb6a65b8b19260b79",
+      "size": 14439993
+    }
+  ]
 }
