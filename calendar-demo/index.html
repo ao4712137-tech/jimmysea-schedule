@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>JimmySea 行程单 · 日历 Demo</title>
+<style>
+  :root{
+    --bg:#fbf5e9; --surface:#fffdf8; --surface-2:#f6eeda; --card-bg:#fdf8ec;
+    --ink:#2a2438; --ink-2:#655d78; --ink-3:#9890a8; --line:#eee0c6;
+    --jimmy:#6a4bc4; --jimmy-bg:#ece4fb; --jimmy-solid:#6a4bc4;
+    --sea:#1f6fb4; --sea-bg:#dfedfb; --sea-solid:#1f6fb4;
+    --avo:#2e7d46; --avo-bg:#e0f1e2; --avo-solid:#2e7d46; --on-avo:#ffffff;
+    --drama:#b02334; --drama-bg:#fbe7e9; --drama-solid:#b02334;
+    --duo-a:#e4d9fc; --duo-b:#d2e6fa; --duo-ink:#3d2f66;
+    --gold:#a8740f; --gold-bg:#fbeecb;
+    --cell-hover:#f8efdb; --weekend-bg:#fdf0dd; --weekend-other:#f7ecd9;
+    --other-bg:#f7f0df; --weekend-ink:#c2513f;
+    --today-a:#fff3cf; --today-b:#ffe7d2; --today-ring:#e8a91c; --today-ink:#96660a;
+    --title-a:#6a4bc4; --title-b:#1f6fb4;
+    --glow-j:rgba(124,92,214,.17); --glow-s:rgba(47,127,196,.15); --glow-a:rgba(61,158,95,.15);
+    --shadow:0 22px 55px rgba(74,52,16,.26);
+    --shadow-sm:0 2px 9px rgba(96,70,24,.08);
+    --cal-shadow:0 16px 42px rgba(96,70,24,.13);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#17141f; --surface:#211c2e; --surface-2:#2a2438; --card-bg:#282136;
+      --ink:#f2eef8; --ink-2:#bdb4d0; --ink-3:#8d84a3; --line:#38304c;
+      --jimmy:#c4aef7; --jimmy-bg:#372a5c; --jimmy-solid:#7c5cd6;
+      --sea:#8fc7f2; --sea-bg:#223e5c; --sea-solid:#2f7fc4;
+      --avo:#8fd8a4; --avo-bg:#23402e; --avo-solid:#35985a; --on-avo:#ffffff;
+      --drama:#f49aa6; --drama-bg:#47242c; --drama-solid:#c03a4c;
+      --duo-a:#3a2d63; --duo-b:#24425f; --duo-ink:#e9e2fb;
+      --gold:#f0cd72; --gold-bg:#453a18;
+      --cell-hover:#2c2540; --weekend-bg:#2c2233; --weekend-other:#251d2e;
+      --other-bg:#1d1929; --weekend-ink:#f0a08e;
+      --today-a:#4a3a14; --today-b:#46301c; --today-ring:#e8b93c; --today-ink:#f4d98a;
+      --title-a:#c4aef7; --title-b:#8fc7f2;
+      --glow-j:rgba(124,92,214,.26); --glow-s:rgba(47,127,196,.22); --glow-a:rgba(61,158,95,.20);
+      --shadow:0 22px 55px rgba(0,0,0,.6);
+      --shadow-sm:0 2px 9px rgba(0,0,0,.35);
+      --cal-shadow:0 16px 42px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(560px 380px at 6% -70px, var(--glow-j), transparent 66%),
+      radial-gradient(640px 430px at 97% -50px, var(--glow-s), transparent 66%),
+      radial-gradient(760px 500px at 50% 118%, var(--glow-a), transparent 66%),
+      var(--bg);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:"Noto Sans SC","Noto Sans Thai","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  }
+  button{font-family:inherit;cursor:pointer;color:inherit}
+  .app{
+    max-width:1200px;margin:0 auto;min-height:100dvh;
+    display:flex;flex-direction:column;
+    padding:8px 14px max(12px, env(safe-area-inset-bottom, 0px));
+  }
+  /* ---------- brand mark ---------- */
+  .brand-row{display:flex;align-items:center;gap:8px;margin:1px 2px 5px;min-width:0}
+  .brand-dots{display:inline-flex;gap:3.5px;flex:none}
+  .brand-dots i{width:9px;height:9px;border-radius:50%;box-shadow:0 1px 4px rgba(60,40,10,.25)}
+  .brand-dots .d-j{background:var(--jimmy-solid)}
+  .brand-dots .d-s{background:var(--sea-solid)}
+  .brand-dots .d-a{background:var(--avo-solid)}
+  .brand-name{font-size:14px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+  .brand-tag{font-size:12.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* ---------- top controls ---------- */
+  .title-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .month-nav{display:flex;align-items:center;gap:6px}
+  .nav-btn{
+    width:40px;height:40px;border:1px solid var(--line);border-radius:14px;
+    background:var(--surface);font-size:20px;line-height:1;display:grid;place-items:center;
+    box-shadow:var(--shadow-sm);transition:transform .15s ease,border-color .15s ease;
+  }
+  .nav-btn:hover:not(:disabled){transform:translateY(-1px);border-color:var(--jimmy)}
+  .nav-btn:disabled{opacity:.35;cursor:default}
+  h1{
+    font-size:26px;margin:0 4px;letter-spacing:.01em;white-space:nowrap;font-weight:800;
+    background:linear-gradient(92deg,var(--title-a),var(--title-b));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .today-btn{
+    height:36px;padding:0 15px;border:none;border-radius:999px;
+    background:linear-gradient(135deg,#f7d774,#f0ad3a);color:#5c3d05;font-weight:800;font-size:14px;
+    box-shadow:0 3px 10px rgba(232,169,28,.35);transition:transform .15s ease;
+  }
+  .today-btn:hover{transform:translateY(-1px)}
+  .lang-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow-sm)}
+  .lang-btn{border:none;background:none;padding:0 14px;min-height:36px;font-size:14px;font-weight:600;color:var(--ink-2)}
+  .lang-btn[aria-pressed="true"]{background:linear-gradient(92deg,var(--jimmy-solid),var(--sea-solid));color:#fff}
+  .meta-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px;font-size:13px;color:var(--ink-2)}
+  .meta-row #updatedLine{flex:1 1 auto;min-width:0}
+  .num-btn{border:none;background:none;padding:1px 3px;margin:-1px -3px;font:inherit;font-weight:700;color:inherit;border-radius:6px;min-height:24px}
+  .num-btn:focus-visible{outline:2px solid var(--ink);outline-offset:0}
+  .meta-row .count{font-weight:700;color:var(--ink)}
+  .months{display:flex;gap:5px;margin-top:7px}
+  .month-pill{
+    flex:1 1 0;min-width:0;min-height:38px;padding:2px 0;border:1px solid var(--line);border-radius:13px;
+    background:var(--surface);font-size:13.5px;font-weight:600;color:var(--ink-2);white-space:nowrap;
+    box-shadow:var(--shadow-sm);transition:transform .15s ease,border-color .15s ease;
+  }
+  .month-pill:hover{transform:translateY(-1px);border-color:var(--sea)}
+  .month-pill small{display:block;font-size:10px;font-weight:600;color:var(--ink-3);line-height:1.1}
+  .month-pill[aria-pressed="true"]{
+    background:linear-gradient(92deg,var(--jimmy-solid),var(--sea-solid));color:#fff;border-color:transparent;
+    box-shadow:0 4px 14px rgba(80,90,200,.32);
+  }
+  .month-pill[aria-pressed="true"] small{color:inherit;opacity:.75}
+  .filters{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .fbtn{
+    border:1px solid var(--line);background:var(--surface);border-radius:999px;
+    padding:5px 13px;min-height:36px;font-size:14px;font-weight:600;color:var(--ink);
+    box-shadow:var(--shadow-sm);transition:transform .15s ease,border-color .15s ease;
+  }
+  .fbtn:hover{transform:translateY(-1px)}
+  .fbtn[aria-pressed="true"]{color:#fff;border-color:transparent;background:var(--ink)}
+  .fbtn:nth-child(2)[aria-pressed="true"]{background:linear-gradient(92deg,#6a4bc4,#1f6fb4 52%,#2e7d46)}
+  .fbtn:nth-child(3)[aria-pressed="true"]{background:linear-gradient(92deg,var(--jimmy-solid),var(--sea-solid))}
+  .fbtn:nth-child(4)[aria-pressed="true"]{background:var(--jimmy-solid)}
+  .fbtn:nth-child(5)[aria-pressed="true"]{background:var(--sea-solid)}
+  .fbtn:nth-child(6)[aria-pressed="true"]{background:var(--avo-solid)}
+  .fbtn:nth-child(7)[aria-pressed="true"]{background:var(--drama-solid)}
+  /* ---------- calendar ---------- */
+  .cal-wrap{flex:1;display:flex;flex-direction:column;margin-top:8px;min-height:0}
+  .dow-row{display:grid;grid-template-columns:repeat(7,1fr);gap:0}
+  .dow{text-align:center;font-size:13px;font-weight:700;color:var(--ink-2);padding:2px 0 6px}
+  .dow.weekend{color:var(--weekend-ink)}
+  .cal{
+    flex:1;display:flex;flex-direction:column;
+    background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;
+    box-shadow:var(--cal-shadow);
+  }
+  .week{flex:1 1 0;position:relative;display:grid;grid-template-columns:repeat(7,1fr);min-height:92px}
+  .week + .week{border-top:1px solid var(--line)}
+  .cell{position:relative;padding:4px 5px;border-left:1px solid var(--line);cursor:pointer;min-width:0;transition:background .15s ease}
+  .cell:first-child{border-left:none}
+  .cell:hover{background:var(--cell-hover)}
+  .cell:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;z-index:3}
+  .cell .num{font-size:14.5px;font-weight:700;line-height:1.25}
+  .cell.other{background:var(--other-bg)}
+  .cell.other .num{color:var(--ink-3);font-weight:600}
+  .cell.weekend{background:var(--weekend-bg)}
+  .cell.other.weekend{background:var(--weekend-other)}
+  .cell.weekend .num{color:var(--weekend-ink)}
+  .cell.other.weekend .num{color:var(--ink-3)}
+  .cell.today{
+    background:linear-gradient(150deg,var(--today-a),var(--today-b));
+    box-shadow:inset 0 0 0 2px var(--today-ring),inset 0 0 22px rgba(232,169,28,.28);
+    border-radius:14px;z-index:1;
+  }
+  .cell.today .num{color:var(--today-ink)}
+  .cell .today-tag{
+    display:inline-block;margin-left:5px;padding:0 7px;border-radius:999px;
+    background:linear-gradient(135deg,#f7d774,#f0ad3a);color:#5c3d05;
+    font-size:10.5px;font-weight:800;vertical-align:2px;
+    box-shadow:0 2px 6px rgba(232,169,28,.45);
+  }
+  .bar{
+    position:absolute;z-index:2;display:flex;align-items:center;gap:3px;
+    height:21px;padding:0 6px;border:none;border-radius:7px;
+    font-size:12.5px;font-weight:650;line-height:1;text-align:left;
+    white-space:nowrap;overflow:hidden;
+    box-shadow:inset 0 0 0 1px rgba(60,40,10,.05),0 1px 3px rgba(60,40,10,.10);
+    transition:filter .15s ease,box-shadow .15s ease;
+  }
+  .bar:hover{filter:brightness(1.04) saturate(1.06);box-shadow:inset 0 0 0 1px rgba(60,40,10,.06),0 3px 8px rgba(60,40,10,.16)}
+  .bar .mk{flex:none;font-size:11px;letter-spacing:-.18em;margin-right:.18em}
+  .bar .tx{overflow:hidden;text-overflow:ellipsis}
+  .bar.jimmy{background:var(--jimmy-bg);color:var(--jimmy)}
+  .bar.sea{background:var(--sea-bg);color:var(--sea)}
+  .bar.avo{background:var(--avo-bg);color:var(--avo)}
+  .bar.seaavo{background:linear-gradient(90deg,var(--sea-bg),var(--avo-bg));color:var(--ink)}
+  .bar.duo{background:linear-gradient(90deg,var(--duo-a),var(--duo-b));color:var(--duo-ink)}
+  .bar.family{
+    background:linear-gradient(90deg,#6a4bc4,#1f6fb4 52%,#2e7d46);color:#fff;font-weight:800;
+    text-shadow:0 1px 2px rgba(20,16,40,.35);
+  }
+  .bar.drama{background:var(--drama-bg);color:var(--drama)}
+  .bar.birthday{background:var(--gold-bg);color:var(--gold);font-weight:800}
+  .bar.past{opacity:.5;filter:saturate(.75)}
+  .bar.cont-l{border-top-left-radius:0;border-bottom-left-radius:0}
+  .bar.cont-r{border-top-right-radius:0;border-bottom-right-radius:0}
+  .bar:focus-visible{outline:2px solid var(--ink);outline-offset:1px;z-index:4}
+  .more{
+    position:absolute;z-index:2;right:4px;bottom:3px;border:none;
+    background:var(--surface-2);border-radius:999px;
+    font-size:11px;font-weight:800;color:var(--ink-2);padding:1px 7px;min-height:22px;
+  }
+  .legend{
+    display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--ink-2);
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:7px 13px;box-shadow:var(--shadow-sm);
+  }
+  .foot-note{margin-top:6px;padding:0 3px;font-size:12.5px;color:var(--ink-3)}
+  .egg{
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    margin-top:7px;font-size:12.5px;color:var(--ink-2);text-align:center;
+  }
+  .egg svg{flex:none;animation:egg-bob 3.2s ease-in-out infinite alternate}
+  @keyframes egg-bob{from{transform:translateY(0) rotate(-7deg)}to{transform:translateY(-2.5px) rotate(7deg)}}
+  /* ---------- detail sheet ---------- */
+  .backdrop{
+    position:fixed;inset:0;z-index:50;background:rgba(38,28,54,.42);
+    -webkit-backdrop-filter:blur(4px) saturate(1.1);backdrop-filter:blur(4px) saturate(1.1);
+    display:none;align-items:flex-end;justify-content:center;
+  }
+  .backdrop.open{display:flex}
+  .sheet{
+    background:var(--surface);color:var(--ink);width:100%;max-width:560px;max-height:86dvh;overflow:auto;
+    border-radius:24px 24px 0 0;padding:10px 18px calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    box-shadow:var(--shadow);
+  }
+  .sheet::before{
+    content:"";display:block;width:42px;height:4.5px;border-radius:999px;
+    background:var(--line);margin:0 auto 12px;
+  }
+  @media (min-width:700px){
+    .backdrop{align-items:center;padding:24px}
+    .sheet{border-radius:24px;padding-top:18px}
+    .sheet::before{display:none}
+  }
+  .sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .sheet-head h2{font-size:20px;margin:0;line-height:1.35;font-weight:800}
+  .sheet-head h2::before{
+    content:"";display:inline-block;width:27px;height:9px;margin-right:9px;vertical-align:2px;
+    background:
+      radial-gradient(circle at 4.5px 50%, var(--jimmy-solid) 4px, transparent 4.6px),
+      radial-gradient(circle at 13.5px 50%, var(--sea-solid) 4px, transparent 4.6px),
+      radial-gradient(circle at 22.5px 50%, var(--avo-solid) 4px, transparent 4.6px);
+  }
+  .close-btn{
+    flex:none;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;
+    background:var(--surface-2);font-size:16px;display:grid;place-items:center;
+    transition:transform .2s ease,border-color .15s ease;
+  }
+  .close-btn:hover{transform:rotate(90deg);border-color:var(--jimmy)}
+  .day-none{color:var(--ink-2);margin:12px 2px 4px}
+  .ev-card{
+    background:var(--card-bg);border:1px solid var(--line);border-radius:16px;
+    padding:13px 14px;margin-top:10px;
+  }
+  .ev-card:first-of-type{margin-top:8px}
+  .tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px}
+  .tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--surface-2);color:var(--ink-2)}
+  .tag.jimmy{background:var(--jimmy-bg);color:var(--jimmy)}
+  .tag.sea{background:var(--sea-bg);color:var(--sea)}
+  .tag.avo{background:var(--avo-bg);color:var(--avo)}
+  .tag.seaavo{background:linear-gradient(90deg,var(--sea-bg),var(--avo-bg));color:var(--ink)}
+  .tag.duo{background:linear-gradient(90deg,var(--duo-a),var(--duo-b));color:var(--duo-ink)}
+  .tag.family{background:linear-gradient(90deg,#6a4bc4,#1f6fb4 52%,#2e7d46);color:#fff}
+  .tag.drama{background:var(--drama-solid);color:#fff}
+  .tag.gold{background:var(--gold-bg);color:var(--gold)}
+  .ev-card h3{font-size:17.5px;margin:0 0 6px;line-height:1.4}
+  .ev-date{font-size:13.5px;font-weight:700;color:var(--ink-2);margin-bottom:6px}
+  .times{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0}
+  .times .t{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 11px;font-size:14px}
+  .times .tz{color:var(--ink-2);margin-right:6px;font-size:12.5px;font-weight:700}
+  .place{margin:5px 0;font-size:15px}
+  .place::before{content:"📍 "}
+  .detail{margin:5px 0;color:var(--ink-2);font-size:14.5px}
+  .detail a{color:var(--sea);word-break:break-all}
+  @media (max-width:640px){
+    .app{padding:6px 8px max(10px, env(safe-area-inset-bottom, 0px))}
+    .brand-row{margin-bottom:3px;gap:7px}
+    .brand-name{font-size:13px}
+    .brand-tag{font-size:11.5px}
+    .title-row{flex-wrap:nowrap}
+    h1{font-size:20px;margin:0 2px}
+    .nav-btn{width:36px;height:36px}
+    .today-btn{height:34px;padding:0 11px}
+    .lang-btn{padding:0 9px;min-height:32px;font-size:13px}
+    .meta-row{flex-wrap:nowrap;align-items:center;font-size:12px;margin-top:5px;gap:8px}
+    .meta-row .count{display:none}
+    .lang-toggle{flex:none}
+    .lang-btn{white-space:nowrap}
+    .months{margin-top:6px;gap:4px}
+    .month-pill{font-size:12.5px;min-height:34px}
+    .month-pill small{display:none}
+    .filters{flex-wrap:nowrap;gap:4px;margin-top:5px}
+    .fbtn{padding:4px 6px;font-size:12px;min-height:34px;white-space:nowrap;flex:1 1 auto}
+    .fbtn .f-emo{display:none}
+    .cal-wrap{margin-top:6px}
+    .week{min-height:84px}
+    .cell{padding:3px 3px}
+    .cell .num{font-size:13px}
+    .cell.today{border-radius:10px}
+    .cell .today-tag{font-size:9.5px;padding:0 4px;margin-left:2px}
+    .bar{height:27px;padding:2px 3px;font-size:9.5px;border-radius:6px;gap:2px;align-items:flex-start;line-height:1.18}
+    .bar .mk{font-size:8px;letter-spacing:-.45em;margin-right:0;padding-top:1px}
+    .bar.family .mk,.bar.seaavo .mk{font-size:6.5px;letter-spacing:-.5em}
+    .bar .tx{letter-spacing:-.02em}
+    .bar .tx{white-space:normal;word-break:break-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+    .dow{font-size:12px;padding-bottom:4px}
+    .legend{font-size:11.5px;gap:4px 10px;margin-top:7px;padding:6px 10px}
+    .foot-note{font-size:11.5px}
+    .egg{font-size:11.5px;margin-top:6px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important}
+    .egg svg{animation:none}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand-row">
+      <span class="brand-dots" aria-hidden="true"><i class="d-j"></i><i class="d-s"></i><i class="d-a"></i></span>
+      <span class="brand-name">JimmySea + Avocean</span>
+      <span class="brand-tag" id="brandTag"></span>
+    </div>
+    <div class="title-row">
+      <div class="month-nav">
+        <button type="button" class="nav-btn" id="prevBtn" aria-label="上个月">‹</button>
+        <h1 id="monthTitle">2026 年 12 月</h1>
+        <button type="button" class="nav-btn" id="nextBtn" aria-label="下个月">›</button>
+        <button type="button" class="today-btn" id="todayBtn">今天</button>
+      </div>
+    </div>
+    <div class="meta-row">
+      <span id="updatedLine">JimmySea 行程单 · 日历 Demo · 更新于 2026 年 12 月 10 日</span>
+      <span class="count" id="countLine"></span>
+      <span class="lang-toggle" id="langToggle" role="group" aria-label="语言 / Language / ภาษา">
+        <button type="button" class="lang-btn" data-lang-btn="zh" aria-pressed="true">中文</button>
+        <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        <button type="button" class="lang-btn" data-lang-btn="th" aria-pressed="false">ไทย</button>
+      </span>
+    </div>
+    <nav class="months" id="monthPills" aria-label="月份"></nav>
+    <div class="filters" id="filters" role="group" aria-label="成员筛选"></div>
+  </header>
+
+  <main class="cal-wrap">
+    <div class="dow-row" id="dowRow"></div>
+    <div class="cal" id="cal"></div>
+  </main>
+
+  <footer>
+    <div class="legend" id="legend"></div>
+    <div class="foot-note" id="footNote"></div>
+    <div class="egg">
+      <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.6" fill="none" stroke="rgba(90,70,40,.28)" stroke-width="1"/><circle cx="12" cy="12" r="8" fill="none" stroke="#fffdf8" stroke-width="5.2"/><circle cx="12" cy="12" r="8" fill="none" stroke="#e5484d" stroke-width="5.2" stroke-dasharray="12.57 12.57" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="5.4" fill="none" stroke="rgba(90,70,40,.28)" stroke-width="1"/></svg>
+      <span id="eggLine"></span>
+    </div>
+  </footer>
+</div>
+
+<div class="backdrop" id="backdrop">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <h2 id="sheetTitle"></h2>
+      <button type="button" class="close-btn" id="closeBtn" aria-label="关闭">✕</button>
+    </div>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var EVENTS = [{"who":["sea"],"cat":"","drama":false,"memorial":false,"start":"2026-11-01","end":"2026-11-01","title":"Head & Shoulders","short":["Head & Shoulders","Head & Shoulders","Head & Shoulders"],"tags":["🌊 Sea 单人","私人活动"],"times":[],"place":"","detail":"私人活动，时间与场地未公开。","links":[],"shortM":["Head &","Head &","Head &"]},{"who":["duo","jimmy","sea"],"cat":"filming","drama":true,"memorial":false,"start":"2026-11-02","end":"2026-11-02","title":"《小保护》拍戏 Q10","short":["拍戏 Q10","Filming Q10","ถ่ายทำ Q10"],"tags":["🤍 双人","小保护","🎬 拍戏 · Q10"],"times":[],"place":"","detail":"","links":[]},{"who":["family","jimmy","sea","avo"],"cat":"","drama":false,"memorial":false,"start":"2026-11-03","end":"2026-11-03","title":"GMMTVNEXT","short":["GMMTVNEXT","GMMTVNEXT","GMMTVNEXT"],"tags":["🥑🌊🐶 一家三口","发布会"],"times":[["泰国","16:00"],["北京","17:00"]],"place":"Union Hall 6F · Union Mall，曼谷","detail":"","links":[],"shortM":["GMMTV","GMMTV","GMMTV"]},{"who":["sea"],"cat":"","drama":false,"memorial":false,"start":"2026-11-04","end":"2026-11-04","title":"Anker","short":["Anker","Anker","Anker"],"tags":["🌊 Sea 单人","品牌活动"],"times":[["泰国","15:30–18:00"],["北京","16:30–19:00"]],"place":"centralwOrld 一楼 Eden Zone，曼谷","detail":"","links":[]},{"who":["duo","jimmy","sea"],"cat":"filming","drama":true,"memorial":false,"start":"2026-11-04","end":"2026-11-04","title":"《小保护》拍戏 Q11","short":["拍戏 Q11","Filming Q11","ถ่ายทำ Q11"],"tags":["🤍 双人","小保护","🎬 拍戏 · Q11"],"times":[],"place":"","detail":"","links":[]},{"who":["sea"],"cat":"","drama":false,"memorial":false,"start":"2026-11-06","end":"2026-11-06","title":"飞马来西亚","short":["飞马来西亚","Fly to Malaysia","บินไปมาเลเซีย"],"tags":["🌊 Sea 单人","出行","预计"],"times":[],"place":"","detail":"出行日，航班未官宣；2026 年 12 月 7 日已确认属实。","links":[]},{"who":["jimmy"],"cat":"","drama":false,"memorial":false,"start":"2026-11-07","end":"2026-11-07","title":"Biore","short":["Biore","Biore","Biore"],"tags":["🥑 Jimmy 单人","私人活动"],"times":[["泰国","14:00"],["北京","15:00"]],"place":"ONES Tower，曼谷","detail":"","links":[]},{"who":["sea","avo"],"cat":"","drama":false,"memorial":false,"start":"2026-11-07","end":"2026-11-07","title":"马来西亚 pop-up store","short":["马来西亚快闪","Malaysia pop-up","ป๊อปอัพมาเลเซีย"],"tags":["🌊🐶 Sea + 窝窝","快闪店 · 马来西亚"],"times":[["马来西亚 · Sea 签名会","14:00–15:30"],["Avocean 拍照会","16:00–17:00"],["北京","同当地时间"]],"place":"Incubase Arena Malaysia","detail":"Sea 签名会 14:00–15:30、Avocean 拍照会 16:00–17:00（当地时间，官方排期）。","links":[],"shortM":["大马快闪","Malaysia pop-up","ป๊อปอัพมาเลเซีย"]},{"who":["sea"],"cat":"","drama":false,"memorial":false,"start":"2026-11-08","end":"2026-11-08","title":"马来西亚回程","short":["马来西亚回程","Return from Malaysia","กลับจากมาเลเซีย"],"tags":["🌊 Sea 单人","出行","预计"],"times":[],"place":"","detail":"回程日；2026 年 12 月 7 日已确认属实。","links":[]},{"who":["duo","jimmy","sea"],"cat":"filming","drama":true,"memorial":false,"start":"2026-11-09","end":"2026-11-09","title":"《小保护》录歌 + 练打戏","short":["录歌 + 练打戏","Recording + action","อัดเพลง + ซ้อมแอ็กชัน"],"tags":["🤍 双人","小保护","🎬 拍戏 · 无 Q 号"],"times":[],"place":"","detail":"官号发帖：上午录歌，下午练打戏；这一天没有 Q 号。","links":[],"shortM":["录歌练打戏","Recording","อัดเพลง"]},{"who":["duo","jimmy","sea"],"cat":"filming","drama":true,"memorial":false,"start":"2026-11-10","end":"2026-11-10","title":"《小保护》拍戏 Q12","short":["拍戏 Q12","Filming Q12","ถ่ายทำ Q12"],"tags":["🤍 双人","小保护","🎬 拍戏 · Q12"],"times":[],"place":"","detail":"","links":[]},{"who":["sea","avo"],"cat":"","drama":false,"memorial":false,"start":"2026-11-11","end":"2026-11-11","title":"欧莱雅 L'Oréal Paris","short":["欧莱雅直播","L'Oréal live","ไลฟ์ L’Oréal"],"tags":["🌊🐶 Sea + 窝窝","直播"],"times":[["泰国","18:00–19:00"],["北京","19:00–20:00"]],"place":"TikTok Shop 线上直播","detail":"MOON SERUM MOMENT WITH SEA & AVOCEAN，TikTok Shop 直播，封闭场。","links":[],"shortM":["欧莱雅直播","L'Oréal live","ไลฟ์ L’Oréal"]},{"who":["avo"],"cat":"","drama":false,"memorial":false,"start":"2026-11-12","end":"2026-11-12","title":"House of TEA+","short":["House of TEA+","House of TEA+","House of TEA+"],"tags":["🐶 窝窝单人","品牌活动"],"times":[["泰国","12:00–13:00"],["北京","13:00–14:00"]],"place":"Empire Tower，曼谷","detail":"","links":[],"shortM":["TEA+","TEA+","TEA+"]},{"who":["jimmy"],"cat":"","drama":false,"memorial":false,"start":"2026-11-12","end":"2026-11-12","title":"CIBIO'2","short":["CIBIO'2","CIBIO'2","CIBIO'2"],"tags":["🥑 Jimmy 单人","品牌活动"],"times":[],"place":"Union Mall G 层，曼谷","detail":"当晚粉丝现场视频确认活动进行中。","links":[]},{"who":["family","jimmy","sea","avo"],"cat":"","drama":false,"memorial":false,"start":"2026-11-15","end":"2026-11-15","title":"D-nee","short":["D-nee","D-nee","D-nee"],"tags":["🥑🌊🐶 一家三口","品牌活动"],"times":[["泰国","16:00"],["北京","17:00"]],"place":"Lotus's Rattanathibet，曼谷近郊","detail":"","links":[]},{"who":["duo","jimmy","sea"],"cat":"filming","drama":true,"memorial":false,"start":"2026-11-16","end":"2026-11-16","title":"《小保护》拍戏 Q13","short":["拍戏 Q13","Filming Q13","ถ่ายทำ Q13"],"tags":["🤍 双人","小保护","🎬 拍戏 · Q13"],"times":[],"place":"","detail":"","links":[]},{"who":["duo","jimmy","sea"],"cat":"filming","drama":true,"memorial":false,"start":"2026-11-17","end":"2026-11-18","title":"《小保护》拍戏 Q14","short":["拍戏 Q14 夜戏","Filming Q14 night","ถ่ายทำ Q14 กลางคืน"],"tags":["🤍 双人","小保护","🎬 拍戏 · Q14 夜戏"],"times":[],"place":"","detail":"","links":[]},{"who":["avo"],"cat":"","drama":false,"memorial":false,"start":"2026-11-18","end":"2026-11-18","title":"Adman Awards & Symposium","short":["Adman Awards","Adman Awards","Adman Awards"],"tags":["🐶 窝窝单人","颁奖礼"],"times":[["泰国","16:00"],["北京","17:00"]],"place":"Samyan Mitrtown Hall，曼谷","detail":"","links":[],"shortM":["Adman","Adman","Adman"]},{"who":["avo"],"cat":"","drama":false,"memorial":false,"start":"2026-11-18","end":"2026-11-18","title":"GrabFood Mega Gale","short":["GrabFood","GrabFood","GrabFood"],"tags":["🐶 窝窝单人","品牌活动"],"times":[["泰国","19:30–20:30"],["北京","20:30–21:30"]],"place":"Central Bangna，曼谷","detail":"","links":[],"shortM":["GrabFood","GrabFood","GrabFood"]},{"who":["jimmy"],"cat":"","drama":false,"memorial":false,"start":"2026-11-19","end":"2026-11-19","title":"NU FORMULA","short":["NU FORMULA","NU FORMULA","NU FORMULA"],"tags":["🥑 Jimmy 单人","直播"],"times":[["泰国","19:00–20:00"],["北京","20:00–21:00"]],"place":"","detail":"只在 Konvy App 内播出。","links":[],"shortM":["NU","NU","NU"]},{"who":["sea"],"cat":"","drama":false,"memorial":false,"start":"2026-11-20","end":"2026-11-20","title":"美宝莲直播 Maybelline","short":["美宝莲直播","Maybelline live","ไลฟ์ Maybelline"],"tags":["🌊 Sea 单人","直播"],"times":[["泰国","12:00"],["北京","13:00"]],"place":"","detail":"TikTok @maybelline_th 直播。","links":[],"shortM":["美宝莲直播","Maybelline","Maybelline"]},{"who":["duo","jimmy","sea"],"cat":"","drama":false,"memorial":false,"start":"2026-11-20","end":"2026-11-20","title":"飞首尔","short":["飞首尔","Fly to Seoul","บินไปโซล"],"tags":["🤍 双人","出行","预计"],"times":[],"place":"","detail":"GMMTV 官方发布出发帖，两人当天下午飞往首尔。","links":[]},{"who":["duo","jimmy","sea"],"cat":"","drama":false,"memorial":false,"start":"2026-11-21","end":"2026-11-21","title":"首尔粉丝见面会","short":["首尔见面会","Seoul fan meeting","แฟนมีตติ้งโซล"],"tags":["🤍 双人","海外见面会"],"times":[["韩国","15:00"],["北京","14:00"]],"place":"Xcala，首尔","detail":"","links":[],"shortM":["首尔见面会","Seoul FM","แฟนมีตโซล"]},{"who":["avo"],"cat":"","drama":false,"memorial":false,"start":"2026-11-21","end":"2026-11-21","title":"WORLD CHARACTER SUMMIT IN HANYU 2026","short":["埼玉峰会","Saitama summit","ซัมมิตไซตามะ"],"tags":["🐶 窝窝单人","峰会 · 日本"],"times":[["","日本 11:00 与 13:00 两场"],["北京","10:00 与 12:00"]],"place":"Hanyu City Hall / Hanyu Heiwa Park，日本埼玉","detail":"窝窝在日本参加峰会，不去首尔场。","links":[],"shortM":["埼玉峰会","Saitama","ไซตามะ"]},{"who":["avo"],"cat":"","drama":false,"memorial":false,"start":"2026-11-22","end":"2026-11-22","title":"WORLD CHARACTER SUMMIT IN HANYU 2026","short":["埼玉峰会","Saitama summit","ซัมมิตไซตามะ"],"tags":["🐶 窝窝单人","峰会 · 日本"],"times":[["","日本 13:00"],["北京","12:00"]],"place":"Hanyu City Hall / Hanyu Heiwa Park，日本埼玉","detail":"","links":[],"shortM":["埼玉峰会","Saitama","ไซตามะ"]},{"who":["duo","jimmy","sea"],"cat":"","drama":false,"memorial":false,"start":"2026-11-22","end":"2026-11-22","title":"首尔回程","short":["首尔回程","Return from Seoul","กลับจากโซล"],"tags":["🤍 双人","出行","预计"],"times":[],"place":"","detail":"粉丝口径今早回曼谷，航班未官宣；2026 年 12 月 7 日已确认属实。","links":[]},{"who":["duo","jimmy","sea"],"cat":"filming","drama":true,"memorial":false,"start":"2026-11-23","end":"2026-11-23","title":"《小保护》拍戏 Q15","short":["拍戏 Q15","Filming Q15","ถ่ายทำ Q15"],"tags":["🤍 双人","小保护","🎬 拍戏 · Q15"],"times":[],"place":"","detail":"","links":[]},{"who":["duo","jimmy","sea"],"cat":"filming","drama":true,"memorial":false,"start":"2026-11-24","end":"2026-11-24","title":"《小保护》拍戏 Q16","short":["拍戏 Q16","Filming Q16","ถ่ายทำ Q16"],"tags":["🤍 双人","小保护","🎬 拍戏 · Q16"],"times":[],"place":"","detail":"","links":[]},{"who":["duo","jimmy","sea"],"cat":"filming","drama":true,"memorial":false,"start":"2026-11-25","end":"2026-11-25","title":"《小保护》拍戏 Q17","short":["拍戏 Q17","Filming Q17","ถ่ายทำ Q17"],"tags":["🤍 双人","小保护","🎬 拍戏 · Q17"],"times":[],"place":"","detail":"","links":[]},{"who":["family","jimmy","sea","avo"],"cat":"","drama":false,"memorial":false,"start":"2026-11-26","end":"2026-11-26","title":"oneD Exclusive LIVE & FAMILY PARTY","short":["oneD Party","oneD Party","oneD Party"],"tags":["🥑🌊🐶 一家三口","直播派对"],"times":[["泰国","19:00（推测）"]],"place":"","detail":"活动已确认（2026 年 12 月 7 日确认属实）；19:00 泰时为推测时间。","links":[],"shortM":["oneD","oneD","oneD"]},{"who":["jimmy"],"cat":"","drama":false,"memorial":false,"start":"2026-11-27","end":"2026-11-27","title":"TOSHIBA OriginTech","short":["TOSHIBA","TOSHIBA","TOSHIBA"],"tags":["🥑 Jimmy 单人","品牌活动"],"times":[["泰国","15:00"],["北京","16:00"]],"place":"SCB Next Tech，Siam Paragon 4楼，曼谷","detail":"来源为粉丝群转发的 GMMTV 档期图，原帖未直接读到；2026 年 12 月 7 日已确认属实。","links":[],"shortM":["TOSHIBA","TOSHIBA","TOSHIBA"]},{"who":["jimmy"],"cat":"","drama":false,"memorial":false,"start":"2026-11-27","end":"2026-11-27","title":"DNA Soy Milk","short":["DNA Soy Milk","DNA Soy Milk","DNA Soy Milk"],"tags":["🥑 Jimmy 单人","直播"],"times":[["泰国","19:10–20:10"],["北京","20:10–21:10"]],"place":"","detail":"TikTok @DutchMillDelivery 直播。","links":[],"shortM":["DNA Soy","DNA Soy","DNA Soy"]},{"who":["family","jimmy","sea","avo"],"cat":"","drama":false,"memorial":false,"start":"2026-11-28","end":"2026-11-28","title":"STARLYMPICS","short":["STARLYMPICS","STARLYMPICS","STARLYMPICS"],"tags":["🥑🌊🐶 一家三口","运动会"],"times":[["泰国","14:00"],["北京","15:00"]],"place":"IMPACT Arena，曼谷","detail":"papa Jimmu 是 Lightning Cheetah 队 19 号。","links":[],"shortM":["STARLY","STARLY","STARLY"]},{"who":["avo"],"cat":"","drama":false,"memorial":false,"start":"2026-11-29","end":"2026-11-29","title":"BSC 直播","short":["BSC 直播","BSC live","ไลฟ์ BSC"],"tags":["🐶 窝窝单人","直播"],"times":[["泰国","19:00"],["北京","20:00"]],"place":"","detail":"TikTok @bsc_cosmetology；时间来自粉丝群转发的 GMMTV 档期图。","links":[]},{"who":["duo","jimmy","sea"],"cat":"filming","drama":true,"memorial":false,"start":"2026-11-30","end":"2026-11-30","title":"《小保护》拍戏 Q18","short":["拍戏 Q18","Filming Q18","ถ่ายทำ Q18"],"tags":["🤍 双人","小保护","🎬 拍戏 · Q18"],"times":[],"place":"","detail":"","links":[]},{"who":["duo","jimmy","sea"],"cat":"filming","drama":true,"memorial":false,"start":"2026-12-01","end":"2026-12-01","title":"《小保护》拍戏 Q19","short":["拍戏 Q19","Filming Q19","ถ่ายทำ Q19"],"tags":["🤍 双人","小保护","🎬 拍戏 · Q19"],"times":[],"place":"","detail":"","links":[]},{"who":["avo"],"cat":"","drama":false,"memorial":false,"start":"2026-12-02","end":"2026-12-02","title":"DNA 新年礼盒推广 Reel","short":["DNA Reel","DNA Reel","DNA Reel"],"tags":["🐶 窝窝单人","线上发布"],"times":[],"place":"","detail":"窝窝 12 月的线上工作之一。","links":[],"shortM":["DNA\nReel","DNA\nReel","DNA\nReel"]},{"who":["avo"],"cat":"","drama":false,"memorial":false,"start":"2026-12-02","end":"2026-12-02","title":"Babii 跳舞 Reel","short":["Babii Reel","Babii Reel","Babii Reel"],"tags":["🐶 窝窝单人","线上发布"],"times":[],"place":"","detail":"窝窝和 Babii 一起跳舞的 Reel。","links":[],"shortM":["Babii Reel","Babii Reel","Babii Reel"]},{"who":["jimmy"],"cat":"","drama":false,"memorial":false,"start":"2026-12-03","end":"2026-12-03","title":"SmartHeart","short":["SmartHeart","SmartHeart","SmartHeart"],"tags":["🥑 Jimmy 单人","直播"],"times":[["泰国","19:30–21:30"],["北京","20:30–22:30"]],"place":"","detail":"TikTok SmartHeart Gold Thailand 直播；Jimmy + Lunar 段 20:00–21:00（泰时），19:30 正式开播。","links":[],"shortM":["Smart Heart","Smart Heart","Smart Heart"]},{"who":["duo","jimmy","sea"],"cat":"filming","drama":true,"memorial":false,"start":"2026-12-04","end":"2026-12-04","title":"《小保护》拍戏 Q20","short":["拍戏 Q20","Filming Q20","ถ่ายทำ Q20"],"tags":["🤍 双人","小保护","🎬 拍戏 · Q20"],"times":[],"place":"","detail":"","links":[]},{"who":["duo","jimmy","sea"],"cat":"","drama":false,"memorial":false,"start":"2026-12-04","end":"2026-12-04","title":"NESCAFÉ","short":["NESCAFÉ","NESCAFÉ","NESCAFÉ"],"tags":["🤍 双人","直播"],"times":[["泰国","18:30"],["北京","19:30"]],"place":"","detail":"TikTok @NESCAFE.TH 直播，Jimmy、Sea 与 Leo。","links":[]},{"who":["jimmy"],"cat":"","drama":false,"memorial":false,"start":"2026-12-05","end":"2026-12-05","title":"NU FORMULA","short":["NU FORMULA","NU FORMULA","NU FORMULA"],"tags":["🥑 Jimmy 单人","私人活动"],"times":[["泰国","17:00"],["北京","18:00"]],"place":"","detail":"私人活动，30 名 Top Spenders，场地不公开。","links":[],"shortM":["NU","NU","NU"]},{"who":["family","jimmy","sea","avo"],"cat":"","drama":false,"memorial":false,"start":"2026-12-06","end":"2026-12-06","title":"MEDIHEAL","short":["MEDIHEAL","MEDIHEAL","MEDIHEAL"],"tags":["🥑🌊🐶 一家三口","品牌活动"],"times":[["泰国","19:35–20:35"],["北京","20:35–21:35"]],"place":"Siam Square Block I，曼谷","detail":"MEDIHEAL PINK HOLIDAY，时间为舞台时段。","links":[],"shortM":["MEDIHEAL","MEDIHEAL","MEDIHEAL"]},{"who":["sea"],"cat":"","drama":false,"memorial":false,"start":"2026-12-07","end":"2026-12-07","title":"men's uno HK 12月号封面","short":["men's uno 封面","men's uno cover","ปก men's uno"],"tags":["🌊 Sea 单人","杂志封面"],"times":[["北京","12:02 起"]],"place":"","detail":"Sea 登上 men's uno HK 12 月号封面，北京时间 12:02 起连发 6 帖。Balenciaga 服装，摄影 Bert Sivakorn；@mensuno.asia 官方帖，首帖 instagram.com/p/DgohhgUp3fi 。采访提 2027 年初带 Avocean 再度登陆大马。","links":[["instagram.com/p/DgohhgUp3fi","https://www.instagram.com/p/DgohhgUp3fi/"]],"shortM":["uno 封面","uno cover","ปก uno"]},{"who":["duo","jimmy","sea"],"cat":"filming","drama":true,"memorial":false,"start":"2026-12-07","end":"2026-12-07","title":"《小保护》拍戏 Q21","short":["拍戏 Q21","Filming Q21","ถ่ายทำ Q21"],"tags":["🤍 双人","小保护","🎬 拍戏 · Q21"],"times":[],"place":"","detail":"","links":[]},{"who":["avo"],"cat":"","drama":false,"memorial":false,"start":"2026-12-07","end":"2026-12-07","title":"THE MALL LIFESTORE POP CUTIES","short":["POP CUTIES","POP CUTIES","POP CUTIES"],"tags":["🐶 窝窝单人","商场出场"],"times":[["泰国","18:00"],["北京","19:00"]],"place":"The Mall Lifestore Ngamwongwan Dining Garden 5楼，曼谷","detail":"商场官方 @themalllifestore 发布。刷推安排（JimmyyjpHome）：泰国时间 17:45 起，关键词 AVOCEAN AT THE MALL POP CUTIES，话题 #TheMallNgamwongwanXAVOCEAN。","links":[],"shortM":["POP","POP","POP"]},{"who":["duo","jimmy","sea"],"cat":"filming","drama":true,"memorial":false,"start":"2026-12-08","end":"2026-12-08","title":"《小保护》拍戏 Q22","short":["拍戏 Q22","Filming Q22","ถ่ายทำ Q22"],"tags":["🤍 双人","小保护","🎬 拍戏 · Q22","待确认"],"times":[],"place":"","detail":"","links":[]},{"who":["avo"],"cat":"","drama":false,"memorial":false,"start":"2026-12-09","end":"2026-12-09","title":"Ocean of Wonders","short":["Ocean of Wonders","Ocean of Wonders","Ocean of Wonders"],"tags":["🐶 窝窝单人","品牌活动"],"times":[["泰国","11:00 起"],["北京","12:00 起"]],"place":"SEA LIFE Bangkok · Siam Paragon 地下层，曼谷","detail":"GMMTV 12/8–12/11 日程图（12/7 发布）显示同场 Leo Saussay（@leo_saussay，角色未注明）。","links":[],"shortM":["Ocean","Ocean","Ocean"]},{"who":["duo","jimmy","sea"],"cat":"filming","drama":true,"memorial":false,"start":"2026-12-09","end":"2026-12-09","title":"《小保护》拍戏 Q23","short":["拍戏 Q23","Filming Q23","ถ่ายทำ Q23"],"tags":["🤍 双人","小保护","🎬 拍戏 · Q23","待确认"],"times":[],"place":"","detail":"","links":[]},{"who":["duo","jimmy","sea"],"cat":"","drama":false,"memorial":false,"extra":true,"start":"2026-12-10","end":"2026-12-10","title":"飞马德里（预计）","short":["飞马德里（预计）","Flying to Madrid (tentative)","บินไปมาดริด (คาดการณ์)"],"tags":["🤍 双人","出行","预计"],"times":[],"place":"","detail":"马德里见面会的出行日为预计（12/10–11 去程）。12/12 马德里见面会：马德里时间 16:30（北京 23:30），Paul VI Foundation auditorium。","links":[],"shortM":["飞马德里预计","Madrid flight","บินไปมาดริด"]},{"who":["avo"],"cat":"","drama":false,"memorial":false,"start":"2026-12-11","end":"2026-12-11","title":"心斋桥快闪店来店登场 + 1:1 拍照会","short":["心斋桥快闪","Shinsaibashi pop-up","ป๊อปอัพชินไซบาชิ"],"tags":["🐶 窝窝单人","快闪店 · 日本"],"times":[["","日本 14:00–15:00"],["北京","13:00–14:00"]],"place":"Organic Building 快闪店，心斋桥，大阪","detail":"问候时段待官方放出。","links":[],"shortM":["心斋桥快闪","Shinsaibashi","ชินไซบาชิ"]},{"who":["duo","jimmy","sea"],"cat":"","drama":false,"memorial":false,"extra":true,"start":"2026-12-11","end":"2026-12-11","title":"马德里出行（预计）","short":["马德里出行（预计）","Madrid travel (tentative)","เดินทางไปมาดริด (คาดการณ์)"],"tags":["🤍 双人","出行","预计"],"times":[],"place":"","detail":"马德里见面会的去程日为预计（12/10–11）。12/12 马德里见面会：马德里时间 16:30（北京 23:30），Paul VI Foundation auditorium。","links":[],"shortM":["马德里·预计","Madrid travel","ไปมาดริด"]},{"who":["duo","jimmy","sea"],"cat":"","drama":false,"memorial":false,"start":"2026-12-12","end":"2026-12-12","title":"White Christmas 2026: Jimmy Sea Madrid Fan Meeting","short":["马德里见面会","Madrid fan meeting","แฟนมีตติ้งมาดริด"],"tags":["🤍 双人","海外见面会"],"times":[["马德里 CET","16:30"],["北京","23:30"]],"place":"Paul VI Foundation auditorium，马德里","detail":"已开票：Ticketmelon / Billetto，约 €56.4–460.27。出行/返程日为预计（12/10–11 去、12/13–14 回）。同日上午：《小保护》首映票开售 — 泰国时间 10:00 / 北京时间 11:00，ThaiTicketMajor。","links":[],"shortM":["马德里见面会","Madrid FM","แฟนมีตมาดริด"]},{"who":["avo"],"cat":"","drama":false,"memorial":false,"start":"2026-12-12","end":"2026-12-13","title":"CHARACTER EXPO IN RINKU 2026","short":["Rinku 博览会","Rinku Expo","เอ็กซ์โป Rinku"],"tags":["🐶 窝窝单人","角色博览会 · 日本"],"times":[["日本 · 舞台","11:00–11:05"],["北京","10:00–10:05"]],"place":"Asahi Chintai Rinku Stage + Rinku Ice Park，大阪泉佐野","detail":"窝窝 12 月 12–13 日出场；2026 年 12 月 7 日已确认属实。","links":[],"shortM":["Rinku 博览会","Rinku Expo","Rinku"]},{"who":["duo","jimmy","sea"],"cat":"","drama":false,"memorial":false,"extra":true,"start":"2026-12-13","end":"2026-12-13","title":"马德里返程（预计）","short":["马德里返程（预计）","Return from Madrid (tentative)","เดินทางกลับจากมาดริด (คาดการณ์)"],"tags":["🤍 双人","出行","预计"],"times":[],"place":"","detail":"马德里见面会的返程日为预计（12/13–14）。","links":[],"shortM":["返程·预计","Return","กลับจากมาดริด"]},{"who":["duo","jimmy","sea"],"cat":"","drama":false,"memorial":false,"extra":true,"start":"2026-12-14","end":"2026-12-14","title":"马德里返程（预计）","short":["马德里返程（预计）","Return from Madrid (tentative)","เดินทางกลับจากมาดริด (คาดการณ์)"],"tags":["🤍 双人","出行","预计"],"times":[],"place":"","detail":"马德里见面会的返程日为预计（12/13–14）。","links":[],"shortM":["返程·预计","Return","กลับจากมาดริด"]},{"who":["duo","jimmy","sea"],"cat":"","drama":true,"memorial":false,"start":"2026-12-19","end":"2026-12-19","title":"《小保护》首映 · Save the First Date","short":["小保护首映","Premiere","รอบปฐมทัศน์"],"tags":["🤍 双人","小保护","🎟️ 首映活动"],"times":[["泰国","19:30"],["北京","20:30"]],"place":"BHIRAJ HALL · BITEC BANGNA，曼谷","detail":"票价 890–2,500 泰铢。12 月 12 日泰国时间 10:00 起 ThaiTicketMajor 开票。同晚 EP.1 播出：泰时 20:30 GMM25 首播、泰时 21:30 OneD 回放（北京 21:30 / 22:30）。","links":[],"shortM":["小保护首映","Premiere","รอบปฐมทัศน์"]},{"who":["duo","jimmy","sea"],"cat":"","drama":true,"memorial":false,"start":"2026-12-19","end":"2026-12-19","title":"《小保护》EP.1 开播 I Will Always Save You","short":["EP.1 开播","EP.1 airs","EP.1 ออกอากาศ"],"tags":["🤍 双人","小保护","📺 播出","每周六更新"],"times":[["GMM25 首播 · 泰国","20:30"],["北京","21:30"],["OneD 回放 · 泰国","21:30"],["北京","22:30"]],"place":"","detail":"首映活动 Save the First Date：同日泰时 19:30（北京 20:30），地点 BHIRAJ HALL · BITEC BANGNA，曼谷。","links":[]},{"who":["sea"],"cat":"","drama":false,"memorial":false,"start":"2026-12-20","end":"2026-12-20","title":"Infinity Medical Clinic 活动","short":["Infinity Medical","Infinity Medical","Infinity Medical"],"tags":["🌊 Sea 单人","品牌活动"],"times":[["泰国","17:00"],["北京","18:00"]],"place":"Central Phuket Festival · Grand Hall 1 楼，普吉","detail":"品牌海报仅列 Sea 出席。","links":[],"shortM":["Infinity","Infinity","Infinity"]},{"who":["family","jimmy","sea","avo"],"cat":"","drama":false,"memorial":false,"start":"2026-12-25","end":"2026-12-25","title":"SF Friends Screening · 《复仇者联盟：毁灭日》","short":["SF 观影","SF screening","ชมภาพยนตร์ SF"],"tags":["🥑🌊🐶 一家三口","观影活动"],"times":[["泰国","12:00"],["北京","13:00"]],"place":"SF World Cinema · CentralWorld，曼谷","detail":"时间已变更（SF 官方 12/8 公布）。同场出席：Off、Gun、Babii 等。票价 800 泰铢（含爆米花）。开票：12 月 13 日泰国时间 13:00 7-Eleven、15:00 allticket.com。","links":[],"shortM":["SF 观影","SF screening","SF"]},{"who":["duo","jimmy","sea"],"cat":"","drama":true,"memorial":false,"start":"2026-12-26","end":"2026-12-26","title":"《小保护》EP.2 播出 I Will Always Save You","short":["EP.2 播出","EP.2 airs","EP.2 ออกอากาศ"],"tags":["🤍 双人","小保护","📺 播出","每周六更新"],"times":[["GMM25 首播 · 泰国","20:30"],["北京","21:30"],["OneD 回放 · 泰国","21:30"],["北京","22:30"]],"place":"","detail":"EP.3 起播出日期待官方公布（跨年档期可能调整）。","links":[]},{"who":["duo","jimmy","sea"],"cat":"","drama":false,"memorial":false,"start":"2026-12-31","end":"2026-12-31","title":"ROAD TO EM DISTRICT BANGKOK EXTRAVAGANZA COUNTDOWN 2027","short":["EM District 跨年","EM District countdown","เคานต์ดาวน์ EM District"],"tags":["🤍 双人","跨年"],"times":[["泰国","22:00"],["北京","23:00"]],"place":"EmQuartier · Quartier Parc MF，曼谷","detail":"22:00 为商场官方阵容帖时间，活动总时段 17:00–24:00（泰时）。同晚窝窝在 Siam Paragon Giggle Gang 跨年，一家三口分开两地。","links":[],"shortM":["EM 跨年","EM countdown","EM เคานต์ดาวน์"]},{"who":["avo"],"cat":"","drama":false,"memorial":false,"start":"2026-12-31","end":"2026-12-31","title":"Giggle Gang 跨年活动","short":["Giggle Gang 跨年","Giggle Gang countdown","เคานต์ดาวน์ Giggle Gang"],"tags":["🐶 窝窝单人","跨年"],"times":[["泰国","21:00"],["北京","22:00"]],"place":"Parc Paragon MF, Siam Paragon，曼谷","detail":"跨年夜一家三口分开两地：papa 们在 EM District，窝窝在 Siam Paragon。","links":[],"shortM":["Giggle 跨年","Giggle countdown","Giggle เคานต์ดาวน์"]},{"who":["jimmy"],"cat":"","drama":false,"memorial":false,"start":"2027-01-10","end":"2027-01-10","title":"MAMI mami Blocko & Bright with Jimmy","short":["MAMI","MAMI","MAMI"],"tags":["🥑 Jimmy 单人","品牌活动"],"times":[["泰国","15:00–17:00"],["北京","16:00–18:00"]],"place":"地点待公布","detail":"参加方式：2026 年 12 月 9–23 日购买 MAMI Criollo Blocko Set（1,580 泰铢），Top Spender 前 20 名 + Lucky Fan 抽 10 名，共 30 名参加；2026 年 12 月 28 日泰国时间 18:00 公布名单。来源：品牌官方 IG 帖 instagram.com/p/Dgt4qVDiG3G 。","links":[["instagram.com/p/Dgt4qVDiG3G","https://www.instagram.com/p/Dgt4qVDiG3G/"]]},{"who":["sea","avo"],"cat":"","drama":false,"memorial":false,"start":"2027-01-31","end":"2027-01-31","title":"Sea & Avocean 吉隆坡见面会","short":["吉隆坡见面会","KL fan meeting","แฟนมีตติ้ง KL"],"tags":["🌊🐶 Sea + 窝窝","海外见面会","已开售"],"times":[["马来西亚","18:00"],["北京","18:00"]],"place":"Zepp Kuala Lumpur，吉隆坡","detail":"Sea 与窝窝双人见面会，票价 RM368–1,288，2026 年 9 月 28 日已开售。men's uno HK 12 月号采访中提及。活动定得较早，2026 年 12 月 7 日用户确认保留。","links":[],"shortM":["吉隆坡见面会","KL FM","แฟนมีต KL"]},{"who":["avo"],"cat":"","drama":false,"memorial":true,"start":"2027-02-22","end":"2027-02-22","title":"窝窝 Avocean 生日 · 3 岁 🎂","short":["窝窝生日 🎂","Avocean's birthday 🎂","วันเกิด Avocean 🎂"],"tags":["🐶 窝窝","纪念日 · 暂无活动公布"],"times":[["出生","2024 年 2 月 22 日"]],"place":"","detail":"这是纪念日，不是行程：暂无已公布的生日活动，官宣后会转入正式行程清单。","links":[],"shortM":["窝窝生日 🎂","Avocean 🎂","Avocean 🎂"]},{"who":["duo","jimmy","sea"],"cat":"","drama":false,"memorial":false,"start":"2027-03-20","end":"2027-03-21","title":"Jimmy Sea Concert 2027","short":["Jimmy Sea Concert","Jimmy Sea Concert","Jimmy Sea Concert"],"tags":["🤍 双人","演唱会 · 两天","售票待公布"],"times":[["日期","2027 年 3 月 20–21 日"]],"place":"Paragon Hall，曼谷（以 GMMTV 海报为准）","detail":"2026 年 12 月 1 日 GMMTV 官宣。售票时间与票价尚未公布，公布后由整理者更新本页。","links":[],"shortM":["Jimmy Sea Concert","Jimmy Sea Concert","Jimmy Sea Concert"]},{"who":["sea"],"cat":"","drama":false,"memorial":true,"start":"2027-04-13","end":"2027-04-13","title":"papa Nong Sea 生日 🎂","short":["Sea 生日 🎂","Sea's birthday 🎂","วันเกิด Sea 🎂"],"tags":["🌊 Sea","纪念日 · 暂无活动公布"],"times":[["出生","1999 年 4 月 13 日"]],"place":"","detail":"这是纪念日，不是行程：2027 年 4 月 13 日满 28 岁，暂无已公布的生日活动。","links":[],"shortM":["Sea 生日 🎂","Sea 🎂","Sea 🎂"]},{"who":["jimmy"],"cat":"","drama":false,"memorial":true,"start":"2027-08-21","end":"2027-08-21","title":"papa Jimmu 生日 🎂","short":["Jimmy 生日 🎂","Jimmy's birthday 🎂","วันเกิด Jimmy 🎂"],"tags":["🥑 Jimmy","纪念日 · 暂无活动公布"],"times":[["出生","1994 年 8 月 21 日"]],"place":"","detail":"这是纪念日，不是行程：2027 年 8 月 21 日满 33 岁，暂无已公布的生日活动。","links":[],"shortM":["Jimmy 生日 🎂","Jimmy 🎂","Jimmy 🎂"]}];
+/*EN-DICT-START*/
+  var EN = {
+    "JimmySea 行程单（公开版）": "JimmySea Schedule (Public edition)",
+    "公开版 · 更新于 2026 年 12 月 10 日": "Public edition · Updated Dec 10, 2026",
+    "行程整理": "Schedule by",
+    "JimmySea 行程单": "JimmySea",
+    "Jimmy Jitaraphol、Sea Tawinan 与吉祥物 Avocean（窝窝）2026 年 11 月 – 2027 年 8 月的行程全量：公开活动、直播、出行、《小保护》拍戏日与三人生日纪念。时间同时标注当地时间与北京时间；标「待确认」的条目未经官方确认。未列出的日期暂无已公布行程。": "The full schedule for Jimmy Jitaraphol, Sea Tawinan and mascot Avocean, Nov 2026 – Aug 2027: public events, live streams, travel, filming days for I Will Always Save You, and the three birthdays. Times are shown in local time and Beijing time; entries marked TBC are not officially confirmed. Dates not listed have no announced schedule yet.",
+    "papa Jimmu · 紫": "papa Jimmu · purple",
+    "papa Nong Sea · 蓝": "papa Nong Sea · blue",
+    "窝窝 · 绿": "green",
+    "先看这里：": "Please note: ",
+    "本页按整理者的行程单全量收录，信息以 GMMTV、剧组官号及品牌官方发布为准；标「待确认」的条目来自粉丝转述或推测、尚未官宣，只作占位参考。售票与场馆细节有更新时，由整理者手动更新本页（更新日期见页首）。": "This page lists the curator's full schedule. Details follow official posts from GMMTV, the series' official account and each brand; entries marked TBC come from fan reports or inference and are not yet officially announced — placeholders for reference only. Ticketing and venue updates are added manually by the curator (see the update date at the top).",
+    "NEXT · 接下来最近一场": "NEXT · Coming up next",
+    "🐶 窝窝出场 — Ocean of Wonders": "🐶 Avocean appearance — Ocean of Wonders",
+    "12 月 9 日（周三）· 泰国时间 11:00 起 / 北京时间 12:00 起 · SEA LIFE Bangkok · Siam Paragon 地下层，曼谷": "Wed 9 Dec · from 11:00 Bangkok time / from 12:00 Beijing time · SEA LIFE Bangkok · Siam Paragon basement, Bangkok",
+    "全部": "All",
+    "🥑🌊🐶 一家三口": "🥑🌊🐶 All three",
+    "🤍 双人": "🤍 Duo",
+    "🐶 窝窝": "🐶 Avocean",
+    "🎬 拍戏": "🎬 Filming",
+    "清单": "List",
+    "日历": "Calendar",
+    "全部 · 62": "All · 62",
+    "2026年11月 · 35": "Nov 2026 · 35",
+    "2026年12月 · 24": "Dec 2026 · 24",
+    "2027年1月 · 2": "Jan 2027 · 2",
+    "生日（2·4·8月）· 3": "Birthdays (Feb · Apr · Aug) · 3",
+    "2026 年 11 月": "November 2026",
+    "November 2026": "",
+    "2026 年 12 月": "December 2026",
+    "December 2026": "",
+    "2027 年 1 – 3 月": "January – March 2027",
+    "Jan – Mar 2027": "",
+    "生日纪念": "Birthdays",
+    "Birthdays": "",
+    "2027 年 1 月": "January 2027",
+    "2027 年 2 月 · 生日": "February 2027 · Birthday",
+    "2027 年 4 月 · 生日": "April 2027 · Birthday",
+    "2027 年 8 月 · 生日": "August 2027 · Birthday",
+    "周日": "Sun",
+    "周一": "Mon",
+    "周二": "Tue",
+    "周三": "Wed",
+    "周四": "Thu",
+    "周五": "Fri",
+    "周六": "Sat",
+    "周二夜–周三": "Tue night–Wed",
+    "周六–周日": "Sat–Sun",
+    "周一 · 今天": "Mon · Today",
+    "周二 · 今天": "Tue · Today",
+    "🌊 Sea 单人": "🌊 Sea solo",
+    "🥑 Jimmy 单人": "🥑 Jimmy solo",
+    "🐶 窝窝单人": "🐶 Avocean solo",
+    "🌊🐶 Sea + 窝窝": "🌊🐶 Sea + Avocean",
+    "小保护": "I Will Always Save You",
+    "私人活动": "Private event",
+    "发布会": "Showcase",
+    "品牌活动": "Brand event",
+    "出行": "Travel",
+    "预计": "tentative",
+    "待确认": "TBC",
+    "已结束": "Ended",
+    "快闪店 · 马来西亚": "Pop-up store · Malaysia",
+    "直播": "Live stream",
+    "颁奖礼": "Awards ceremony",
+    "海外见面会": "Overseas fan meeting",
+    "峰会 · 日本": "Summit · Japan",
+    "直播派对": "Live party",
+    "运动会": "Sports day",
+    "线上发布": "Online post",
+    "杂志封面": "Magazine cover",
+    "商场出场": "Mall appearance",
+    "快闪店 · 日本": "Pop-up store · Japan",
+    "角色博览会 · 日本": "Character expo · Japan",
+    "🎟️ 首映活动": "🎟️ Premiere event",
+    "📺 播出": "📺 Broadcast",
+    "每周六更新": "New episode every Saturday",
+    "观影活动": "Film screening",
+    "跨年": "New Year's Eve",
+    "演唱会 · 两天": "Concert · 2 days",
+    "售票待公布": "Ticketing TBC",
+    "已开售": "On sale",
+    "纪念日 · 暂无活动公布": "Birthday · no event announced yet",
+    "🎬 拍戏 · 无 Q 号": "🎬 Filming · no Q number",
+    "🎬 拍戏 · Q14 夜戏": "🎬 Filming · Q14 night shoot",
+    "泰国": "Bangkok time",
+    "北京": "Beijing time",
+    "韩国": "Seoul time",
+    "日本": "Japan time",
+    "马来西亚": "Kuala Lumpur time",
+    "马来西亚 · Sea 签名会": "Kuala Lumpur time · Sea signing session",
+    "Avocean 拍照会": "Avocean photo session",
+    "同当地时间": "same as local time",
+    "日本 · 舞台": "Osaka time · Stage",
+    "马德里 CET": "Madrid time (CET)",
+    "GMM25 首播 · 泰国": "GMM25 premiere · Bangkok time",
+    "OneD 回放 · 泰国": "OneD replay · Bangkok time",
+    "泰时": "Bangkok time",
+    "· 北京": "· Beijing time",
+    "日期": "Date",
+    "出生": "Born",
+    "11:00 与 13:00 两场": "11:00 and 13:00 (two sessions)",
+    "10:00 与 12:00": "10:00 and 12:00",
+    "19:00（推测）": "19:00 (unconfirmed)",
+    "12:02 起": "from 12:02",
+    "11:00 起": "from 11:00",
+    "12:00 起": "from 12:00",
+    "12/19": "19 Dec",
+    "12/26": "26 Dec",
+    "2027 年 3 月 20–21 日": "20–21 Mar 2027",
+    "2024 年 2 月 22 日": "22 Feb 2024",
+    "1999 年 4 月 13 日": "13 Apr 1999",
+    "1994 年 8 月 21 日": "21 Aug 1994",
+    "私人活动，时间与场地未公开。": "Private event; time and venue not made public.",
+    "Union Hall 6F · Union Mall，曼谷": "Union Hall, 6F · Union Mall, Bangkok",
+    "centralwOrld 一楼 Eden Zone，曼谷": "Eden Zone, 1F, centralwOrld, Bangkok",
+    "飞马来西亚": "Flying to Malaysia",
+    "出行日，航班未官宣；2026 年 12 月 7 日已确认属实。": "Travel day; flight not officially announced. Confirmed on 7 Dec 2026.",
+    "ONES Tower，曼谷": "ONES Tower, Bangkok",
+    "马来西亚 pop-up store": "Malaysia pop-up store",
+    "Sea 签名会 14:00–15:30、Avocean 拍照会 16:00–17:00（当地时间，官方排期）。": "Sea signing session 14:00–15:30 and Avocean photo session 16:00–17:00 (local time, official schedule).",
+    "马来西亚回程": "Return from Malaysia",
+    "回程日；2026 年 12 月 7 日已确认属实。": "Return day. Confirmed on 7 Dec 2026.",
+    "《小保护》录歌 + 练打戏": "I Will Always Save You — song recording + action rehearsal",
+    "官号发帖：上午录歌，下午练打戏；这一天没有 Q 号。": "Official post: song recording in the morning, action rehearsal in the afternoon; no Q number for this day.",
+    "欧莱雅": "L'Oréal Paris",
+    "TikTok Shop 线上直播": "TikTok Shop live stream",
+    "MOON SERUM MOMENT WITH SEA & AVOCEAN，TikTok Shop 直播，封闭场。": "MOON SERUM MOMENT WITH SEA & AVOCEAN — TikTok Shop live stream, closed session.",
+    "Empire Tower，曼谷": "Empire Tower, Bangkok",
+    "Union Mall G 层，曼谷": "Union Mall, G floor, Bangkok",
+    "当晚粉丝现场视频确认活动进行中。": "Fan videos from the venue that evening confirmed the event was under way.",
+    "Lotus's Rattanathibet，曼谷近郊": "Lotus's Rattanathibet, greater Bangkok",
+    "Samyan Mitrtown Hall，曼谷": "Samyan Mitrtown Hall, Bangkok",
+    "Central Bangna，曼谷": "Central Bangna, Bangkok",
+    "NU FORMULA": "NU FORMULA",
+    "只在 Konvy App 内播出。": "Streamed only in the Konvy app.",
+    "美宝莲直播": "Maybelline live stream",
+    "TikTok @maybelline_th 直播。": "Live on TikTok @maybelline_th.",
+    "飞首尔": "Flying to Seoul",
+    "GMMTV 官方发布出发帖，两人当天下午飞往首尔。": "GMMTV posted the departure; the two flew to Seoul that afternoon.",
+    "首尔粉丝见面会": "Seoul fan meeting",
+    "Xcala，首尔": "Xcala, Seoul",
+    "Hanyu City Hall / Hanyu Heiwa Park，日本埼玉": "Hanyu City Hall / Hanyu Heiwa Park, Saitama, Japan",
+    "窝窝在日本参加峰会，不去首尔场。": "Avocean was at the summit in Japan, not at the Seoul event.",
+    "首尔回程": "Return from Seoul",
+    "粉丝口径今早回曼谷，航班未官宣；2026 年 12 月 7 日已确认属实。": "Fans reported a return to Bangkok that morning; flight not officially announced. Confirmed on 7 Dec 2026.",
+    "活动已确认（2026 年 12 月 7 日确认属实）；19:00 泰时为推测时间。": "Event confirmed (on 7 Dec 2026); 19:00 Bangkok time is unconfirmed.",
+    "SCB Next Tech，Siam Paragon 4楼，曼谷": "SCB Next Tech, Siam Paragon 4F, Bangkok",
+    "来源为粉丝群转发的 GMMTV 档期图，原帖未直接读到；2026 年 12 月 7 日已确认属实。": "Sourced from a GMMTV schedule graphic forwarded in a fan group; the original post was not read directly. Confirmed on 7 Dec 2026.",
+    "TikTok @DutchMillDelivery 直播。": "Live on TikTok @DutchMillDelivery.",
+    "IMPACT Arena，曼谷": "IMPACT Arena, Bangkok",
+    "papa Jimmu 是 Lightning Cheetah 队 19 号。": "papa Jimmu is No. 19 on the Lightning Cheetah team.",
+    "BSC 直播": "BSC live stream",
+    "TikTok @bsc_cosmetology；时间来自粉丝群转发的 GMMTV 档期图。": "TikTok @bsc_cosmetology; time from a GMMTV schedule graphic forwarded in a fan group.",
+    "DNA 新年礼盒推广 Reel": "DNA New Year gift set promo Reel",
+    "窝窝 12 月的线上工作之一。": "One of Avocean's online jobs in December.",
+    "Babii 跳舞 Reel": "Dance Reel with Babii",
+    "窝窝和 Babii 一起跳舞的 Reel。": "A Reel of Avocean dancing with Babii.",
+    "TikTok SmartHeart Gold Thailand 直播；Jimmy + Lunar 段 20:00–21:00（泰时），19:30 正式开播。": "Live on TikTok SmartHeart Gold Thailand; Jimmy + Lunar segment 20:00–21:00 Bangkok time, stream starts 19:30.",
+    "TikTok @NESCAFE.TH 直播，Jimmy、Sea 与 Leo。": "Live on TikTok @NESCAFE.TH, with Jimmy, Sea and Leo.",
+    "私人活动，30 名 Top Spenders，场地不公开。": "Private event for 30 top spenders; venue not made public.",
+    "Siam Square Block I，曼谷": "Siam Square Block I, Bangkok",
+    "MEDIHEAL PINK HOLIDAY，时间为舞台时段。": "MEDIHEAL PINK HOLIDAY; time shown is the stage slot.",
+    "men's uno HK 12月号封面": "men's uno HK December cover",
+    "Sea 登上 men's uno HK 12 月号封面，北京时间 12:02 起连发 6 帖。Balenciaga 服装，摄影 Bert Sivakorn；@mensuno.asia 官方帖，首帖": "Sea on the December cover of men's uno HK, six posts from 12:02 Beijing time. Balenciaga outfits, photographed by Bert Sivakorn; official post by @mensuno.asia, first post ",
+    "。采访提 2027 年初带 Avocean 再度登陆大马。": ". The interview mentions bringing Avocean back to Malaysia in early 2027.",
+    "The Mall Lifestore Ngamwongwan Dining Garden 5楼，曼谷": "The Mall Lifestore Ngamwongwan, Dining Garden 5F, Bangkok",
+    "商场官方 @themalllifestore 发布。刷推安排（JimmyyjpHome）：泰国时间 17:45 起，关键词 AVOCEAN AT THE MALL POP CUTIES，话题 #TheMallNgamwongwanXAVOCEAN。": "Posted by the mall's official account @themalllifestore. Trending plan (JimmyyjpHome): from 17:45 Bangkok time, keyword AVOCEAN AT THE MALL POP CUTIES, hashtag #TheMallNgamwongwanXAVOCEAN.",
+    "SEA LIFE Bangkok · Siam Paragon 地下层，曼谷": "SEA LIFE Bangkok · Siam Paragon basement, Bangkok",
+    "GMMTV 12/8–12/11 日程图（12/7 发布）显示同场 Leo Saussay（@leo_saussay，角色未注明）。": "GMMTV's Dec 8–11 schedule (posted Dec 7) lists Leo Saussay (@leo_saussay, role not specified) at the same event.",
+    "心斋桥快闪店来店登场 + 1:1 拍照会": "Shinsaibashi pop-up store appearance + 1:1 photo session",
+    "Organic Building 快闪店，心斋桥，大阪": "Organic Building pop-up store, Shinsaibashi, Osaka",
+    "问候时段待官方放出。": "Greeting session time to be announced officially.",
+    "Paul VI Foundation auditorium，马德里": "Paul VI Foundation auditorium, Madrid",
+    "已开票：Ticketmelon / Billetto，约 €56.4–460.27。出行/返程日为预计（12/10–11 去、12/13–14 回）。同日上午：《小保护》首映票开售 — 泰国时间 10:00 / 北京时间 11:00，ThaiTicketMajor。": "On sale via Ticketmelon / Billetto, approx. €56.4–460.27. Travel days are tentative (out 10–11 Dec, back 13–14 Dec). That morning: I Will Always Save You premiere tickets go on sale at 10:00 Bangkok time / 11:00 Beijing time on ThaiTicketMajor.",
+    "Asahi Chintai Rinku Stage + Rinku Ice Park，大阪泉佐野": "Asahi Chintai Rinku Stage + Rinku Ice Park, Izumisano, Osaka",
+    "窝窝 12 月 12–13 日出场；2026 年 12 月 7 日已确认属实。": "Avocean appears 12–13 Dec. Confirmed on 7 Dec 2026.",
+    "《小保护》首映 · Save the First Date": "I Will Always Save You premiere · Save the First Date",
+    "BHIRAJ HALL · BITEC BANGNA，曼谷": "BHIRAJ HALL · BITEC BANGNA, Bangkok",
+    "票价 890–2,500 泰铢。12 月 12 日泰国时间 10:00 起 ThaiTicketMajor 开票。同晚 EP.1 播出：泰时 20:30 GMM25 首播、泰时 21:30 OneD 回放（北京 21:30 / 22:30）。": "Tickets 890–2,500 THB. On sale from 10:00 Bangkok time on 12 Dec via ThaiTicketMajor. EP.1 airs the same evening: 20:30 Bangkok time on GMM25, 21:30 replay on OneD (21:30 / 22:30 Beijing time).",
+    "《小保护》EP.1 开播": "I Will Always Save You EP.1 premiere",
+    "首映活动 Save the First Date：同日泰时 19:30（北京 20:30），地点 BHIRAJ HALL · BITEC BANGNA，曼谷。": "Premiere event Save the First Date: same day 19:30 Bangkok time (20:30 Beijing time) at BHIRAJ HALL · BITEC BANGNA, Bangkok.",
+    "Infinity Medical Clinic 活动": "Infinity Medical Clinic event",
+    "Central Phuket Festival · Grand Hall 1 楼，普吉": "Central Phuket Festival · Grand Hall, 1F, Phuket",
+    "品牌海报仅列 Sea 出席。": "The brand poster lists Sea only.",
+    "SF Friends Screening · 《复仇者联盟：毁灭日》": "SF Friends Screening · Avengers: Doomsday",
+    "SF World Cinema · CentralWorld，曼谷": "SF World Cinema · CentralWorld, Bangkok",
+    "时间已变更（SF 官方 12/8 公布）。同场出席：Off、Gun、Babii 等。票价 800 泰铢（含爆米花）。开票：12 月 13 日泰国时间 13:00 7-Eleven、15:00 allticket.com。": "Time changed (announced by SF on Dec 8). Also attending: Off, Gun, Babii and others. Tickets 800 THB (popcorn included). On sale 13 Dec: 13:00 Bangkok time at 7-Eleven, 15:00 at allticket.com.",
+    "《小保护》EP.2 播出": "I Will Always Save You EP.2",
+    "EP.3 起播出日期待官方公布（跨年档期可能调整）。": "EP.3 onwards: air dates to be announced officially (New Year scheduling may shift).",
+    "EmQuartier · Quartier Parc MF，曼谷": "EmQuartier · Quartier Parc MF, Bangkok",
+    "22:00 为商场官方阵容帖时间，活动总时段 17:00–24:00（泰时）。同晚窝窝在 Siam Paragon Giggle Gang 跨年，一家三口分开两地。": "22:00 is the time in the mall's official line-up post; the event runs 17:00–24:00 Bangkok time. The same evening Avocean is at the Siam Paragon Giggle Gang countdown — the three are split across two venues.",
+    "Giggle Gang 跨年活动": "Giggle Gang New Year's Eve event",
+    "Parc Paragon MF, Siam Paragon，曼谷": "Parc Paragon MF, Siam Paragon, Bangkok",
+    "跨年夜一家三口分开两地：papa 们在 EM District，窝窝在 Siam Paragon。": "New Year's Eve, split across two venues: Jimmy and Sea at EM District, Avocean at Siam Paragon.",
+    "📺 《小保护》播出表 · 每周六": "📺 I Will Always Save You broadcast schedule · Every Saturday",
+    "每周六播出：泰国时间 20:30（北京 21:30）GMM25 首播，泰国时间 21:30（北京 22:30）OneD 回放。2026 年 12 月 19 日开播；EP.1 首播当晚另有首映活动 Save the First Date（泰时 19:30，BHIRAJ HALL · BITEC BANGNA，曼谷）。": "Airs every Saturday: 20:30 Bangkok time (21:30 Beijing time) on GMM25, replay 21:30 Bangkok time (22:30 Beijing time) on OneD. Premieres 19 Dec 2026; on premiere night there is also the Save the First Date event (19:30 Bangkok time, BHIRAJ HALL · BITEC BANGNA, Bangkok).",
+    "集数": "Episode",
+    "GMM25 首播": "GMM25 premiere",
+    "OneD 回放": "OneD replay",
+    "EP.3 起播出日期待官方公布（跨年档期可能调整）。频道/平台：电视台 GMM25 首播，OneD App 回放。": "EP.3 onwards: air dates to be announced officially (New Year scheduling may shift). Channels: GMM25 on TV for the premiere, OneD app for replays.",
+    "地点待公布": "Venue TBC",
+    "参加方式：2026 年 12 月 9–23 日购买 MAMI Criollo Blocko Set（1,580 泰铢），Top Spender 前 20 名 + Lucky Fan 抽 10 名，共 30 名参加；2026 年 12 月 28 日泰国时间 18:00 公布名单。来源：品牌官方 IG 帖": "How to join: buy the MAMI Criollo Blocko Set (1,580 THB) between 9 and 23 Dec 2026; the top 20 Top Spenders plus 10 Lucky Fans drawn at random — 30 people in total — can attend. The list will be announced at 18:00 Bangkok time on 28 Dec 2026. Source: the brand's official IG post ",
+    "。": ".",
+    "Sea & Avocean 吉隆坡见面会": "Sea & Avocean Kuala Lumpur fan meeting",
+    "Zepp Kuala Lumpur，吉隆坡": "Zepp Kuala Lumpur",
+    "Sea 与窝窝双人见面会，票价 RM368–1,288，2026 年 9 月 28 日已开售。men's uno HK 12 月号采访中提及。活动定得较早，2026 年 12 月 7 日用户确认保留。": "Fan meeting with Sea and Avocean; tickets RM368–1,288, on sale since 28 Sep 2026. Mentioned in the men's uno HK December interview. Booked early; kept on the schedule as confirmed on 7 Dec 2026.",
+    "Paragon Hall，曼谷（以 GMMTV 海报为准）": "Paragon Hall, Bangkok (per the GMMTV poster)",
+    "2026 年 12 月 1 日 GMMTV 官宣。售票时间与票价尚未公布，公布后由整理者更新本页。": "Announced by GMMTV on 1 Dec 2026. Ticketing dates and prices not yet announced; this page will be updated once they are.",
+    "窝窝 Avocean 生日 · 3 岁 🎂": "Avocean's birthday · turns 3 🎂",
+    "这是纪念日，不是行程：暂无已公布的生日活动，官宣后会转入正式行程清单。": "An anniversary, not a schedule item: no birthday event announced yet; once officially announced it will move into the main schedule.",
+    "papa Nong Sea 生日 🎂": "papa Nong Sea's birthday 🎂",
+    "这是纪念日，不是行程：2027 年 4 月 13 日满 28 岁，暂无已公布的生日活动。": "An anniversary, not a schedule item: turns 28 on 13 Apr 2027; no birthday event announced yet.",
+    "papa Jimmu 生日 🎂": "papa Jimmu's birthday 🎂",
+    "这是纪念日，不是行程：2027 年 8 月 21 日满 33 岁，暂无已公布的生日活动。": "An anniversary, not a schedule item: turns 33 on 21 Aug 2027; no birthday event announced yet.",
+    "这个筛选下暂时没有行程 🐶 换个筛选看看吧。": "No events under this filter yet 🐶 Try another filter.",
+    "点条目跳到清单卡片": "Tap an item to jump to its card in the list",
+    "🤍 双人（Jimmy + Sea 合体活动）": "🤍 Duo (Jimmy + Sea together)",
+    "🥑🌊🐶 同格 = 一家三口": "🥑🌊🐶 same cell = all three together",
+    "金色描边 = 今天（12/8）": "Gold outline = today (8 Dec)",
+    "🌊🐶 同格 = Sea + 窝窝": "🌊🐶 same cell = Sea + Avocean",
+    "🎂 生日纪念": "🎂 Birthday",
+    "点任意日期，下方会展开当日详情（时间、地点与备注）；点详情里的条目可跳到清单中的对应卡片。没有标记的日期暂无已公布的公开行程；标「待确认」的以清单里的说明为准。": "Tap any date to expand that day's details below (time, venue and notes); tap an item in the details to jump to its card in the list. Dates with no marker have no announced public schedule yet; for TBC entries, see the notes in the list.",
+    "点任意日期，下方会展开当日详情；点详情里的条目可跳到清单中的对应卡片。生日为纪念日，暂无活动公布；没有标记的日期暂无已公布的公开行程。": "Tap any date to expand that day's details below; tap an item in the details to jump to its card in the list. Birthdays are anniversaries with no event announced yet; dates with no marker have no announced public schedule yet.",
+    "信息来源：GMMTV 官方、Jimmy / Sea 官方 home 行程表、《小保护》剧组官号及各品牌官方发布；待确认条目来自粉丝转述（截至 2026 年 12 月 8 日）。": "Sources: GMMTV official, Jimmy / Sea official home schedules, the I Will Always Save You series account and each brand's official posts; TBC entries come from fan reports (as of 8 Dec 2026).",
+    "行程可能临时调整，出发前请再以官方最新通知为准。本页为粉丝整理的公开版，仅供查看，不可编辑。": "Schedules may change at short notice — please check the latest official announcements before travelling. This is a fan-made public edition, view-only."
+  };
+  /*EN-DICT-END*/
+  /*TH-DICT-START*/
+  var TH = {
+      "JimmySea 行程单（公开版）": "ตารางงาน JimmySea (ฉบับสาธารณะ)",
+      "公开版 · 更新于 2026 年 12 月 10 日": "ฉบับสาธารณะ · อัปเดต 10 ธันวาคม 2026",
+      "行程整理": "ตารางงานโดย",
+      "JimmySea 行程单": "ตารางงาน JimmySea",
+      "Jimmy Jitaraphol、Sea Tawinan 与吉祥物 Avocean（窝窝）2026 年 11 月 – 2027 年 8 月的行程全量：公开活动、直播、出行、《小保护》拍戏日与三人生日纪念。时间同时标注当地时间与北京时间；标「待确认」的条目未经官方确认。未列出的日期暂无已公布行程。": "ตารางงานทั้งหมดของ Jimmy Jitaraphol, Sea Tawinan และมาสคอต Avocean ตั้งแต่ พ.ย. 2026 – ส.ค. 2027: งานสาธารณะ ไลฟ์สด การเดินทาง วันถ่ายทำ I Will Always Save You และวันเกิดของทั้งสามคน เวลาแสดงทั้งเวลาท้องถิ่นและเวลาปักกิ่ง รายการที่ระบุว่า “รอประกาศ” ยังไม่ได้รับการยืนยันอย่างเป็นทางการ วันที่ไม่ได้ระบุไว้ยังไม่มีตารางงานที่ประกาศ",
+      "papa Jimmu · 紫": "papa Jimmu · สีม่วง",
+      "papa Nong Sea · 蓝": "papa Nong Sea · สีฟ้า",
+      "窝窝 · 绿": "สีเขียว",
+      "先看这里：": "โปรดทราบ: ",
+      "本页按整理者的行程单全量收录，信息以 GMMTV、剧组官号及品牌官方发布为准；标「待确认」的条目来自粉丝转述或推测、尚未官宣，只作占位参考。售票与场馆细节有更新时，由整理者手动更新本页（更新日期见页首）。": "หน้านี้รวบรวมตารางงานทั้งหมดของผู้จัดทำ รายละเอียดอ้างอิงจากโพสต์ทางการของ GMMTV บัญชีทางการของซีรีส์ และแบรนด์ต่าง ๆ รายการที่ระบุว่า “รอประกาศ” มาจากรายงานของแฟนคลับหรือการคาดการณ์และยังไม่มีการประกาศอย่างเป็นทางการ ใช้เป็นข้อมูลอ้างอิงชั่วคราวเท่านั้น การอัปเดตเรื่องการขายบัตรและสถานที่จัดงานจะเพิ่มโดยผู้จัดทำเอง (ดูวันที่อัปเดตที่ด้านบนของหน้า)",
+      "NEXT · 接下来最近一场": "NEXT · งานถัดไปที่ใกล้ที่สุด",
+      "🐶 窝窝出场 — Ocean of Wonders": "🐶 Avocean ปรากฏตัว — Ocean of Wonders",
+      "12 月 9 日（周三）· 泰国时间 11:00 起 / 北京时间 12:00 起 · SEA LIFE Bangkok · Siam Paragon 地下层，曼谷": "พ. 9 ธ.ค. · เวลาไทย ตั้งแต่ 11:00 / เวลาปักกิ่ง ตั้งแต่ 12:00 · SEA LIFE Bangkok · ชั้นใต้ดิน Siam Paragon, กรุงเทพฯ",
+      "全部": "ทั้งหมด",
+      "🥑🌊🐶 一家三口": "🥑🌊🐶 ทั้งสามคน",
+      "🤍 双人": "🤍 คู่",
+      "🐶 窝窝": "🐶 Avocean",
+      "🎬 拍戏": "🎬 ถ่ายทำ",
+      "清单": "รายการ",
+      "日历": "ปฏิทิน",
+      "全部 · 62": "ทั้งหมด · 62",
+      "2026年11月 · 35": "พ.ย. 2026 · 35",
+      "2026年12月 · 24": "ธ.ค. 2026 · 24",
+      "2027年1月 · 2": "ม.ค. 2027 · 2",
+      "生日（2·4·8月）· 3": "วันเกิด (ก.พ. · เม.ย. · ส.ค.) · 3",
+      "2026 年 11 月": "พฤศจิกายน 2026",
+      "November 2026": "",
+      "2026 年 12 月": "ธันวาคม 2026",
+      "December 2026": "",
+      "2027 年 1 – 3 月": "มกราคม – มีนาคม 2027",
+      "Jan – Mar 2027": "",
+      "生日纪念": "วันเกิด",
+      "Birthdays": "",
+      "2027 年 1 月": "มกราคม 2027",
+      "2027 年 2 月 · 生日": "กุมภาพันธ์ 2027 · วันเกิด",
+      "2027 年 4 月 · 生日": "เมษายน 2027 · วันเกิด",
+      "2027 年 8 月 · 生日": "สิงหาคม 2027 · วันเกิด",
+      "周日": "อา.",
+      "周一": "จ.",
+      "周二": "อ.",
+      "周三": "พ.",
+      "周四": "พฤ.",
+      "周五": "ศ.",
+      "周六": "ส.",
+      "周二夜–周三": "คืนวันอังคาร–วันพุธ",
+      "周六–周日": "ส.–อา.",
+      "周一 · 今天": "จ. · วันนี้",
+      "周二 · 今天": "อ. · วันนี้",
+      "🌊 Sea 单人": "🌊 Sea เดี่ยว",
+      "🥑 Jimmy 单人": "🥑 Jimmy เดี่ยว",
+      "🐶 窝窝单人": "🐶 Avocean เดี่ยว",
+      "🌊🐶 Sea + 窝窝": "🌊🐶 Sea + Avocean",
+      "小保护": "I Will Always Save You",
+      "私人活动": "งานส่วนตัว",
+      "发布会": "งานเปิดตัว",
+      "品牌活动": "งานแบรนด์",
+      "出行": "เดินทาง",
+      "预计": "คาดการณ์",
+      "待确认": "รอประกาศ",
+      "已结束": "สิ้นสุดแล้ว",
+      "快闪店 · 马来西亚": "ร้านป๊อปอัพ · มาเลเซีย",
+      "直播": "ไลฟ์สด",
+      "颁奖礼": "งานประกาศรางวัล",
+      "海外见面会": "แฟนมีตติ้งต่างประเทศ",
+      "峰会 · 日本": "งานซัมมิต · ญี่ปุ่น",
+      "直播派对": "ปาร์ตี้ไลฟ์สด",
+      "运动会": "งานกีฬา",
+      "线上发布": "โพสต์ออนไลน์",
+      "杂志封面": "ปกนิตยสาร",
+      "商场出场": "ปรากฏตัวที่ห้างสรรพสินค้า",
+      "快闪店 · 日本": "ร้านป๊อปอัพ · ญี่ปุ่น",
+      "角色博览会 · 日本": "งานมหกรรมตัวละคร · ญี่ปุ่น",
+      "🎟️ 首映活动": "🎟️ งานรอบปฐมทัศน์",
+      "📺 播出": "📺 ออกอากาศ",
+      "每周六更新": "ตอนใหม่ทุกวันเสาร์",
+      "观影活动": "งานชมภาพยนตร์",
+      "跨年": "เคานต์ดาวน์ปีใหม่",
+      "演唱会 · 两天": "คอนเสิร์ต · 2 วัน",
+      "售票待公布": "รอประกาศการขายบัตร",
+      "已开售": "เปิดขายแล้ว",
+      "纪念日 · 暂无活动公布": "วันเกิด · ยังไม่มีงานที่ประกาศ",
+      "🎬 拍戏 · 无 Q 号": "🎬 ถ่ายทำ · ไม่มีเลข Q",
+      "🎬 拍戏 · Q14 夜戏": "🎬 ถ่ายทำ · Q14 ถ่ายกลางคืน",
+      "泰国": "เวลาไทย",
+      "北京": "เวลาปักกิ่ง",
+      "韩国": "เวลาโซล",
+      "日本": "เวลาญี่ปุ่น",
+      "马来西亚": "เวลากัวลาลัมเปอร์",
+      "马来西亚 · Sea 签名会": "เวลากัวลาลัมเปอร์ · งานแจกลายเซ็นของ Sea",
+      "Avocean 拍照会": "งานถ่ายรูปกับ Avocean",
+      "同当地时间": "เวลาเดียวกันกับเวลาท้องถิ่น",
+      "日本 · 舞台": "เวลาโอซากา · เวที",
+      "马德里 CET": "เวลามาดริด (CET)",
+      "GMM25 首播 · 泰国": "ออกอากาศครั้งแรกทาง GMM25 · เวลาไทย",
+      "OneD 回放 · 泰国": "รีรันทาง OneD · เวลาไทย",
+      "泰时": "เวลาไทย",
+      "· 北京": "· เวลาปักกิ่ง",
+      "日期": "วันที่",
+      "出生": "เกิด",
+      "11:00 与 13:00 两场": "11:00 และ 13:00 (สองรอบ)",
+      "10:00 与 12:00": "10:00 และ 12:00",
+      "19:00（推测）": "19:00 (ยังไม่ยืนยัน)",
+      "12:02 起": "ตั้งแต่ 12:02",
+      "11:00 起": "ตั้งแต่ 11:00",
+      "12:00 起": "ตั้งแต่ 12:00",
+      "12/19": "19 ธ.ค.",
+      "12/26": "26 ธ.ค.",
+      "2027 年 3 月 20–21 日": "20–21 มี.ค. 2027",
+      "2024 年 2 月 22 日": "22 ก.พ. 2024",
+      "1999 年 4 月 13 日": "13 เม.ย. 1999",
+      "1994 年 8 月 21 日": "21 ส.ค. 1994",
+      "私人活动，时间与场地未公开。": "งานส่วนตัว ไม่เปิดเผยเวลาและสถานที่",
+      "Union Hall 6F · Union Mall，曼谷": "Union Hall ชั้น 6 · Union Mall, กรุงเทพฯ",
+      "centralwOrld 一楼 Eden Zone，曼谷": "Eden Zone ชั้น 1, centralwOrld, กรุงเทพฯ",
+      "飞马来西亚": "บินไปมาเลเซีย",
+      "出行日，航班未官宣；2026 年 12 月 7 日已确认属实。": "วันเดินทาง ยังไม่มีการประกาศเที่ยวบินอย่างเป็นทางการ ยืนยันแล้วเมื่อ 7 ธ.ค. 2026",
+      "ONES Tower，曼谷": "ONES Tower, กรุงเทพฯ",
+      "马来西亚 pop-up store": "ร้านป๊อปอัพที่มาเลเซีย",
+      "Sea 签名会 14:00–15:30、Avocean 拍照会 16:00–17:00（当地时间，官方排期）。": "งานแจกลายเซ็นของ Sea 14:00–15:30 และงานถ่ายรูปกับ Avocean 16:00–17:00 (เวลาท้องถิ่น ตามตารางทางการ)",
+      "马来西亚回程": "เดินทางกลับจากมาเลเซีย",
+      "回程日；2026 年 12 月 7 日已确认属实。": "วันเดินทางกลับ ยืนยันแล้วเมื่อ 7 ธ.ค. 2026",
+      "《小保护》录歌 + 练打戏": "I Will Always Save You — อัดเพลง + ซ้อมฉากแอ็กชัน",
+      "官号发帖：上午录歌，下午练打戏；这一天没有 Q 号。": "โพสต์ทางการ: อัดเพลงในช่วงเช้า ซ้อมฉากแอ็กชันในช่วงบ่าย วันนี้ไม่มีเลข Q",
+      "欧莱雅": "L'Oréal Paris",
+      "TikTok Shop 线上直播": "ไลฟ์สดทาง TikTok Shop",
+      "MOON SERUM MOMENT WITH SEA & AVOCEAN，TikTok Shop 直播，封闭场。": "MOON SERUM MOMENT WITH SEA & AVOCEAN — ไลฟ์สดทาง TikTok Shop รอบปิด",
+      "Empire Tower，曼谷": "Empire Tower, กรุงเทพฯ",
+      "Union Mall G 层，曼谷": "Union Mall ชั้น G, กรุงเทพฯ",
+      "当晚粉丝现场视频确认活动进行中。": "วิดีโอของแฟนคลับจากสถานที่จัดงานในคืนนั้นยืนยันว่างานกำลังดำเนินอยู่",
+      "Lotus's Rattanathibet，曼谷近郊": "Lotus's Rattanathibet, ปริมณฑลกรุงเทพฯ",
+      "Samyan Mitrtown Hall，曼谷": "Samyan Mitrtown Hall, กรุงเทพฯ",
+      "Central Bangna，曼谷": "Central Bangna, กรุงเทพฯ",
+      "NU FORMULA": "NU FORMULA",
+      "只在 Konvy App 内播出。": "ถ่ายทอดเฉพาะในแอป Konvy เท่านั้น",
+      "美宝莲直播": "ไลฟ์สด Maybelline",
+      "TikTok @maybelline_th 直播。": "ไลฟ์สดทาง TikTok @maybelline_th",
+      "飞首尔": "บินไปโซล",
+      "GMMTV 官方发布出发帖，两人当天下午飞往首尔。": "GMMTV โพสต์ภาพการเดินทาง ทั้งสองบินไปโซลในช่วงบ่ายวันนั้น",
+      "首尔粉丝见面会": "แฟนมีตติ้งที่โซล",
+      "Xcala，首尔": "Xcala, โซล",
+      "Hanyu City Hall / Hanyu Heiwa Park，日本埼玉": "Hanyu City Hall / Hanyu Heiwa Park, ไซตามะ, ญี่ปุ่น",
+      "窝窝在日本参加峰会，不去首尔场。": "Avocean อยู่ที่งานซัมมิตในญี่ปุ่น ไม่ได้ไปงานที่โซล",
+      "首尔回程": "เดินทางกลับจากโซล",
+      "粉丝口径今早回曼谷，航班未官宣；2026 年 12 月 7 日已确认属实。": "แฟนคลับรายงานว่าเดินทางกลับกรุงเทพฯ ในเช้าวันนั้น ยังไม่มีการประกาศเที่ยวบินอย่างเป็นทางการ ยืนยันแล้วเมื่อ 7 ธ.ค. 2026",
+      "活动已确认（2026 年 12 月 7 日确认属实）；19:00 泰时为推测时间。": "ยืนยันงานแล้ว (เมื่อ 7 ธ.ค. 2026) เวลา 19:00 เวลาไทยยังไม่ได้รับการยืนยัน",
+      "SCB Next Tech，Siam Paragon 4楼，曼谷": "SCB Next Tech, Siam Paragon ชั้น 4, กรุงเทพฯ",
+      "来源为粉丝群转发的 GMMTV 档期图，原帖未直接读到；2026 年 12 月 7 日已确认属实。": "ที่มาจากภาพตารางงาน GMMTV ที่ส่งต่อในกลุ่มแฟนคลับ ไม่ได้อ่านโพสต์ต้นฉบับโดยตรง ยืนยันแล้วเมื่อ 7 ธ.ค. 2026",
+      "TikTok @DutchMillDelivery 直播。": "ไลฟ์สดทาง TikTok @DutchMillDelivery",
+      "IMPACT Arena，曼谷": "IMPACT Arena, กรุงเทพฯ",
+      "papa Jimmu 是 Lightning Cheetah 队 19 号。": "papa Jimmu คือหมายเลข 19 ของทีม Lightning Cheetah",
+      "BSC 直播": "ไลฟ์สด BSC",
+      "TikTok @bsc_cosmetology；时间来自粉丝群转发的 GMMTV 档期图。": "TikTok @bsc_cosmetology เวลามาจากภาพตารางงาน GMMTV ที่ส่งต่อในกลุ่มแฟนคลับ",
+      "DNA 新年礼盒推广 Reel": "Reel โปรโมตชุดของขวัญปีใหม่ DNA",
+      "窝窝 12 月的线上工作之一。": "หนึ่งในงานออนไลน์ของ Avocean ในเดือนธันวาคม",
+      "Babii 跳舞 Reel": "Reel เต้นกับ Babii",
+      "窝窝和 Babii 一起跳舞的 Reel。": "Reel ที่ Avocean เต้นกับ Babii",
+      "TikTok SmartHeart Gold Thailand 直播；Jimmy + Lunar 段 20:00–21:00（泰时），19:30 正式开播。": "ไลฟ์สดทาง TikTok SmartHeart Gold Thailand ช่วง Jimmy + Lunar เวลาไทย 20:00–21:00 ไลฟ์เริ่ม 19:30",
+      "TikTok @NESCAFE.TH 直播，Jimmy、Sea 与 Leo。": "ไลฟ์สดทาง TikTok @NESCAFE.TH กับ Jimmy, Sea และ Leo",
+      "私人活动，30 名 Top Spenders，场地不公开。": "งานส่วนตัวสำหรับ Top Spenders 30 คน ไม่เปิดเผยสถานที่",
+      "Siam Square Block I，曼谷": "Siam Square Block I, กรุงเทพฯ",
+      "MEDIHEAL PINK HOLIDAY，时间为舞台时段。": "MEDIHEAL PINK HOLIDAY เวลาที่แสดงคือช่วงเวลาบนเวที",
+      "men's uno HK 12月号封面": "ปกนิตยสาร men's uno HK ฉบับเดือนธันวาคม",
+      "Sea 登上 men's uno HK 12 月号封面，北京时间 12:02 起连发 6 帖。Balenciaga 服装，摄影 Bert Sivakorn；@mensuno.asia 官方帖，首帖": "Sea ขึ้นปก men's uno HK ฉบับเดือนธันวาคม โพสต์ 6 โพสต์ตั้งแต่เวลาปักกิ่ง 12:02 ชุดจาก Balenciaga ถ่ายภาพโดย Bert Sivakorn โพสต์ทางการโดย @mensuno.asia โพสต์แรก ",
+      "。采访提 2027 年初带 Avocean 再度登陆大马。": ". บทสัมภาษณ์กล่าวถึงการพา Avocean กลับไปมาเลเซียอีกครั้งในช่วงต้นปี 2027",
+      "The Mall Lifestore Ngamwongwan Dining Garden 5楼，曼谷": "The Mall Lifestore Ngamwongwan, Dining Garden ชั้น 5, กรุงเทพฯ",
+      "商场官方 @themalllifestore 发布。刷推安排（JimmyyjpHome）：泰国时间 17:45 起，关键词 AVOCEAN AT THE MALL POP CUTIES，话题 #TheMallNgamwongwanXAVOCEAN。": "โพสต์โดยบัญชีทางการของห้าง @themalllifestore แผนปั่นเทรนด์ (JimmyyjpHome): ตั้งแต่เวลาไทย 17:45 คีย์เวิร์ด AVOCEAN AT THE MALL POP CUTIES แฮชแท็ก #TheMallNgamwongwanXAVOCEAN",
+      "SEA LIFE Bangkok · Siam Paragon 地下层，曼谷": "SEA LIFE Bangkok · ชั้นใต้ดิน Siam Paragon, กรุงเทพฯ",
+      "GMMTV 12/8–12/11 日程图（12/7 发布）显示同场 Leo Saussay（@leo_saussay，角色未注明）。": "ตารางงาน GMMTV วันที่ 8–11 ธ.ค. (โพสต์เมื่อ 7 ธ.ค.) ระบุ Leo Saussay (@leo_saussay ไม่ได้ระบุบทบาท) ในงานเดียวกัน",
+      "心斋桥快闪店来店登场 + 1:1 拍照会": "ปรากฏตัวที่ร้านป๊อปอัพชินไซบาชิ + ถ่ายรูป 1:1",
+      "Organic Building 快闪店，心斋桥，大阪": "ร้านป๊อปอัพ Organic Building, ชินไซบาชิ, โอซากา",
+      "问候时段待官方放出。": "เวลาช่วงทักทายรอประกาศอย่างเป็นทางการ",
+      "Paul VI Foundation auditorium，马德里": "Paul VI Foundation auditorium, มาดริด",
+      "已开票：Ticketmelon / Billetto，约 €56.4–460.27。出行/返程日为预计（12/10–11 去、12/13–14 回）。同日上午：《小保护》首映票开售 — 泰国时间 10:00 / 北京时间 11:00，ThaiTicketMajor。": "เปิดขายแล้วทาง Ticketmelon / Billetto ราคาประมาณ €56.4–460.27 วันเดินทางเป็นคาดการณ์ (ขาไป 10–11 ธ.ค. ขากลับ 13–14 ธ.ค.) เช้าวันเดียวกัน: บัตรรอบปฐมทัศน์ I Will Always Save You เปิดขายเวลาไทย 10:00 / เวลาปักกิ่ง 11:00 ทาง ThaiTicketMajor",
+      "Asahi Chintai Rinku Stage + Rinku Ice Park，大阪泉佐野": "Asahi Chintai Rinku Stage + Rinku Ice Park, อิซุมิซาโนะ, โอซากา",
+      "窝窝 12 月 12–13 日出场；2026 年 12 月 7 日已确认属实。": "Avocean ปรากฏตัววันที่ 12–13 ธ.ค. ยืนยันแล้วเมื่อ 7 ธ.ค. 2026",
+      "《小保护》首映 · Save the First Date": "รอบปฐมทัศน์ I Will Always Save You · Save the First Date",
+      "BHIRAJ HALL · BITEC BANGNA，曼谷": "BHIRAJ HALL · BITEC BANGNA, กรุงเทพฯ",
+      "票价 890–2,500 泰铢。12 月 12 日泰国时间 10:00 起 ThaiTicketMajor 开票。同晚 EP.1 播出：泰时 20:30 GMM25 首播、泰时 21:30 OneD 回放（北京 21:30 / 22:30）。": "ราคาบัตร 890–2,500 บาท เปิดขายตั้งแต่เวลาไทย 10:00 วันที่ 12 ธ.ค. ทาง ThaiTicketMajor คืนเดียวกัน EP.1 ออกอากาศ: เวลาไทย 20:30 ทาง GMM25 รีรันเวลาไทย 21:30 ทาง OneD (เวลาปักกิ่ง 21:30 / 22:30)",
+      "《小保护》EP.1 开播": "I Will Always Save You EP.1 ออกอากาศครั้งแรก",
+      "首映活动 Save the First Date：同日泰时 19:30（北京 20:30），地点 BHIRAJ HALL · BITEC BANGNA，曼谷。": "งานรอบปฐมทัศน์ Save the First Date: วันเดียวกันเวลาไทย 19:30 (เวลาปักกิ่ง 20:30) ที่ BHIRAJ HALL · BITEC BANGNA, กรุงเทพฯ",
+      "Infinity Medical Clinic 活动": "งาน Infinity Medical Clinic",
+      "Central Phuket Festival · Grand Hall 1 楼，普吉": "Central Phuket Festival · Grand Hall ชั้น 1, ภูเก็ต",
+      "品牌海报仅列 Sea 出席。": "โปสเตอร์ของแบรนด์ระบุเฉพาะ Sea เท่านั้น",
+      "SF Friends Screening · 《复仇者联盟：毁灭日》": "SF Friends Screening · Avengers: Doomsday",
+      "SF World Cinema · CentralWorld，曼谷": "SF World Cinema · CentralWorld, กรุงเทพฯ",
+      "时间已变更（SF 官方 12/8 公布）。同场出席：Off、Gun、Babii 等。票价 800 泰铢（含爆米花）。开票：12 月 13 日泰国时间 13:00 7-Eleven、15:00 allticket.com。": "มีการเปลี่ยนแปลงเวลา (SF ประกาศเมื่อ 8 ธ.ค.) ผู้เข้าร่วมงานอื่น: Off, Gun, Babii และคนอื่น ๆ ราคาบัตร 800 บาท (รวมป๊อปคอร์น) เปิดขายวันที่ 13 ธ.ค.: เวลาไทย 13:00 ที่ 7-Eleven และ 15:00 ที่ allticket.com",
+      "《小保护》EP.2 播出": "I Will Always Save You EP.2 ออกอากาศ",
+      "EP.3 起播出日期待官方公布（跨年档期可能调整）。": "ตั้งแต่ EP.3 เป็นต้นไป: วันออกอากาศรอประกาศอย่างเป็นทางการ (ตารางช่วงปีใหม่อาจเปลี่ยนแปลง)",
+      "EmQuartier · Quartier Parc MF，曼谷": "EmQuartier · Quartier Parc MF, กรุงเทพฯ",
+      "22:00 为商场官方阵容帖时间，活动总时段 17:00–24:00（泰时）。同晚窝窝在 Siam Paragon Giggle Gang 跨年，一家三口分开两地。": "22:00 คือเวลาในโพสต์ไลน์อัพทางการของห้าง งานจัดตั้งแต่เวลาไทย 17:00–24:00 คืนเดียวกัน Avocean อยู่เคานต์ดาวน์ Giggle Gang ที่ Siam Paragon ทั้งสามคนแยกกันอยู่สองสถานที่",
+      "Giggle Gang 跨年活动": "งานเคานต์ดาวน์ปีใหม่ Giggle Gang",
+      "Parc Paragon MF, Siam Paragon，曼谷": "Parc Paragon MF, Siam Paragon, กรุงเทพฯ",
+      "跨年夜一家三口分开两地：papa 们在 EM District，窝窝在 Siam Paragon。": "คืนเคานต์ดาวน์ปีใหม่ แยกกันอยู่สองสถานที่: Jimmy และ Sea ที่ EM District ส่วน Avocean ที่ Siam Paragon",
+      "📺 《小保护》播出表 · 每周六": "📺 ตารางออกอากาศ I Will Always Save You · ทุกวันเสาร์",
+      "每周六播出：泰国时间 20:30（北京 21:30）GMM25 首播，泰国时间 21:30（北京 22:30）OneD 回放。2026 年 12 月 19 日开播；EP.1 首播当晚另有首映活动 Save the First Date（泰时 19:30，BHIRAJ HALL · BITEC BANGNA，曼谷）。": "ออกอากาศทุกวันเสาร์: เวลาไทย 20:30 (เวลาปักกิ่ง 21:30) ทาง GMM25 รีรันเวลาไทย 21:30 (เวลาปักกิ่ง 22:30) ทาง OneD เริ่มออกอากาศ 19 ธ.ค. 2026 คืนเปิดตัวมีงาน Save the First Date ด้วย (เวลาไทย 19:30, BHIRAJ HALL · BITEC BANGNA, กรุงเทพฯ)",
+      "集数": "ตอน",
+      "GMM25 首播": "ออกอากาศครั้งแรกทาง GMM25",
+      "OneD 回放": "รีรันทาง OneD",
+      "EP.3 起播出日期待官方公布（跨年档期可能调整）。频道/平台：电视台 GMM25 首播，OneD App 回放。": "ตั้งแต่ EP.3 เป็นต้นไป: วันออกอากาศรอประกาศอย่างเป็นทางการ (ตารางช่วงปีใหม่อาจเปลี่ยนแปลง) ช่องทาง: GMM25 ทางโทรทัศน์สำหรับการออกอากาศครั้งแรก และแอป OneD สำหรับการรีรัน",
+      "地点待公布": "รอประกาศสถานที่จัดงาน",
+      "参加方式：2026 年 12 月 9–23 日购买 MAMI Criollo Blocko Set（1,580 泰铢），Top Spender 前 20 名 + Lucky Fan 抽 10 名，共 30 名参加；2026 年 12 月 28 日泰国时间 18:00 公布名单。来源：品牌官方 IG 帖": "วิธีเข้าร่วม: ซื้อ MAMI Criollo Blocko Set (1,580 บาท) ระหว่างวันที่ 9–23 ธ.ค. 2026 ผู้เข้าร่วมคือ Top Spender 20 อันดับแรก และ Lucky Fan ที่สุ่มเลือกอีก 10 คน รวมทั้งหมด 30 คน ประกาศรายชื่อในวันที่ 28 ธ.ค. 2026 เวลาไทย 18:00 น. ที่มา: โพสต์ IG ทางการของแบรนด์ ",
+      "。": "",
+      "Sea & Avocean 吉隆坡见面会": "แฟนมีตติ้ง Sea & Avocean ที่กัวลาลัมเปอร์",
+      "Zepp Kuala Lumpur，吉隆坡": "Zepp Kuala Lumpur, กัวลาลัมเปอร์",
+      "Sea 与窝窝双人见面会，票价 RM368–1,288，2026 年 9 月 28 日已开售。men's uno HK 12 月号采访中提及。活动定得较早，2026 年 12 月 7 日用户确认保留。": "แฟนมีตติ้งของ Sea และ Avocean ราคาบัตร RM368–1,288 เปิดขายแล้วตั้งแต่ 28 ก.ย. 2026 กล่าวถึงในบทสัมภาษณ์ men's uno HK ฉบับเดือนธันวาคม จองงานไว้ตั้งแต่เนิ่น ๆ และยืนยันให้คงไว้ในตารางเมื่อ 7 ธ.ค. 2026",
+      "Paragon Hall，曼谷（以 GMMTV 海报为准）": "Paragon Hall, กรุงเทพฯ (ตามโปสเตอร์ GMMTV)",
+      "2026 年 12 月 1 日 GMMTV 官宣。售票时间与票价尚未公布，公布后由整理者更新本页。": "GMMTV ประกาศอย่างเป็นทางการเมื่อ 1 ธ.ค. 2026 ยังไม่ประกาศวันขายบัตรและราคาบัตร หน้านี้จะอัปเดตเมื่อมีการประกาศ",
+      "窝窝 Avocean 生日 · 3 岁 🎂": "วันเกิด Avocean · ครบ 3 ปี 🎂",
+      "这是纪念日，不是行程：暂无已公布的生日活动，官宣后会转入正式行程清单。": "นี่คือวันครบรอบ ไม่ใช่รายการตารางงาน: ยังไม่มีงานวันเกิดที่ประกาศ เมื่อประกาศอย่างเป็นทางการแล้วจะย้ายไปอยู่ในตารางงานหลัก",
+      "papa Nong Sea 生日 🎂": "วันเกิด papa Nong Sea 🎂",
+      "这是纪念日，不是行程：2027 年 4 月 13 日满 28 岁，暂无已公布的生日活动。": "นี่คือวันครบรอบ ไม่ใช่รายการตารางงาน: ครบ 28 ปีเมื่อ 13 เม.ย. 2027 ยังไม่มีงานวันเกิดที่ประกาศ",
+      "papa Jimmu 生日 🎂": "วันเกิด papa Jimmu 🎂",
+      "这是纪念日，不是行程：2027 年 8 月 21 日满 33 岁，暂无已公布的生日活动。": "นี่คือวันครบรอบ ไม่ใช่รายการตารางงาน: ครบ 33 ปีเมื่อ 21 ส.ค. 2027 ยังไม่มีงานวันเกิดที่ประกาศ",
+      "这个筛选下暂时没有行程 🐶 换个筛选看看吧。": "ยังไม่มีงานภายใต้ตัวกรองนี้ 🐶 ลองตัวกรองอื่นดู",
+      "点条目跳到清单卡片": "แตะรายการเพื่อไปยังการ์ดในรายการ",
+      "🤍 双人（Jimmy + Sea 合体活动）": "🤍 คู่ (Jimmy + Sea อยู่ด้วยกัน)",
+      "🥑🌊🐶 同格 = 一家三口": "🥑🌊🐶 ช่องเดียวกัน = ทั้งสามคน",
+      "金色描边 = 今天（12/8）": "เส้นขอบสีทอง = วันนี้ (8 ธ.ค.)",
+      "🌊🐶 同格 = Sea + 窝窝": "🌊🐶 ช่องเดียวกัน = Sea + Avocean",
+      "🎂 生日纪念": "🎂 วันเกิด",
+      "点任意日期，下方会展开当日详情（时间、地点与备注）；点详情里的条目可跳到清单中的对应卡片。没有标记的日期暂无已公布的公开行程；标「待确认」的以清单里的说明为准。": "แตะวันที่ใดก็ได้เพื่อขยายรายละเอียดของวันนั้นด้านล่าง (เวลา สถานที่ และหมายเหตุ) แตะรายการในรายละเอียดเพื่อไปยังการ์ดในรายการ วันที่ไม่มีเครื่องหมายยังไม่มีตารางงานสาธารณะที่ประกาศ สำหรับรายการที่รอประกาศ โปรดดูหมายเหตุในรายการ",
+      "点任意日期，下方会展开当日详情；点详情里的条目可跳到清单中的对应卡片。生日为纪念日，暂无活动公布；没有标记的日期暂无已公布的公开行程。": "แตะวันที่ใดก็ได้เพื่อขยายรายละเอียดของวันนั้นด้านล่าง แตะรายการในรายละเอียดเพื่อไปยังการ์ดในรายการ วันเกิดเป็นวันครบรอบและยังไม่มีงานที่ประกาศ วันที่ไม่มีเครื่องหมายยังไม่มีตารางงานสาธารณะที่ประกาศ",
+      "信息来源：GMMTV 官方、Jimmy / Sea 官方 home 行程表、《小保护》剧组官号及各品牌官方发布；待确认条目来自粉丝转述（截至 2026 年 12 月 8 日）。": "แหล่งข้อมูล: GMMTV อย่างเป็นทางการ ตารางงานทางการของ Jimmy / Sea บัญชีทางการของซีรีส์ I Will Always Save You และโพสต์ทางการของแต่ละแบรนด์ รายการที่รอประกาศมาจากรายงานของแฟนคลับ (ข้อมูล ณ 8 ธ.ค. 2026)",
+      "行程可能临时调整，出发前请再以官方最新通知为准。本页为粉丝整理的公开版，仅供查看，不可编辑。": "ตารางงานอาจเปลี่ยนแปลงกะทันหัน โปรดตรวจสอบประกาศทางการล่าสุดก่อนเดินทาง นี่คือฉบับสาธารณะที่แฟนคลับจัดทำ สำหรับดูเท่านั้น",
+      "Schedule": "",
+      "NOV": "พ.ย.",
+      "DEC": "ธ.ค.",
+      "JAN": "ม.ค.",
+      "FEB": "ก.พ.",
+      "MAR": "มี.ค.",
+      "APR": "เม.ย.",
+      "AUG": "ส.ค."
+  };
+  /*TH-DICT-END*/
+var EN_PATTERNS = [
+    [/^《小保护》拍戏 Q(\d+)$/, "I Will Always Save You · Filming Q$1"],
+    [/^🎬 拍戏 · Q(\d+)$/, "🎬 Filming · Q$1"]
+  ];
+  function toEN(zh){
+    if(Object.prototype.hasOwnProperty.call(EN, zh)) return EN[zh];
+    for(var i=0;i<EN_PATTERNS.length;i++){
+      if(EN_PATTERNS[i][0].test(zh)) return zh.replace(EN_PATTERNS[i][0], EN_PATTERNS[i][1]);
+    }
+    return null;
+  }
+  var TH_PATTERNS = [
+    [/^《小保护》拍戏 Q(\d+)$/, "I Will Always Save You · ถ่ายทำ Q$1"],
+    [/^🎬 拍戏 · Q(\d+)$/, "🎬 ถ่ายทำ · Q$1"]
+  ];
+  function toTH(zh){
+    if(Object.prototype.hasOwnProperty.call(TH, zh)) return TH[zh];
+    for(var i=0;i<TH_PATTERNS.length;i++){
+      if(TH_PATTERNS[i][0].test(zh)) return zh.replace(TH_PATTERNS[i][0], TH_PATTERNS[i][1]);
+    }
+    return null;
+  }
+
+  /* full-string overrides where the original cards split text around links */
+  var OVERRIDE = {
+    en: {
+      "Sea 登上 men's uno HK 12 月号封面，北京时间 12:02 起连发 6 帖。Balenciaga 服装，摄影 Bert Sivakorn；@mensuno.asia 官方帖，首帖 instagram.com/p/DgohhgUp3fi 。采访提 2027 年初带 Avocean 再度登陆大马。":
+        "Sea on the December cover of men's uno HK, six posts from 12:02 Beijing time. Balenciaga outfits, photographed by Bert Sivakorn; official post by @mensuno.asia, first post instagram.com/p/DgohhgUp3fi. The interview mentions bringing Avocean back to Malaysia in early 2027.",
+      "参加方式：2026 年 12 月 9–23 日购买 MAMI Criollo Blocko Set（1,580 泰铢），Top Spender 前 20 名 + Lucky Fan 抽 10 名，共 30 名参加；2026 年 12 月 28 日泰国时间 18:00 公布名单。来源：品牌官方 IG 帖 instagram.com/p/Dgt4qVDiG3G 。":
+        "How to join: buy the MAMI Criollo Blocko Set (1,580 baht) between 9–23 Dec 2026; the top 20 Top Spenders plus 10 Lucky Fans drawn at random, 30 people in total. The list is announced on 28 Dec 2026 at 18:00 Bangkok time. Source: the brand's official IG post instagram.com/p/Dgt4qVDiG3G.",
+      "马德里见面会的出行日为预计（12/10–11 去程）。12/12 马德里见面会：马德里时间 16:30（北京 23:30），Paul VI Foundation auditorium。":
+        "The travel day for the Madrid fan meeting is tentative (outbound 10–11 Dec). Madrid fan meeting on 12 Dec: 16:30 Madrid time (23:30 Beijing time), Paul VI Foundation auditorium.",
+      "马德里见面会的去程日为预计（12/10–11）。12/12 马德里见面会：马德里时间 16:30（北京 23:30），Paul VI Foundation auditorium。":
+        "The outbound travel day for the Madrid fan meeting is tentative (10–11 Dec). Madrid fan meeting on 12 Dec: 16:30 Madrid time (23:30 Beijing time), Paul VI Foundation auditorium.",
+      "马德里见面会的返程日为预计（12/13–14）。":
+        "The return travel day for the Madrid fan meeting is tentative (13–14 Dec).",
+      "飞马德里（预计）": "Flying to Madrid (tentative)",
+      "马德里出行（预计）": "Madrid travel (tentative)",
+      "马德里返程（预计）": "Return from Madrid (tentative)"
+    },
+    th: {
+      "Sea 登上 men's uno HK 12 月号封面，北京时间 12:02 起连发 6 帖。Balenciaga 服装，摄影 Bert Sivakorn；@mensuno.asia 官方帖，首帖 instagram.com/p/DgohhgUp3fi 。采访提 2027 年初带 Avocean 再度登陆大马。":
+        "Sea ขึ้นปก men's uno HK ฉบับเดือนธันวาคม โพสต์ 6 โพสต์ตั้งแต่เวลาปักกิ่ง 12:02 ชุดจาก Balenciaga ถ่ายภาพโดย Bert Sivakorn โพสต์ทางการโดย @mensuno.asia โพสต์แรก instagram.com/p/DgohhgUp3fi บทสัมภาษณ์พูดถึงการพา Avocean กลับไปมาเลเซียอีกครั้งต้นปี 2027",
+      "参加方式：2026 年 12 月 9–23 日购买 MAMI Criollo Blocko Set（1,580 泰铢），Top Spender 前 20 名 + Lucky Fan 抽 10 名，共 30 名参加；2026 年 12 月 28 日泰国时间 18:00 公布名单。来源：品牌官方 IG 帖 instagram.com/p/Dgt4qVDiG3G 。":
+        "วิธีเข้าร่วม: ซื้อ MAMI Criollo Blocko Set (1,580 บาท) ระหว่างวันที่ 9–23 ธ.ค. 2026 ผู้เข้าร่วมคือ Top Spender 20 อันดับแรก และ Lucky Fan ที่สุ่มเลือกอีก 10 คน รวมทั้งหมด 30 คน ประกาศรายชื่อในวันที่ 28 ธ.ค. 2026 เวลาไทย 18:00 น. ที่มา: โพสต์ IG ทางการของแบรนด์ instagram.com/p/Dgt4qVDiG3G",
+      "马德里见面会的出行日为预计（12/10–11 去程）。12/12 马德里见面会：马德里时间 16:30（北京 23:30），Paul VI Foundation auditorium。":
+        "วันเดินทางไปแฟนมีตติ้งที่มาดริดเป็นคาดการณ์ (ขาไป 10–11 ธ.ค.) แฟนมีตติ้งมาดริดวันที่ 12 ธ.ค.: เวลามาดริด 16:30 น. (เวลาปักกิ่ง 23:30 น.) ที่ Paul VI Foundation auditorium",
+      "马德里见面会的去程日为预计（12/10–11）。12/12 马德里见面会：马德里时间 16:30（北京 23:30），Paul VI Foundation auditorium。":
+        "วันเดินทางขาไปแฟนมีตติ้งที่มาดริดเป็นคาดการณ์ (10–11 ธ.ค.) แฟนมีตติ้งมาดริดวันที่ 12 ธ.ค.: เวลามาดริด 16:30 น. (เวลาปักกิ่ง 23:30 น.) ที่ Paul VI Foundation auditorium",
+      "马德里见面会的返程日为预计（12/13–14）。":
+        "วันเดินทางกลับจากแฟนมีตติ้งที่มาดริดเป็นคาดการณ์ (13–14 ธ.ค.)",
+      "飞马德里（预计）": "บินไปมาดริด (คาดการณ์)",
+      "马德里出行（预计）": "เดินทางไปมาดริด (คาดการณ์)",
+      "马德里返程（预计）": "เดินทางกลับจากมาดริด (คาดการณ์)"
+    }
+  };
+
+  var MONTHS = [];
+  (function(){ var y=2026,m=11; for(var i=0;i<10;i++){ MONTHS.push([y,m]); m++; if(m>12){m=1;y++;} } })();
+  var MON_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var MON_EN_S = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var MON_TH = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+  var MON_TH_S = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  var DOW = { zh:['周一','周二','周三','周四','周五','周六','周日'],
+              en:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+              th:['จ.','อ.','พ.','พฤ.','ศ.','ส.','อา.'] };
+  var DOW_FULL = { zh:['周日','周一','周二','周三','周四','周五','周六'],
+                   en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+                   th:['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'] };
+  var FILTERS = [
+    ['all','全部','All','ทั้งหมด'],
+    ['family','🥑🌊🐶 一家三口','🥑🌊🐶 Family','🥑🌊🐶 ทั้งสามคน'],
+    ['duo','🤍 双人','🤍 Duo','🤍 คู่'],
+    ['jimmy','🥑 Jimmy','🥑 Jimmy','🥑 Jimmy'],
+    ['sea','🌊 Sea','🌊 Sea','🌊 Sea'],
+    ['avo','🐶 窝窝','🐶 Avocean','🐶 Avocean'],
+    ['filming','🎬 拍戏','🎬 Filming','🎬 ถ่ายทำ']
+  ];
+  var UI = {
+    today:['今天','Today','วันนี้'],
+    prev:['上个月','Previous month','เดือนก่อนหน้า'],
+    next:['下个月','Next month','เดือนถัดไป'],
+    close:['关闭','Close','ปิด'],
+    updated:['JimmySea 日历 Demo · 更新于 2026-12-10',
+             'JimmySea Calendar demo · Updated 10 Dec 2026',
+             'JimmySea เดโมปฏิทิน · อัปเดต 10 ธ.ค. 2026'],
+    none:['这天暂无已公布的公开行程。','No announced public events on this day.','วันนี้ยังไม่มีงานสาธารณะที่ประกาศ'],
+    legend:[
+      '🤍 双人　🥑 Jimmy　🌊 Sea　🐶 窝窝　🥑🌊🐶 一家三口　<span style="color:var(--drama);font-weight:700">红条</span> = 《小保护》拍戏 / 播出　🎂 生日　金框 = 今天',
+      '🤍 Duo　🥑 Jimmy　🌊 Sea　🐶 Avocean　🥑🌊🐶 Family　<span style="color:var(--drama);font-weight:700">Red bars</span> = I Will Always Save You filming / airing　🎂 Birthday　Gold frame = today',
+      '🤍 คู่　🥑 Jimmy　🌊 Sea　🐶 Avocean　🥑🌊🐶 ทั้งสามคน　<span style="color:var(--drama);font-weight:700">แถบสีแดง</span> = ถ่ายทำ / ออกอากาศ I Will Always Save You　🎂 วันเกิด　กรอบสีทอง = วันนี้'],
+    foot:[
+      '点日期看当日全部，点活动条看详情；当地时间 + 北京时间；「预计 / 待确认」未经官方确认，以官方发布为准。',
+      'Tap a date for everything that day, or an event bar for details. Local time + Beijing time; tentative / TBC entries are not officially confirmed.',
+      'แตะวันที่เพื่อดูงานทั้งหมดของวันนั้น หรือแตะแถบงานเพื่อดูรายละเอียด เวลาท้องถิ่น + เวลาปักกิ่ง รายการคาดการณ์ / รอประกาศยังไม่ยืนยันอย่างเป็นทางการ'],
+    brand:['· papa 们和窝窝的每一天',
+           '· every day with Jimmy, Sea & Avocean',
+           '· ทุกวันกับ Jimmy, Sea และ Avocean'],
+    egg:['游泳圈戴好啦，今天也一起出发',
+         'Life ring on — off we go together today',
+         'ใส่ห่วงยางเรียบร้อย วันนี้ไปกันเลย']
+  };
+
+  var lang = 'zh', curFilter = 'all';
+  function pad(n){ return (n<10?'0':'')+n; }
+  function ds(y,m,d){ return y+'-'+pad(m)+'-'+pad(d); }
+  var now = new Date();
+  var todayStr = ds(now.getFullYear(), now.getMonth()+1, now.getDate());
+  var curIdx = 1; /* default 2026-12 */
+  MONTHS.forEach(function(ym,i){ if(ym[0]===now.getFullYear() && ym[1]===now.getMonth()+1) curIdx=i; });
+
+  function tr(zh){
+    if(lang==='zh' || !zh) return zh;
+    if(OVERRIDE[lang][zh]) return OVERRIDE[lang][zh];
+    var m = zh.match(/^《小保护》拍戏 Q(\d+)$/);
+    if(m) return (lang==='th' ? 'I Will Always Save You ถ่ายทำ Q' : 'I Will Always Save You filming Q') + m[1];
+    m = zh.match(/^《小保护》EP\.(\d+) (开播|播出) I Will Always Save You$/);
+    if(m) return 'I Will Always Save You EP.'+m[1]+(lang==='th' ? ' ออกอากาศ' : ' airs');
+    if(zh==="欧莱雅 L'Oréal Paris") return "L'Oréal Paris";
+    if(zh==='美宝莲直播 Maybelline') return lang==='th' ? 'ไลฟ์ Maybelline' : 'Maybelline live stream';
+    var v = (lang==='en') ? toEN(zh) : toTH(zh);
+    return (v===null || v===undefined) ? zh : v;
+  }
+  function ui(key){ return UI[key][lang==='zh'?0:lang==='en'?1:2]; }
+  function esc(x){ return String(x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+
+  function matches(ev){
+    if(curFilter==='all') return true;
+    if(curFilter==='filming') return ev.cat==='filming';
+    return ev.who.indexOf(curFilter)!==-1;
+  }
+  function marker(ev){
+    if(ev.who.indexOf('family')!==-1) return '🥑🌊🐶';
+    if(ev.who.indexOf('duo')!==-1) return '🤍';
+    if(ev.who.indexOf('sea')!==-1 && ev.who.indexOf('avo')!==-1) return '🌊🐶';
+    if(ev.who.indexOf('jimmy')!==-1) return '🥑';
+    if(ev.who.indexOf('sea')!==-1) return '🌊';
+    return '🐶';
+  }
+  function barClass(ev){
+    if(ev.memorial) return 'birthday';
+    if(ev.drama) return 'drama';
+    if(ev.who.indexOf('family')!==-1) return 'family';
+    if(ev.who.indexOf('duo')!==-1) return 'duo';
+    if(ev.who.indexOf('sea')!==-1 && ev.who.indexOf('avo')!==-1) return 'seaavo';
+    if(ev.who.indexOf('jimmy')!==-1) return 'jimmy';
+    if(ev.who.indexOf('sea')!==-1) return 'sea';
+    return 'avo';
+  }
+  function tagClass(t){
+    if(t.indexOf('一家三口')!==-1) return 'family';
+    if(t.indexOf('双人')!==-1) return 'duo';
+    if(t.indexOf('Sea + 窝窝')!==-1) return 'seaavo';
+    if(t.indexOf('Jimmy')!==-1) return 'jimmy';
+    if(t.indexOf('Sea')!==-1) return 'sea';
+    if(t.indexOf('窝窝')!==-1) return 'avo';
+    if(t==='小保护') return 'drama';
+    if(t==='已开售' || t==='售票待公布') return 'gold';
+    return '';
+  }
+  function dateLabel(dateStr){
+    var p=dateStr.split('-'), y=+p[0], m=+p[1], d=+p[2];
+    var dow=DOW_FULL[lang][new Date(y,m-1,d).getDay()];
+    if(lang==='en') return dow+' '+d+' '+MON_EN_S[m-1]+' '+y;
+    if(lang==='th') return dow+' '+d+' '+MON_TH_S[m-1]+' '+y;
+    return y+' 年 '+m+' 月 '+d+' 日 · '+dow;
+  }
+  function monthTitle(y,m){
+    if(lang==='en') return MON_EN[m-1]+' '+y;
+    if(lang==='th') return MON_TH[m-1]+' '+y;
+    return y+' 年 '+m+' 月';
+  }
+
+  /* ---------- detail sheet ---------- */
+  var backdrop=document.getElementById('backdrop'),
+      sheetTitle=document.getElementById('sheetTitle'),
+      sheetBody=document.getElementById('sheetBody'),
+      lastFocus=null;
+  function evCard(ev){
+    var html='<div class="ev-card"><div class="tags">';
+    ev.tags.forEach(function(t){ html+='<span class="tag '+tagClass(t)+'">'+esc(tr(t))+'</span>'; });
+    html+='</div><h3>'+esc(tr(ev.title))+'</h3>';
+    var dl = dateLabel(ev.start) + (ev.end!==ev.start ? ' – '+dateLabel(ev.end) : '');
+    if(ev.start===todayStr || (ev.start<todayStr && ev.end>=todayStr)) dl += ' · '+ui('today');
+    html+='<div class="ev-date">'+esc(dl)+'</div>';
+    if(ev.times.length){
+      html+='<div class="times">';
+      ev.times.forEach(function(t){
+        html+='<span class="t">'+(t[0]?'<span class="tz">'+esc(tr(t[0]))+'</span>':'')+'<b>'+esc(tr(t[1]))+'</b></span>';
+      });
+      html+='</div>';
+    }
+    if(ev.place) html+='<p class="place">'+esc(tr(ev.place))+'</p>';
+    if(ev.detail){
+      var det=esc(tr(ev.detail));
+      ev.links.forEach(function(l){
+        det=det.replace(esc(l[0]), '<a href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+'</a>');
+      });
+      html+='<p class="detail">'+det+'</p>';
+    }
+    return html+'</div>';
+  }
+  function openSheet(title, bodyHtml){
+    lastFocus=document.activeElement;
+    sheetTitle.textContent=title;
+    sheetBody.innerHTML=bodyHtml;
+    backdrop.classList.add('open');
+    document.getElementById('closeBtn').focus();
+  }
+  function closeSheet(){
+    backdrop.classList.remove('open');
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.getElementById('closeBtn').addEventListener('click', closeSheet);
+  backdrop.addEventListener('click', function(e){ if(e.target===backdrop) closeSheet(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape' && backdrop.classList.contains('open')) closeSheet();
+  });
+  function openEvent(ev){ openSheet(dateLabel(ev.start), evCard(ev)); }
+  function openDay(dateStr){
+    var list=EVENTS.filter(function(ev){ return matches(ev) && ev.start<=dateStr && ev.end>=dateStr; });
+    var title=dateLabel(dateStr)+(dateStr===todayStr?' · '+ui('today'):'');
+    openSheet(title, list.length ? list.map(evCard).join('') : '<p class="day-none">'+esc(ui('none'))+'</p>');
+  }
+
+  /* ---------- calendar render ---------- */
+  var cal=document.getElementById('cal');
+  function render(){
+    var y=MONTHS[curIdx][0], m=MONTHS[curIdx][1];
+    document.getElementById('monthTitle').textContent=monthTitle(y,m);
+    document.getElementById('prevBtn').disabled = curIdx===0;
+    document.getElementById('nextBtn').disabled = curIdx===MONTHS.length-1;
+    document.getElementById('prevBtn').setAttribute('aria-label', ui('prev'));
+    document.getElementById('nextBtn').setAttribute('aria-label', ui('next'));
+    document.getElementById('todayBtn').textContent=ui('today');
+    document.getElementById('updatedLine').textContent=ui('updated');
+    document.getElementById('closeBtn').setAttribute('aria-label', ui('close'));
+    document.getElementById('legend').innerHTML=ui('legend');
+    document.getElementById('footNote').textContent=ui('foot');
+    document.getElementById('brandTag').textContent=ui('brand');
+    document.getElementById('eggLine').textContent=ui('egg');
+    document.documentElement.lang = lang==='zh' ? 'zh-CN' : lang;
+
+    /* month pills */
+    var pills=document.getElementById('monthPills'); pills.innerHTML='';
+    MONTHS.forEach(function(ym,i){
+      var b=document.createElement('button'); b.type='button'; b.className='month-pill';
+      b.setAttribute('aria-pressed', i===curIdx?'true':'false');
+      var label = lang==='en' ? MON_EN_S[ym[1]-1] : lang==='th' ? MON_TH_S[ym[1]-1] : ym[1]+'月';
+      b.innerHTML='<small>'+ym[0]+'</small>'+esc(label);
+      b.addEventListener('click', function(){ curIdx=i; render(); });
+      pills.appendChild(b);
+    });
+    /* filters */
+    var fbox=document.getElementById('filters'); fbox.innerHTML='';
+    FILTERS.forEach(function(f){
+      var b=document.createElement('button'); b.type='button'; b.className='fbtn';
+      b.setAttribute('aria-pressed', curFilter===f[0]?'true':'false');
+      var fl=f[lang==='zh'?1:lang==='en'?2:3];
+      var sp=fl.indexOf(' ');
+      b.innerHTML = sp>0 && /^[^\x00-\x7F]/.test(fl)
+        ? '<span class="f-emo">'+esc(fl.slice(0,sp))+' </span>'+esc(fl.slice(sp+1))
+        : esc(fl);
+      b.addEventListener('click', function(){ curFilter=f[0]; render(); });
+      fbox.appendChild(b);
+    });
+    /* weekday header (Monday first, same as the existing site) */
+    var dowRow=document.getElementById('dowRow'); dowRow.innerHTML='';
+    DOW[lang].forEach(function(d,i){
+      var el=document.createElement('div'); el.className='dow'+(i>=5?' weekend':''); el.textContent=d;
+      dowRow.appendChild(el);
+    });
+    /* count line: this month, current filter */
+    var ymStr=y+'-'+pad(m);
+    var cnt=EVENTS.filter(function(ev){ return matches(ev) && !ev.extra && ev.start.slice(0,7)===ymStr; }).length;
+    document.getElementById('countLine').textContent =
+      lang==='en' ? cnt+(cnt===1?' event this month':' events this month')
+      : lang==='th' ? 'เดือนนี้ '+cnt+' รายการ'
+      : '本月 '+cnt+' 条';
+
+    /* weeks */
+    var first=new Date(y,m-1,1);
+    var offset=(first.getDay()+6)%7;               /* Monday-first offset */
+    var daysInMonth=new Date(y,m,0).getDate();
+    var weeks=Math.ceil((offset+daysInMonth)/7);
+    var startDate=new Date(y,m-1,1-offset);
+    var mobile=window.matchMedia('(max-width:640px)').matches;
+    var laneTop=mobile?21:25, laneH=mobile?(weeks>=6?25:29):23;
+    var maxLanes=mobile?3:4;
+
+    cal.innerHTML='';
+    for(var w=0;w<weeks;w++){
+      var weekEl=document.createElement('div'); weekEl.className='week';
+      var weekDates=[];
+      for(var i=0;i<7;i++){
+        var d=new Date(startDate.getFullYear(),startDate.getMonth(),startDate.getDate()+w*7+i);
+        var dateStr=ds(d.getFullYear(),d.getMonth()+1,d.getDate());
+        weekDates.push(dateStr);
+        var cell=document.createElement('div');
+        cell.className='cell'+(d.getMonth()!==m-1?' other':'')+(i>=5?' weekend':'')+(dateStr===todayStr?' today':'');
+        cell.innerHTML='<button type="button" class="num-btn num" aria-label="'+esc(dateLabel(dateStr))+'">'+d.getDate()+'</button>'+
+          (dateStr===todayStr?'<span class="today-tag">'+esc(ui('today'))+'</span>':'');
+        (function(dateStr){
+          cell.addEventListener('click', function(){ openDay(dateStr); });
+        })(dateStr);
+        weekEl.appendChild(cell);
+      }
+      /* event bars for this week, lane-packed; multi-day events span columns */
+      var wStart=weekDates[0], wEnd=weekDates[6];
+      var evs=EVENTS.filter(function(ev){ return matches(ev) && ev.start<=wEnd && ev.end>=wStart; });
+      evs.sort(function(a,b){
+        if(a.start!==b.start) return a.start<b.start?-1:1;
+        if(a.end!==b.end) return a.end>b.end?-1:1;
+        return 0;
+      });
+      var lanes=[]; /* per lane: last occupied column */
+      var overflow={};
+      evs.forEach(function(ev){
+        var c0=Math.max(0, weekDates.indexOf(ev.start<wStart?wStart:ev.start));
+        var c1=Math.min(6, weekDates.indexOf(ev.end>wEnd?wEnd:ev.end));
+        var lane=-1;
+        for(var L=0;L<lanes.length;L++){ if(lanes[L]<c0){ lane=L; break; } }
+        if(lane===-1){ lane=lanes.length; lanes.push(-1); }
+        lanes[lane]=c1;
+        if(lane>=maxLanes){
+          for(var c=c0;c<=c1;c++) overflow[weekDates[c]]=(overflow[weekDates[c]]||0)+1;
+          return;
+        }
+        var bar=document.createElement('button');
+        bar.type='button';
+        bar.className='bar '+barClass(ev)+(ev.end<todayStr?' past':'')+
+          (ev.start<wStart?' cont-l':'')+(ev.end>wEnd?' cont-r':'');
+        bar.style.top=(laneTop+lane*laneH)+'px';
+        bar.style.left='calc('+(c0*100/7)+'% + 3px)';
+        bar.style.width='calc('+((c1-c0+1)*100/7)+'% - 6px)';
+        var short=(mobile&&ev.shortM?ev.shortM:ev.short)[lang==='zh'?0:lang==='en'?1:2];
+        if(mobile) short=short.replace(/^(拍戏|Filming|ถ่ายทำ) Q/,'$1\nQ');
+        bar.innerHTML='<span class="mk">'+marker(ev)+'</span><span class="tx">'+esc(short).replace(/\n/g,'<br>')+'</span>';
+        bar.setAttribute('aria-label', dateLabel(ev.start)+' '+tr(ev.title));
+        bar.title=tr(ev.title);
+        bar.addEventListener('click', function(e){ e.stopPropagation(); openEvent(ev); });
+        weekEl.appendChild(bar);
+      });
+      Object.keys(overflow).forEach(function(dateStr){
+        var c=weekDates.indexOf(dateStr);
+        var more=document.createElement('button');
+        more.type='button'; more.className='more';
+        more.textContent='+'+overflow[dateStr];
+        more.style.left='calc('+(c*100/7)+'% + 3px)';
+        more.style.right='auto';
+        more.addEventListener('click', function(e){ e.stopPropagation(); openDay(dateStr); });
+        weekEl.appendChild(more);
+      });
+      cal.appendChild(weekEl);
+    }
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', function(){ if(curIdx>0){curIdx--;render();} });
+  document.getElementById('nextBtn').addEventListener('click', function(){ if(curIdx<MONTHS.length-1){curIdx++;render();} });
+  document.getElementById('todayBtn').addEventListener('click', function(){
+    MONTHS.forEach(function(ym,i){ if(ym[0]===now.getFullYear()&&ym[1]===now.getMonth()+1) curIdx=i; });
+    render();
+  });
+  document.querySelectorAll('[data-lang-btn]').forEach(function(b){
+    b.addEventListener('click', function(){
+      lang=b.getAttribute('data-lang-btn');
+      document.querySelectorAll('[data-lang-btn]').forEach(function(x){
+        x.setAttribute('aria-pressed', x===b?'true':'false');
+      });
+      render();
+    });
+  });
+  var resizeTimer=null;
+  window.addEventListener('resize', function(){
+    clearTimeout(resizeTimer);
+    resizeTimer=setTimeout(render, 150);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
