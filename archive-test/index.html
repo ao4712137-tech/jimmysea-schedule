@@ -1651,24 +1651,98 @@
       }
       .collect-actions[hidden] { display: none !important; }
 
-      /* ---------- 商务品牌 logo（69/73，缺 4 个用文字字标） ---------- */
-      .brand .b-top { align-items: center; flex-wrap: nowrap; }
-      .b-logo {
-        flex: none; width: 64px; height: 64px; border-radius: 10px;
-        background: var(--logo-plate); border: 1px solid var(--line);
-        display: flex; align-items: center; justify-content: center; overflow: hidden;
+      /* ---------- 商务品牌卡：logo 主导（衬底片 + 成员色细线 + 事件小时间线） ---------- */
+      .brand-grid { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+      .brand, .endorse {
+        padding: 0; overflow: hidden; border-radius: 6px;
+        display: flex; flex-direction: column;
       }
-      .b-logo img { width: 100%; height: 100%; object-fit: contain; padding: 7px; display: block; }
+      .endorse.gold { border-top: 1px solid var(--line); }
+      .b-rule { height: 3px; flex: none; background: var(--ink-2); }
+      .grp-duo .b-rule { background: var(--violet); }
+      .grp-jim .b-rule { background: var(--jim); }
+      .grp-sea .b-rule { background: var(--sea); }
+      .grp-avo .b-rule { background: var(--avo); }
+      .grp-mixed .b-rule { background: linear-gradient(90deg, var(--jim), var(--sea)); }
+      .b-plate {
+        position: relative; background: var(--logo-plate);
+        border-bottom: 1px solid var(--line);
+        min-height: 88px; padding: 16px 20px;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .b-plate img { height: 52px; width: auto; max-width: 76%; object-fit: contain; display: block; }
+      .endorse .b-plate { min-height: 98px; }
+      .endorse .b-plate img { height: 58px; }
       .b-logo-text {
         color: #33302c; font-weight: 900; text-align: center; line-height: 1.18;
-        padding: 4px; overflow-wrap: anywhere; letter-spacing: .01em;
+        overflow-wrap: anywhere; letter-spacing: .01em;
       }
-      .b-head { flex: 1 1 auto; min-width: 0; }
-      .b-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
-      .brand .b-count { align-self: flex-start; padding-top: 2px; text-align: right; font-size: 17px; line-height: 1.35; }
-      @media (max-width: 560px) {
-        .b-logo { width: 56px; height: 56px; }
-        .b-logo img { padding: 6px; }
+      .b-plate .b-count {
+        position: absolute; top: 10px; right: 12px; margin: 0;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+        padding: 1px 10px; font-size: 14.5px; line-height: 1.5; color: var(--ink-2);
+        font-family: "Noto Serif SC", serif; font-weight: 900; white-space: nowrap;
+      }
+      .b-body, .e-body {
+        padding: 14px 18px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1;
+      }
+      .e-body { padding: 16px 18px 18px; }
+      .brand h3, .endorse h3 { margin: 0; }
+      .b-tags, .e-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+      .endorse .e-intro { color: var(--ink-2); font-size: 15px; }
+      /* 事件小时间线：日期 + 圆点轨道（圆点按条目参与人着色） */
+      .brand .b-tl, .endorse .b-tl { margin: 2px 0 0; padding: 0; list-style: none; position: relative; }
+      .b-tl::before {
+        content: ""; position: absolute; left: 63px; top: 12px; bottom: 12px;
+        width: 1px; background: var(--line);
+      }
+      .b-tl:has(> li:only-child)::before { display: none; }
+      .brand .b-tl li, .endorse .b-tl li {
+        display: grid; grid-template-columns: 54px 1fr; gap: 18px;
+        padding: 5px 0; border-top: none; font-size: 15px;
+      }
+      .endorse .b-tl::before { left: 91px; }
+      .endorse .b-tl li { grid-template-columns: 82px 1fr; }
+      .b-tl .d {
+        color: var(--ink-2); white-space: nowrap; text-align: right;
+        font-variant-numeric: tabular-nums; font-size: 13.5px; padding-top: 2px;
+      }
+      .b-tl .x { position: relative; line-height: 1.55; overflow-wrap: anywhere; }
+      .b-tl .x::before {
+        content: ""; position: absolute; left: -13px; top: 8px;
+        width: 7px; height: 7px; border-radius: 50%;
+        background: var(--surface); border: 2px solid var(--ink-2);
+      }
+      .b-tl li[data-who="duo"] .x::before, .b-tl li[data-who="product"] .x::before { border-color: var(--violet); }
+      .b-tl li[data-who="jim"] .x::before { border-color: var(--jim); }
+      .b-tl li[data-who="sea"] .x::before { border-color: var(--sea); }
+      .b-tl li[data-who="trio"] .x::before, .b-tl li[data-who="avo"] .x::before,
+      .b-tl li[data-who="jimavo"] .x::before, .b-tl li[data-who="seaavo"] .x::before { border-color: var(--avo); }
+      /* 品牌格分组头：双人 → Jimmy → Sea → 各自单人 → 窝窝 */
+      .brand-group-head {
+        grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+        margin: 16px 0 0; padding-bottom: 6px;
+        border-bottom: 2px solid var(--ink);
+        font-size: 19px; font-weight: 900;
+      }
+      .brand-group-head:first-child { margin-top: 0; }
+      .brand-group-head.grp-duo { border-bottom-color: var(--violet); }
+      .brand-group-head.grp-jim { border-bottom-color: var(--jim); }
+      .brand-group-head.grp-sea { border-bottom-color: var(--sea); }
+      .brand-group-head.grp-avo { border-bottom-color: var(--avo); }
+      .brand-group-head .g-count { font-size: 13.5px; font-weight: 500; color: var(--ink-2); }
+
+      /* ---------- 《小保护》条目海报（首映标注） ---------- */
+      .film-poster { position: relative; margin: -16px -18px 6px; }
+      .film-poster img {
+        display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+        object-position: 50% 42%; border-radius: 6px 6px 0 0;
+      }
+      .film-poster figcaption {
+        position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px);
+        background: rgb(18 18 24 / .78); color: #fff;
+        border-radius: 999px; padding: 3px 12px;
+        font-size: 12.5px; font-weight: 700; line-height: 1.5;
       }
       /* 手机 hero 统计行：一行放下四项，不横滑不截断 */
       @media (max-width: 720px) {
@@ -1960,7 +2034,7 @@
 
       <div class="cat-pane" id="cat-works" data-cat-pane="works" aria-label="作品" hidden>
         <div class="pane-hero">
-          <img class="ph-img" src="assets/Q23-1209-1.jpg" alt="《小保护》Q23 片场剧照：Jimmy 与 Sea 并肩站在户外" style="object-position:66% 30%" loading="eager" decoding="async" />
+          <img class="ph-img ph-img-saveyou" src="assets/saveyou-trailer-poster.jpg" alt="《小保护》I Will Always Save You 官方海报画面：Jimmy 与 Sea 近距离对视" style="object-position:68% 42%" loading="eager" decoding="async" />
           <div class="ph-fade" aria-hidden="true"></div>
           <div class="ph-inner">
             <div class="ph-crumb">
@@ -1973,7 +2047,7 @@
             </div>
             <h2 class="ph-title">影视作品</h2>
             <p class="ph-sub">双人剧、单人作品与客串分开标的剧集年表，还有《小保护》专区、片场照片墙与 MV 曲库。</p>
-            <div class="ph-pills"><span class="ph-pill">双人剧 6 部</span><span class="ph-pill">Jimmy 单人 6 部</span><span class="ph-pill">Sea 单人 3 部</span><span class="ph-pill">客串 7 部</span></div>
+            <div class="ph-pills"><span class="ph-pill">🎬 《小保护》首映 Save the First Date · 12.19 BHIRAJ HALL</span><span class="ph-pill">双人剧 6 部</span><span class="ph-pill">Jimmy 单人 6 部</span><span class="ph-pill">Sea 单人 3 部</span><span class="ph-pill">客串 7 部</span></div>
             <div class="ph-stats"><span class="ph-stat "><span class="n">21</span><span class="l">部收录</span></span><span class="ph-stat duo"><span class="n">6</span><span class="l">双人剧</span></span><span class="ph-stat gold"><span class="n">12.19</span><span class="l">《小保护》开播</span></span></div>
           </div>
         </div>
@@ -2031,11 +2105,15 @@
             <div class="film-meta"><span>GMMTV · Parbdee Taweesuk</span><a href="https://en.wikipedia.org/wiki/High_%26_Low:_Born_to_Be_High" target="_blank" rel="noopener">来源 ↗</a></div>
           </article>
           <article class="film-card" data-film-cats="duo">
+            <figure class="film-poster">
+              <img src="assets/saveyou-trailer-poster.jpg" alt="《小保护》I Will Always Save You 官方海报画面：Jimmy 与 Sea 近距离对视" loading="lazy" decoding="async" />
+              <figcaption>🎬 首映 Save the First Date · 2026-12-19 · BHIRAJ HALL BITEC BANGNA</figcaption>
+            </figure>
             <div class="film-top"><span class="film-year">2026</span><span class="film-badge cat-duo">双人剧</span><span class="film-badge st-filming">拍摄中</span></div>
             <h3>I Will Always Save You <span class="film-zh">《小保护》</span></h3>
             <div class="film-th">โปรดอยู่ในความคุ้มครองของป้องปืน</div>
             <p class="film-roles"><span>🥑 Jimmy 饰 Pongpuen（警察）</span><span>🌊 Sea 饰 Pepper / Sornrak Farlom（歌手）</span></p>
-            <p class="film-note">拍摄中，2026 年 12 月 19 日 GMM25 首播；下方有小保护专区与片场照片墙。</p>
+            <p class="film-note">拍摄中，2026 年 12 月 19 日 GMM25 首播；同日曼谷 BHIRAJ HALL BITEC BANGNA 举行首映活动 Save the First Date。下方有小保护专区与片场照片墙。</p>
             <div class="film-meta"><span>GMMTV · Chamade Film</span><a href="https://en.wikipedia.org/wiki/I_Will_Always_Save_You" target="_blank" rel="noopener">来源 ↗</a></div>
           </article>
           <article class="film-card" data-film-cats="guest">
@@ -2460,25 +2538,59 @@
         <p class="sec-lede">两个人的商务版图其实很集中：实打实的代言有四项——Jimmy 的 CIBIO'2 与 NU FORMULA、Sea 的 Anker soundcore，以及双人的华为 HUAWEI，其余都是单次直播、发布会和品牌活动。下面按品牌逐个列清——谁单人、谁双人、哪些场合是一家三口一起出现。收录口径：品牌卡按条目逐条标参与人，筛选按条目匹配；商场类活动（The Mall、CentralwOrld、King Power）单列「商场活动」；官宣、产品上线等不单独计数的条目在卡内注明。</p>
 
         <div class="endorse-grid">
-          <div class="endorse gold">
-            <span class="e-tag">代言</span>
-            <h3>CIBIO'2 — Jimmy</h3>
-            <p>2026-10-16 官宣 Jimmy 为新唇部产品代言人并上市联名礼盒；11-12 在 Union Mall 举行 Sweet Glow Sweet Kiss 活动。</p>
+          <div class="endorse gold grp-duo">
+            <div class="b-rule" aria-hidden="true"></div>
+            <div class="b-plate"><img src="assets/brand-huawei.png" alt="HUAWEI 华为 logo" width="512" height="512" loading="lazy" decoding="async" /></div>
+            <div class="e-body">
+              <div class="e-tags"><span class="e-tag">代言</span><span class="tag duo">🤍 双人</span></div>
+              <h3>HUAWEI 华为</h3>
+              <p class="e-intro">双人代言，分量很重——华为是两人共同的重要商务。</p>
+              <ul class="b-tl">
+                <li data-who="duo"><span class="d">2026-05-11</span><span class="x">官宣双人代言</span></li>
+                <li data-who="duo"><span class="d">2026-05-16</span><span class="x">双人出席 WATCH FIT 5 的 FANFIT DAY（ICONSIAM）</span></li>
+                <li data-who="duo"><span class="d">2026-09-24</span><span class="x">两人双人出席 WATCH GT 7 发布会（EMSPHERE）</span></li>
+              </ul>
+            </div>
           </div>
-          <div class="endorse gold">
-            <span class="e-tag">代言</span>
-            <h3>NU FORMULA — Jimmy</h3>
-            <p>Jimmy 的代言品牌，分量很重：1-28 出席 Siam Center Grand Opening，5-27 参加 BEAUTRIUM Midyear Sale（窝窝同台），7-11 有限 50 人的 “Jimmy's Secret” 专属活动，11-19 KONVY App 直播，12-05 再有品牌活动。</p>
+          <div class="endorse gold grp-jim">
+            <div class="b-rule" aria-hidden="true"></div>
+            <div class="b-plate"><img src="assets/brand-cibio2.png" alt="CIBIO'2 logo" width="512" height="512" loading="lazy" decoding="async" /></div>
+            <div class="e-body">
+              <div class="e-tags"><span class="e-tag">代言</span><span class="tag jim">🥑 Jimmy</span></div>
+              <h3>CIBIO'2</h3>
+              <ul class="b-tl">
+                <li data-who="jim"><span class="d">2026-10-16</span><span class="x">官宣 Jimmy 为新唇部产品代言人，联名礼盒上市</span></li>
+                <li data-who="jim"><span class="d">2026-11-12</span><span class="x">Union Mall 举行 Sweet Glow Sweet Kiss 活动</span></li>
+              </ul>
+            </div>
           </div>
-          <div class="endorse">
-            <span class="e-tag">品牌大使</span>
-            <h3>Anker soundcore — Sea</h3>
-            <p>2026-10-21 官宣 Sea 成为 Anker soundcore 泰国首位品牌大使，主推 AeroClip 2 耳机；11-04 出席 Thailand Anker Day（centralwOrld）活动。</p>
+          <div class="endorse gold grp-jim">
+            <div class="b-rule" aria-hidden="true"></div>
+            <div class="b-plate"><img src="assets/brand-nu-formula.png" alt="NU FORMULA logo" width="512" height="512" loading="lazy" decoding="async" /></div>
+            <div class="e-body">
+              <div class="e-tags"><span class="e-tag">代言</span><span class="tag jim">🥑 Jimmy</span></div>
+              <h3>NU FORMULA</h3>
+              <p class="e-intro">Jimmy 的代言品牌，分量很重。</p>
+              <ul class="b-tl">
+                <li data-who="jim"><span class="d">2026-01-28</span><span class="x">出席 Siam Center Grand Opening</span></li>
+                <li data-who="jimavo"><span class="d">2026-05-27</span><span class="x">参加 BEAUTRIUM Midyear Sale（窝窝同台）</span></li>
+                <li data-who="jim"><span class="d">2026-07-11</span><span class="x">限 50 人的 “Jimmy's Secret” 专属活动</span></li>
+                <li data-who="jim"><span class="d">2026-11-19</span><span class="x">KONVY App 直播</span></li>
+                <li data-who="jim"><span class="d">2026-12-05</span><span class="x">再有品牌活动</span></li>
+              </ul>
+            </div>
           </div>
-          <div class="endorse gold">
-            <span class="e-tag">🤍 双人代言</span>
-            <h3>HUAWEI 华为 — 🤍 双人</h3>
-            <p>双人代言，分量很重：5-11 官宣双人代言，5-16 双人出席 WATCH FIT 5 的 FANFIT DAY（ICONSIAM），9-24 两人双人出席 WATCH GT 7 发布会（EMSPHERE）——华为是两人共同的重要商务。</p>
+          <div class="endorse grp-sea">
+            <div class="b-rule" aria-hidden="true"></div>
+            <div class="b-plate"><img src="assets/brand-anker-soundcore.png" alt="Anker soundcore logo" width="512" height="512" loading="lazy" decoding="async" /></div>
+            <div class="e-body">
+              <div class="e-tags"><span class="e-tag">品牌大使</span><span class="tag seap">🌊 Sea</span></div>
+              <h3>Anker soundcore</h3>
+              <ul class="b-tl">
+                <li data-who="sea"><span class="d">2026-10-21</span><span class="x">官宣 Sea 成为 Anker soundcore 泰国首位品牌大使，主推 AeroClip 2 耳机</span></li>
+                <li data-who="sea"><span class="d">2026-11-04</span><span class="x">出席 Thailand Anker Day（centralwOrld）活动</span></li>
+              </ul>
+            </div>
           </div>
         </div>
 
@@ -3387,9 +3499,9 @@
     /* ================= 商务（条目级参与人：卡标签聚合、筛选按条目匹配） ================= */
     var bizFilter = "all";
     var WHO_TAG = {
-      duo:{cls:"duo", txt:"🤍 双人"}, jim:{cls:"jim", txt:"Jimmy"}, sea:{cls:"seap", txt:"Sea"},
-      trio:{cls:"trio", txt:"一家三口"}, avo:{cls:"avo", txt:"Avocean"},
-      jimavo:{cls:"avo", txt:"Jimmy + Avocean"}, seaavo:{cls:"avo", txt:"Sea + Avocean"},
+      duo:{cls:"duo", txt:"🤍 双人"}, jim:{cls:"jim", txt:"🥑 Jimmy"}, sea:{cls:"seap", txt:"🌊 Sea"},
+      trio:{cls:"trio", txt:"🥑🌊🛟 一家三口"}, avo:{cls:"avo", txt:"🛟 Avocean"},
+      jimavo:{cls:"avo", txt:"🥑🛟 Jimmy + Avocean"}, seaavo:{cls:"avo", txt:"🌊🛟 Sea + Avocean"},
       product:{cls:"duo", txt:"双人 + Avocean 产品"}
     };
     function bizItemMatch(who, f){
@@ -3407,14 +3519,36 @@
     }
     /* 品牌 logo：assets/brand-<slug>.png（69/73）；不在表内的 4 个用文字字标占位 */
     var BRAND_LOGOS = {"Calvin Klein": "calvin-klein", "men's uno 中国香港": "mens-uno-hk", "CIBIO'2": "cibio2", "Anker soundcore": "anker-soundcore", "HUAWEI 华为": "huawei", "NU FORMULA": "nu-formula", "Ralph Lauren": "ralph-lauren", "L'Oréal Paris 欧莱雅": "loreal-paris", "La Roche-Posay 理肤泉": "la-roche-posay", "Maybelline 美宝莲": "maybelline", "Friendly Me": "friendly-me", "AJINOMOTO 味之素": "ajinomoto", "Garnier 卡尼尔": "garnier", "Fineline": "fineline", "SF": "sf-cinema", "Meiji Bulgaria 明治": "meiji-bulgaria", "Sunsilk 清扬": "sunsilk", "7-Eleven Thailand": "7-eleven-thailand", "NEKKO": "nekko", "Blackmores": "blackmores", "Dnee": "dnee", "MEDIHEAL": "mediheal", "LINE Stickers × AVOCEAN": "line-stickers", "The Mall": "the-mall", "CentralwOrld": "centralworld", "King Power": "king-power", "The World in One Bite": "the-world-in-one-bite", "Birdy": "birdy", "L'Oréal Professionnel": "loreal-professionnel", "GO HAIR": "go-hair", "Barenbliss": "barenbliss", "REMY": "remy", "CeraVe 适乐肤": "cerave", "Kiss Me Heroine Make": "kiss-me-heroine-make", "COKE ZERO": "coke-zero", "VCare": "vcare", "BSC": "bsc", "Biore UV 碧柔": "biore-uv", "TOSHIBA": "toshiba", "SmartHeart": "smartheart", "GPO": "gpo", "Pepsi": "pepsi", "ESTÉE LAUDER 雅诗兰黛": "estee-lauder", "SRICHAND": "srichand", "MOO Bangkok": "moo-bangkok", "ART OF BEAUTY × ALLERGAN": "allergan", "Dr.Choice": "dr-choice", "Secret of Joseon": "secret-of-joseon", "Narciso Rodriguez": "narciso-rodriguez", "Chang U": "chang-u", "Matin Kim": "matin-kim", "Dutch Mill × 7-Eleven": "dutch-mill", "PROTEN × 7-Eleven": "proten", "MAMI": "mami", "IT'S SKIN": "its-skin", "VISTRA": "vistra", "Polident": "polident", "Infinity Medical Clinic": "infinity-medical-clinic", "Head and Shoulders 海飞丝": "head-and-shoulders", "3CE": "3ce", "House of TEA+": "house-of-tea-plus", "Shopee": "shopee", "GrabFood": "grabfood", "SEA LIFE Bangkok": "sea-life-bangkok", "NESCAFÉ": "nescafe", "SHEEP": "sheep", "Honda": "honda", "FWD": "fwd", "GMMTV 快闪": "gmmtv"};
-    function brandLogoHtml(b){
+    /* logo 主导：卡片顶部浅色衬底片，logo 居中；缺 logo 的用文字字标 */
+    function brandPlateHtml(b, countTxt){
       var slug = BRAND_LOGOS[b.name];
+      var inner;
       if (slug) {
-        return '<span class="b-logo"><img src="assets/brand-' + slug + '.png" alt="" width="512" height="512" loading="lazy" decoding="async" /></span>';
+        inner = '<img src="assets/brand-' + slug + '.png" alt="' + esc(b.name) + ' logo" width="512" height="512" loading="lazy" decoding="async" />';
+      } else {
+        var size = b.name.length <= 5 ? 30 : (b.name.length <= 9 ? 24 : 19);
+        inner = '<span class="b-logo-text" aria-hidden="true" style="font-size:' + size + 'px">' + esc(b.name) + '</span>';
       }
-      var size = b.name.length <= 5 ? 20 : (b.name.length <= 9 ? 16 : 13.5);
-      return '<span class="b-logo" aria-hidden="true"><span class="b-logo-text" style="font-size:' + size + 'px">' + esc(b.name) + '</span></span>';
+      return '<div class="b-plate">' + inner + '<span class="b-count">' + countTxt + '</span></div>';
     }
+    /* 分组：双人 / 一家三口 → Jimmy → Sea → 两人各自单人 → 窝窝 solo */
+    function brandGroup(b){
+      var who = {};
+      b.items.forEach(function(it){ who[it[2]] = true; });
+      if (who.duo || who.product || who.trio) return "duo";
+      var jim = who.jim || who.jimavo, sea = who.sea || who.seaavo;
+      if (jim && sea) return "mixed";
+      if (jim) return "jim";
+      if (sea) return "sea";
+      return "avo";
+    }
+    var BIZ_GROUPS = [
+      {key:"duo", label:"🤍 双人 / 一家三口"},
+      {key:"jim", label:"🥑 Jimmy"},
+      {key:"sea", label:"🌊 Sea"},
+      {key:"mixed", label:"🥑🌊 Jimmy / Sea 各自单人"},
+      {key:"avo", label:"🛟 Avocean 窝窝"}
+    ];
     function renderBiz(){
       var defs = [
         {key:"all", label:"全部品牌", count:BRANDS.length},
@@ -3425,32 +3559,40 @@
         {key:"endorse", label:"代言与高光", count:BRANDS.filter(function(b){return bizMatch(b,"endorse");}).length}
       ];
       makeFilters("bizFilters", defs, bizFilter, function(k){ bizFilter = k; renderBiz(); });
+      var visible = BRANDS.filter(function(b){ return bizMatch(b, bizFilter); });
       var html = "";
-      BRANDS.filter(function(b){ return bizMatch(b, bizFilter); }).forEach(function(b){
-        var shown = b.items.filter(function(it){ return bizItemMatch(it[2], bizFilter); });
-        var tags = "";
-        if (b.tagLabel){
-          tags = '<span class="tag duo">' + esc(b.tagLabel) + '</span>';
-        } else {
-          var seen = {};
-          b.items.forEach(function(it){
-            if (!seen[it[2]]){ seen[it[2]] = true;
-              tags += '<span class="tag ' + WHO_TAG[it[2]].cls + '">' + WHO_TAG[it[2]].txt + '</span>'; }
-          });
-        }
-        var kindTag = "";
-        if (b.kind === "endorse") kindTag = '<span class="tag fashion">代言 / 大使</span>';
-        if (b.kind === "fashion") kindTag = '<span class="tag fashion">时尚高光</span>';
-        if (b.kind === "mall") kindTag = '<span class="tag fashion">商场活动</span>';
-        var countTxt = (bizFilter === "all" || bizFilter === "endorse")
-          ? (b.countLabel || (b.items.length + " 场"))
-          : (shown.length + " 场");
-        html += '<article class="brand"><div class="b-top">' + brandLogoHtml(b) +
-          '<div class="b-head"><h3>' + esc(b.name) + '</h3>' +
-          ((tags || kindTag) ? '<div class="b-tags">' + tags + kindTag + '</div>' : '') +
-          '</div><span class="b-count">' + countTxt + '</span></div><ul>' +
-          shown.map(function(it){ return '<li><span class="d">' + it[0] + '</span><span>' + esc(it[1]) + '</span></li>'; }).join("") +
-          "</ul></article>";
+      BIZ_GROUPS.forEach(function(g){
+        var inGroup = visible.filter(function(b){ return brandGroup(b) === g.key; });
+        if (!inGroup.length) return;
+        html += '<div class="brand-group-head grp-' + g.key + '">' + g.label +
+          '<span class="g-count">' + inGroup.length + ' 个品牌</span></div>';
+        inGroup.forEach(function(b){
+          var shown = b.items.filter(function(it){ return bizItemMatch(it[2], bizFilter); });
+          var tags = "";
+          if (b.tagLabel){
+            tags = '<span class="tag duo">' + esc(b.tagLabel) + '</span>';
+          } else {
+            var seen = {};
+            b.items.forEach(function(it){
+              if (!seen[it[2]]){ seen[it[2]] = true;
+                tags += '<span class="tag ' + WHO_TAG[it[2]].cls + '">' + WHO_TAG[it[2]].txt + '</span>'; }
+            });
+          }
+          var kindTag = "";
+          if (b.kind === "endorse") kindTag = '<span class="tag fashion">代言 / 大使</span>';
+          if (b.kind === "fashion") kindTag = '<span class="tag fashion">时尚高光</span>';
+          if (b.kind === "mall") kindTag = '<span class="tag fashion">商场活动</span>';
+          var countTxt = (bizFilter === "all" || bizFilter === "endorse")
+            ? (b.countLabel || (b.items.length + " 场"))
+            : (shown.length + " 场");
+          html += '<article class="brand grp-' + g.key + '"><div class="b-rule" aria-hidden="true"></div>' +
+            brandPlateHtml(b, countTxt) +
+            '<div class="b-body"><h3>' + esc(b.name) + '</h3>' +
+            ((tags || kindTag) ? '<div class="b-tags">' + tags + kindTag + '</div>' : '') +
+            '<ul class="b-tl">' +
+            shown.map(function(it){ return '<li data-who="' + it[2] + '"><span class="d">' + it[0] + '</span><span class="x">' + esc(it[1]) + '</span></li>'; }).join("") +
+            "</ul></div></article>";
+        });
       });
       el("brandGrid").innerHTML = html || '<p class="tl-empty">这一类暂时没有品牌条目。</p>';
     }
