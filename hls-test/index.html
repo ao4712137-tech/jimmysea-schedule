@@ -9,7 +9,7 @@
 const v=document.getElementById('v'),st=document.getElementById('stat'),lg=document.getElementById('log');
 const t0=performance.now();
 function log(s){lg.textContent+=((performance.now()-t0)/1000).toFixed(2)+'s '+s+'\n';}
-const src='master.m3u8';
+const src='https://jimmysea-hls-test.ao4712137.workers.dev/master.m3u8';
 if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=src;log('native HLS (Safari)');}
 else if(window.Hls&&Hls.isSupported()){
   const h=new Hls({capLevelToPlayerSize:true});
