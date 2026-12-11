@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JSA HLS 1080p Test</title>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
+<style>body{font-family:system-ui;background:#111;color:#eee;margin:0;padding:16px}video{width:100%;max-width:960px;background:#000}pre{white-space:pre-wrap;font-size:12px}</style></head>
+<body><h2>《小保护》预告 HLS 测试（1080p/720p/480p）</h2>
+<video id="v" controls playsinline poster=""></video>
+<p id="stat">loading…</p><pre id="log"></pre>
+<script>
+const v=document.getElementById('v'),st=document.getElementById('stat'),lg=document.getElementById('log');
+const t0=performance.now();
+function log(s){lg.textContent+=((performance.now()-t0)/1000).toFixed(2)+'s '+s+'\n';}
+const src='master.m3u8';
+if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=src;log('native HLS (Safari)');}
+else if(window.Hls&&Hls.isSupported()){
+  const h=new Hls({capLevelToPlayerSize:true});
+  h.loadSource(src);h.attachMedia(v);
+  h.on(Hls.Events.MANIFEST_PARSED,(e,d)=>{log('manifest parsed, levels='+d.levels.map(l=>l.height+'p@'+Math.round(l.bitrate/1000)+'k').join(', '));});
+  h.on(Hls.Events.LEVEL_SWITCHED,(e,d)=>{st.textContent='当前档位: '+h.levels[d.level].height+'p';log('level -> '+h.levels[d.level].height+'p');});
+  h.on(Hls.Events.ERROR,(e,d)=>log('ERROR '+d.type+' '+d.details));
+}
+v.addEventListener('canplay',()=>log('canplay'));
+v.addEventListener('playing',()=>log('playing'));
+</script></body></html>
