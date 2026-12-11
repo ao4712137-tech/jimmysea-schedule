@@ -1752,6 +1752,122 @@
         .ph-stat .n { font-size: 23px; }
         .ph-stat .l { font-size: 13px; }
       }
+
+      /* ============================================================
+         2026-12-11 去框：tab / 筛选一律无框文字式
+         未选中灰字，选中深色粗体 + 成员色 2px 下划线，行底细线贯通。
+         实心/描边操作按钮（塔罗、收集码同步、下载、主题等）不动。
+         ============================================================ */
+      /* 通用文字 tab 形态 */
+      .chip, .fbtn, .film-filter, .pc-filter, .collect-tab {
+        border: 0; border-bottom: 2px solid transparent; border-radius: 0;
+        background: none; color: var(--ink-2); font-weight: 600;
+        padding: 8px 2px 9px; min-height: 44px; margin-bottom: -1px;
+        white-space: nowrap; cursor: pointer; font-family: inherit;
+      }
+      .chip { font-size: 16px; }
+      .fbtn { font-size: 16px; }
+      .chip:hover, .fbtn:hover, .film-filter:hover, .pc-filter:hover, .collect-tab:hover {
+        color: var(--ink);
+        border-bottom-color: color-mix(in srgb, var(--violet) 45%, transparent);
+      }
+      .chip.on, .film-filter.on, .pc-filter.on, .collect-tab.on,
+      .fbtn[aria-pressed="true"] {
+        background: none; color: var(--ink); font-weight: 800;
+        border-bottom-color: var(--violet);
+      }
+      .chip:focus-visible, .fbtn:focus-visible {
+        outline: 3px solid var(--sea); outline-offset: 2px;
+      }
+      .fbtn .cnt, .film-filter span, .pc-filter span, .collect-tab span { color: var(--ink-2); }
+
+      /* 板块子导航（作品区那排）：细线贯通，手机横滑 */
+      .subnav {
+        flex-wrap: nowrap; gap: 26px; padding: 6px 0 0;
+        overflow-x: auto; scrollbar-width: none;
+        -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+      }
+      .subnav::-webkit-scrollbar { display: none; }
+      .subnav .chip { flex: none; }
+
+      /* 筛选行：时间线 / 照片墙 / MV / 商务 */
+      .filterbar { gap: 4px 22px; border-bottom: 1px solid var(--line); }
+      .tl-tools { align-items: flex-end; border-bottom: 1px solid var(--line); }
+      .tl-tools .filterbar { border-bottom: 0; }
+      .tl-tools .tl-search { margin-bottom: 8px; }
+      .tl-viewbar { gap: 20px; }
+
+      /* 影视作品筛选：下划线按成员色 */
+      .film-filters { gap: 4px 22px; border-bottom: 1px solid var(--line); }
+      .film-filter[data-film-filter="jimmy"].on { border-bottom-color: var(--jim); }
+      .film-filter[data-film-filter="sea"].on { border-bottom-color: var(--sea); }
+      .film-filter[data-film-filter="guest"].on { border-bottom-color: var(--gold); }
+
+      /* 小卡 / 周边分栏 tab：去胶囊容器，文字 + 下划线，吸顶时带底色 */
+      .collect-tabs {
+        max-width: none; gap: 28px; padding: 6px 0 0; margin: 14px 0 4px;
+        background: var(--bg); border: 0; border-bottom: 1px solid var(--line);
+        border-radius: 0; box-shadow: none;
+        top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 51px);
+      }
+      .collect-tab { flex: none; font-size: 17px; padding: 8px 2px 10px; min-height: 46px; }
+
+      /* 小卡 / 周边筛选行 */
+      .collect-toolbar {
+        gap: 4px 22px; align-items: flex-end;
+        border-bottom: 1px solid var(--line);
+      }
+      .collect-toolbar-label { font-size: 14px; padding-bottom: 11px; margin-right: 2px; }
+      .pc-filter[data-card-filter="Jimmy"].on,
+      .pc-filter[data-merch-member="Jimmy"].on { border-bottom-color: var(--jim); }
+      .pc-filter[data-card-filter="Sea"].on,
+      .pc-filter[data-merch-member="Sea"].on { border-bottom-color: var(--sea); }
+      .pc-filter[data-card-filter="Avocean"].on,
+      .pc-filter[data-merch-member="Avocean"].on { border-bottom-color: var(--avo); }
+      /* 稀有度：文字保留三色，选中下划线同色，不再实心填充 */
+      .pc-filter.rarity-secret { color: #a34d12; }
+      .pc-filter.rarity-sr { color: #6d549c; }
+      .pc-filter.rarity-ssr { color: #b03a68; }
+      html[data-theme="dark"] .pc-filter.rarity-secret { color: #e0a06a; }
+      html[data-theme="dark"] .pc-filter.rarity-sr { color: #bda8e0; }
+      html[data-theme="dark"] .pc-filter.rarity-ssr { color: #e59ab8; }
+      .pc-filter.rarity-secret.on { background: none; color: #a34d12; border-bottom-color: #d96c1e; }
+      .pc-filter.rarity-sr.on { background: none; color: #6d549c; border-bottom-color: #8a6fc0; }
+      .pc-filter.rarity-ssr.on { background: none; color: #b03a68; border-bottom-color: #d1658f; }
+      html[data-theme="dark"] .pc-filter.rarity-secret.on { color: #e0a06a; }
+      html[data-theme="dark"] .pc-filter.rarity-sr.on { color: #bda8e0; }
+      html[data-theme="dark"] .pc-filter.rarity-ssr.on { color: #e59ab8; }
+      /* 合集年份跳转：纯文字，无选中态 */
+      .pc-year-chips { gap: 4px 20px; }
+      .pc-year-chips .pc-filter { margin-bottom: 0; }
+
+      /* 收集码同步是操作按钮：恢复描边按钮形态，不做文字 tab */
+      .collect-sync-actions .pc-filter {
+        border: 1px solid var(--line); border-radius: 6px; margin-bottom: 0;
+        background: var(--surface); color: var(--ink);
+        padding: 8px 16px; font-weight: 700;
+      }
+      .collect-sync-actions .pc-filter:hover { border-color: var(--ink-2); }
+      .collect-sync-actions .pc-filter.confirming {
+        background: var(--gold-soft); border-color: var(--gold); color: var(--gold);
+      }
+
+      /* 手机：tab / 筛选行横滑，不换行不溢出 */
+      @media (max-width: 720px) {
+        .subnav { gap: 22px; padding-top: 4px; }
+        .collect-tabs { top: calc(env(safe-area-inset-top, 0px) + 49px); }
+        .filterbar, .film-filters, .collect-toolbar {
+          flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+          -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+        }
+        .filterbar::-webkit-scrollbar, .film-filters::-webkit-scrollbar,
+        .collect-toolbar::-webkit-scrollbar { display: none; }
+        .filterbar .fbtn, .film-filters .film-filter,
+        .collect-toolbar .pc-filter, .collect-toolbar-label { flex: none; }
+        .tl-tools { flex-wrap: wrap; border-bottom: 0; }
+        .tl-tools .filterbar { flex: 1 1 100%; border-bottom: 1px solid var(--line); }
+        .tl-tools .tl-search { margin: 10px 0 0; }
+      }
     </style>
   </head>
   <body>
