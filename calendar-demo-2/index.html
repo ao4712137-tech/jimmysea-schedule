@@ -51,23 +51,18 @@
   .lang-btn{border:none;background:none;color:var(--ink-2);font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px;min-height:32px}
   .lang-btn[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 
-  /* 筛选条 / 月份条 */
-  .pill-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-  .pill{border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  /* 筛选条 / 月份条：demo1 式单行，月份条横滑 */
+  .pill-row{display:flex;flex-wrap:nowrap;gap:7px;margin-top:12px;overflow-x:auto;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 1px}
+  .pill-row::-webkit-scrollbar{display:none}
+  .pill{flex:0 0 auto;white-space:nowrap;border:none;background:var(--surface-2);color:var(--ink-2);
     border-radius:999px;padding:6px 14px;font-size:14.5px;font-weight:600;min-height:37px;line-height:1.3}
-  .pill:hover{border-color:var(--ink-3)}
-  .pill[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-  .pill[data-filter="jimmy"][aria-pressed="true"]{background:var(--jimmy);border-color:var(--jimmy);color:#fff}
-  .pill[data-filter="sea"][aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:#fff}
-  .pill[data-filter="avo"][aria-pressed="true"]{background:var(--avo);border-color:var(--avo);color:#fff}
-  .pill[data-filter="filming"][aria-pressed="true"]{background:var(--drama);border-color:var(--drama);color:#fff}
-  @media (prefers-color-scheme: dark){
-    .pill[data-filter="jimmy"][aria-pressed="true"],.pill[data-filter="sea"][aria-pressed="true"],
-    .pill[data-filter="avo"][aria-pressed="true"],.pill[data-filter="filming"][aria-pressed="true"]{color:#171713}
-  }
-  .month-row{margin-top:9px}
-  .month-row .pill{font-size:13.5px;padding:5px 12px;min-height:36px;font-weight:600}
-  .count-note{margin-left:auto;align-self:center;font-size:13px;color:var(--ink-2)}
+  .pill:hover{color:var(--ink)}
+  .pill:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+  .pill[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  .month-row{margin-top:12px}
+  .month-row .pill{border-radius:12px}
+  .member-row{margin-top:8px}
 
   /* 日历卡 */
   .cal-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;
@@ -149,7 +144,8 @@
     .cal-cell{min-height:54px;padding:4px 5px;border-radius:10px}
     .cal-cell .num{font-size:13px}
     .marks .emo{font-size:12.5px}
-    .pill{padding:6px 12px;font-size:14px}
+    .pill-row{gap:5px}
+    .pill{padding:5px 8px;font-size:13px;min-height:34px}
   }
   @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 </style>
@@ -172,8 +168,8 @@
     </div>
   </header>
 
-  <div class="pill-row" id="filters" role="group" aria-label="成员筛选"></div>
   <div class="pill-row month-row" id="monthFilters" role="group" aria-label="按月份筛选"></div>
+  <div class="pill-row member-row" id="filters" role="group" aria-label="成员筛选"></div>
 
   <main id="calMain"></main>
 
@@ -202,10 +198,10 @@ var TH = {"Union Mall G 层，曼谷": "Union Mall ชั้น G, กรุง�
 var UI = {
   zh: {
     title: 'JimmySea 行程单', demo: '日历 Demo 2', updated: '更新于 2026 年 12 月 11 日',
-    filters: { all:'全部', family:'🥑🌊🐶 一家三口', duo:'🤍 双人', jimmy:'🥑 Jimmy', sea:'🌊 Sea', avo:'🐶 窝窝', filming:'🎬 拍戏' },
+    filters: { all:'全部', family:'一家三口', duo:'双人', jimmy:'Jimmy', sea:'Sea', avo:'窝窝', filming:'拍戏' },
     allMonths: '全部', birthday: '生日（2·4·8月）', count: function(n){ return '共 ' + n + ' 条'; },
     monthTitle: function(y,m){ return y + ' 年 ' + m + ' 月'; },
-    monthPill: function(y,m){ return y + '年' + m + '月'; },
+    monthPill: function(y,m){ return m + '月'; },
     birthdaySuffix: ' · 生日',
     dows: ['周一','周二','周三','周四','周五','周六','周日'],
     legend: ['🤍 双人（Jimmy + Sea 合体活动）','🥑 Jimmy','🌊 Sea','🐶 窝窝','🎬 拍戏','📺 播出','🎟️ 首映活动','🎂 生日','🥑🌊🐶 同格 = 一家三口'],
@@ -221,10 +217,10 @@ var UI = {
   },
   en: {
     title: 'JimmySea Schedule', demo: 'Calendar Demo 2', updated: 'Updated 11 Dec 2026',
-    filters: { all:'All', family:'🥑🌊🐶 All three', duo:'🤍 Duo', jimmy:'🥑 Jimmy', sea:'🌊 Sea', avo:'🐶 Avocean', filming:'🎬 Filming' },
+    filters: { all:'All', family:'All three', duo:'Duo', jimmy:'Jimmy', sea:'Sea', avo:'Avocean', filming:'Filming' },
     allMonths: 'All', birthday: 'Birthdays', count: function(n){ return n + (n===1?' event':' events'); },
     monthTitle: function(y,m){ return ['January','February','March','April','May','June','July','August','September','October','November','December'][m-1] + ' ' + y; },
-    monthPill: function(y,m){ return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1] + ' ' + y; },
+    monthPill: function(y,m){ return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]; },
     birthdaySuffix: ' · Birthday',
     dows: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
     legend: ['🤍 Duo (Jimmy + Sea together)','🥑 Jimmy','🌊 Sea','🐶 Avocean','🎬 Filming','📺 Broadcast','🎟️ Premiere event','🎂 Birthday','🥑🌊🐶 Same cell = all three'],
@@ -240,10 +236,10 @@ var UI = {
   },
   th: {
     title: 'ตารางงาน JimmySea', demo: 'ปฏิทิน Demo 2', updated: 'อัปเดต 11 ธ.ค. 2026',
-    filters: { all:'ทั้งหมด', family:'🥑🌊🐶 ทั้งสามคน', duo:'🤍 คู่', jimmy:'🥑 Jimmy', sea:'🌊 Sea', avo:'🐶 Avocean', filming:'🎬 ถ่ายทำ' },
+    filters: { all:'ทั้งหมด', family:'ทั้งสามคน', duo:'คู่', jimmy:'Jimmy', sea:'Sea', avo:'Avocean', filming:'ถ่ายทำ' },
     allMonths: 'ทั้งหมด', birthday: 'วันเกิด', count: function(n){ return 'ทั้งหมด ' + n + ' รายการ'; },
     monthTitle: function(y,m){ return ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'][m-1] + ' ' + y; },
-    monthPill: function(y,m){ return ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'][m-1] + ' ' + y; },
+    monthPill: function(y,m){ return ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'][m-1]; },
     birthdaySuffix: ' · วันเกิด',
     dows: ['จ.','อ.','พ.','พฤ.','ศ.','ส.','อา.'],
     legend: ['🤍 คู่ (Jimmy + Sea อยู่ด้วยกัน)','🥑 Jimmy','🌊 Sea','🐶 Avocean','🎬 ถ่ายทำ','📺 ออกอากาศ','🎟️ งานรอบปฐมทัศน์','🎂 วันเกิด','🥑🌊🐶 ช่องเดียวกัน = ทั้งสามคน'],
@@ -259,14 +255,21 @@ var UI = {
   }
 };
 
+/* 有内容的月份（「全部」视图纵向叠放这些）；生日月各自成格 */
 var MONTHS = [
   { key:'2026-11', y:2026, m:11, bucket:'2026-11' },
   { key:'2026-12', y:2026, m:12, bucket:'2026-12' },
   { key:'2027-01', y:2027, m:1,  bucket:'2027-01' },
+  { key:'2027-02', y:2027, m:2,  bucket:'2027-02', bday:true },
   { key:'2027-03', y:2027, m:3,  bucket:'2027-03' },
-  { key:'2027-02', y:2027, m:2,  bucket:'birthday', bday:true },
-  { key:'2027-04', y:2027, m:4,  bucket:'birthday', bday:true },
-  { key:'2027-08', y:2027, m:8,  bucket:'birthday', bday:true }
+  { key:'2027-04', y:2027, m:4,  bucket:'2027-04', bday:true },
+  { key:'2027-08', y:2027, m:8,  bucket:'2027-08', bday:true }
+];
+/* 月份条：2026 年 11 月到 2027 年 8 月连续单行（无行程的月份点开为空网格） */
+var STRIP_MONTHS = [
+  { y:2026, m:11 }, { y:2026, m:12 },
+  { y:2027, m:1 }, { y:2027, m:2 }, { y:2027, m:3 }, { y:2027, m:4 },
+  { y:2027, m:5 }, { y:2027, m:6 }, { y:2027, m:7 }, { y:2027, m:8 }
 ];
 var FILTERS = ['all','family','duo','jimmy','sea','avo','filming'];
 
@@ -275,8 +278,9 @@ var now = new Date();
 function pad(n){ return (n < 10 ? '0' : '') + n; }
 var todayStr = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
 var todayYM = todayStr.slice(0, 7);
-for (var i = 0; i < MONTHS.length; i++) {
-  if (MONTHS[i].key === todayYM) { curMonth = MONTHS[i].bucket; break; }
+for (var i = 0; i < STRIP_MONTHS.length; i++) {
+  var stripKey = STRIP_MONTHS[i].y + '-' + pad(STRIP_MONTHS[i].m);
+  if (stripKey === todayYM) { curMonth = stripKey; break; }
 }
 
 var byDate = {};
@@ -323,14 +327,19 @@ function renderFilters(){
       (curFilter === f) + '">' + emoWrap(ui.filters[f]) + '</button>';
   }).join('');
   var pills = [{ bucket:'all', label: ui.allMonths }]
-    .concat(MONTHS.filter(function(mo){ return !mo.bday; }).map(function(mo){
-      return { bucket: mo.bucket, label: ui.monthPill(mo.y, mo.m) };
-    }))
-    .concat([{ bucket:'birthday', label: ui.birthday }]);
-  document.getElementById('monthFilters').innerHTML = pills.map(function(p){
+    .concat(STRIP_MONTHS.map(function(mo){
+      return { bucket: mo.y + '-' + pad(mo.m), label: ui.monthPill(mo.y, mo.m) };
+    }));
+  var monthRow = document.getElementById('monthFilters');
+  monthRow.innerHTML = pills.map(function(p){
     return '<button type="button" class="pill" data-mfilter="' + p.bucket + '" aria-pressed="' +
-      (curMonth === p.bucket) + '">' + esc(p.label) + ' · ' + bucketCount(p.bucket) + '</button>';
-  }).join('') + '<span class="count-note">' + esc(ui.count(bucketCount(curMonth))) + '</span>';
+      (curMonth === p.bucket) + '">' + esc(p.label) + '</button>';
+  }).join('');
+  var sel = monthRow.querySelector('[aria-pressed="true"]');
+  if (sel && (sel.offsetLeft < monthRow.scrollLeft ||
+      sel.offsetLeft + sel.offsetWidth > monthRow.scrollLeft + monthRow.clientWidth)) {
+    monthRow.scrollLeft = Math.max(0, sel.offsetLeft - 12);
+  }
 }
 
 function dayMarks(dateStr){
@@ -350,8 +359,15 @@ function dayMarks(dateStr){
 function renderCals(){
   var ui = UI[lang];
   var html = '';
-  MONTHS.forEach(function(mo){
-    if (curMonth !== 'all' && mo.bucket !== curMonth) return;
+  var list = MONTHS;
+  if (curMonth !== 'all') {
+    list = MONTHS.filter(function(mo){ return mo.bucket === curMonth; });
+    if (!list.length) {
+      var parts = curMonth.split('-');
+      list = [{ key:curMonth, y:+parts[0], m:+parts[1], bucket:curMonth }];
+    }
+  }
+  list.forEach(function(mo){
     var first = new Date(mo.y, mo.m - 1, 1);
     var offset = (first.getDay() + 6) % 7; // weeks start Monday
     var days = new Date(mo.y, mo.m, 0).getDate();
