@@ -4670,6 +4670,36 @@
    "path": "assets/merch-jimmy-boys-jersey-acrylic-frame-keychain-starlympics-2025.jpg",
    "sha256": "b07850443f60fda6e97686dcc4bb85de6441351b380ce9e648fc0f8763a5ccaf",
    "size": 38013
+  },
+  {
+   "path": "assets/chaos-trio-20261104.mp4",
+   "sha256": "e6ad96f93e35cc1a4370aefae3df67a7b4332c7ea1a48035fc7f9eecc582c52b",
+   "size": 3921338
+  },
+  {
+   "path": "assets/first-voice-20260502.mp4",
+   "sha256": "10f964d5ea8f1b616a674c3f9833335fbfa05a5dce6698e1b5c35c9c3db830bc",
+   "size": 7253763
+  },
+  {
+   "path": "assets/fourth-concert-talk-20261016.mp4",
+   "sha256": "2f974b3b2f19e30bd5ce60e27a529bc5b8dc240d35c5a1e6dfb640360b929dfc",
+   "size": 7171437
+  },
+  {
+   "path": "assets/happy-family-mv-20260803.mp4",
+   "sha256": "d4e5e3a5240067047fabebb3ed43a87892620e537e12c69c5cf0ca09d1463d42",
+   "size": 12381026
+  },
+  {
+   "path": "assets/malaysia-greeting-20261107.mp4",
+   "sha256": "09ede6f764da30a9e6ad0100b31abb5a8c3ef4f9b0c38fc707af3af924456753",
+   "size": 11070173
+  },
+  {
+   "path": "assets/starlympics-report-20261207.mp4",
+   "sha256": "6025f59d76d174c64363ab0038125bed50a2d9ed51625dd3a7c1260d0915168b",
+   "size": 9749914
   }
  ]
 }
