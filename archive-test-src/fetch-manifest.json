@@ -1447,11 +1447,6 @@
    "size": 223860
   },
   {
-   "path": "assets/merch-jimmy-boys-jersey-acrylic-frame-keychain-starlympics-2025.jpg",
-   "sha256": "189b0f054abc932da66e38ef6aa50182730b794690c05f4ecefe389d6531425b",
-   "size": 190901
-  },
-  {
    "path": "assets/merch-jimmy-collectible-card-set.jpg",
    "sha256": "55c28338727463769dd7245881c127e2e687d40c06ad4cbbd865eb0bf9c26d20",
    "size": 143028
@@ -2115,11 +2110,6 @@
    "path": "assets/merch-sea-acrylic-standee-stunning-series.jpg",
    "sha256": "198c0c87af22d2cae98ffda43d9cd59f4c1a1b13770ad886fe052dbf649e49ed",
    "size": 31149
-  },
-  {
-   "path": "assets/merch-sea-boys-jersey-acrylic-frame-keychain-starlympics-2025.jpg",
-   "sha256": "189b0f054abc932da66e38ef6aa50182730b794690c05f4ecefe389d6531425b",
-   "size": 190901
   },
   {
    "path": "assets/merch-sea-collectible-card-set.jpg",
@@ -4670,6 +4660,16 @@
    "path": "assets/saveyou-premiere-poster.jpg",
    "sha256": "3ba330cd7e7077f3cd032f14e4971af1d387c47bcab9dbf57184f0f0f5943712",
    "size": 550679
+  },
+  {
+   "path": "assets/merch-sea-boys-jersey-acrylic-frame-keychain-starlympics-2025.jpg",
+   "sha256": "145f76f0b96ba249b2b5224085bb532955fa6c64ccc3580114ba3825c7ebf16d",
+   "size": 40568
+  },
+  {
+   "path": "assets/merch-jimmy-boys-jersey-acrylic-frame-keychain-starlympics-2025.jpg",
+   "sha256": "b07850443f60fda6e97686dcc4bb85de6441351b380ce9e648fc0f8763a5ccaf",
+   "size": 38013
   }
  ]
 }
