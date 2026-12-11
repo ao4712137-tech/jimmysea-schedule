@@ -1,0 +1,17 @@
+{
+  "name": "JimmySea 日历",
+  "short_name": "JimmySea日历",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffbf0",
+  "theme_color": "#fffbf0",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
