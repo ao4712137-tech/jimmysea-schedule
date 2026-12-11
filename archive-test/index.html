@@ -99,7 +99,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
     <style>
       /* ---------- 主题系统：奶油 / 纯白 / 深色 / 粉梦（访客可切换，默认跟随系统） ----------
          成员三色为鲜活足色（紫/蓝/绿，饱和度回调，文字对比度 ≥4.5:1），底色保持各主题原样。 */
@@ -1920,6 +1920,120 @@
         .spk-thumb { width: 112px; height: 63px; }
         .spk-row { padding-left: 0; padding-right: 0; }
       }
+
+      /* ============================================================
+         2026-12-11 杂志风字体 + 里程碑横向年份带
+         标题思源宋体 / 正文思源黑体 / 数字日期编号等宽
+         ============================================================ */
+      :root {
+        --font-serif: "Noto Serif SC", "Songti SC", "STSong", serif;
+        --font-sans: "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      }
+      body { font-family: var(--font-sans); font-weight: 400; }
+      h1, h2, h3, h4, .serif, .ph-title, .profile-name h4, .spk-title,
+      .tarot-reading .r-name, .city-name, .cal-title, .gal-group-head h3 {
+        font-family: var(--font-serif); letter-spacing: .01em;
+      }
+      h1, .ph-title { font-weight: 900; }
+      h2, h3 { font-weight: 700; }
+      .sec-head h2 { font-weight: 900; }
+      .topnav .brand { font-family: var(--font-serif); font-weight: 900; }
+      .sec-lede, .ph-sub, .prod-lede { font-weight: 400; }
+      .sec-head .sec-sub, .ph-crumb, .ph-pill {
+        font-family: var(--font-mono); font-weight: 500; font-size: 13px; color: var(--ink-2);
+      }
+      .ph-stat .n, .stat .num, .flight-card .fc-big, .q-progress .q-big,
+      .brand .b-count, .film-year, .ep-row .ep-n {
+        font-family: var(--font-mono); font-weight: 700; font-variant-numeric: tabular-nums;
+      }
+      .entry .e-date, .mile .m-date, .brand li .d, .flight-card li .d,
+      .map-entry-date, .prod-date, .cal-cell .cd, .cal-cell .cc,
+      .profile-meta, .spk-mile span, .q-item, .tl-count, .cal-count {
+        font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+      }
+      .ar-label, .artist-chip small, .ph-stat .l, .stat .detail {
+        font-weight: 500; color: var(--ink-2);
+      }
+
+      /* ---------- 里程碑：横向年份带 ---------- */
+      .mile-bands { margin-top: 8px; }
+      .mile-band { padding: 18px 0 6px; border-top: 2px solid var(--ink); }
+      .mile-band + .mile-band { margin-top: 10px; }
+      .mile-band-head {
+        display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 12px;
+      }
+      .mile-year {
+        font-family: var(--font-serif); font-weight: 900; line-height: 1;
+        font-size: clamp(44px, 8vw, 72px); letter-spacing: .01em;
+      }
+      .mile-band-meta {
+        font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: var(--ink-2);
+      }
+      .mile-band-nav { margin-left: auto; display: flex; gap: 8px; }
+      .mile-band-nav button {
+        width: 44px; height: 44px; min-height: 44px; border-radius: 50%;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        font-size: 20px; line-height: 1; cursor: pointer; font-family: inherit;
+      }
+      .mile-band-nav button:hover { border-color: var(--ink-2); }
+      .mile-track {
+        display: flex; gap: 12px; overflow-x: auto; padding: 2px 2px 16px;
+        scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain; scrollbar-width: thin;
+      }
+      .mile-card {
+        flex: 0 0 min(300px, 80vw); scroll-snap-align: start;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+        overflow: hidden; display: flex; flex-direction: column; min-width: 0;
+      }
+      .mile-photo { aspect-ratio: 4 / 3; background: var(--surface-2); position: relative; }
+      .mile-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .mile-cover {
+        width: 100%; height: 100%; display: flex; flex-direction: column;
+        align-items: flex-start; justify-content: flex-end; padding: 16px; gap: 2px;
+      }
+      .mile-cover .mc-md {
+        font-family: var(--font-mono); font-weight: 700; font-size: 34px; line-height: 1;
+      }
+      .mile-cover .mc-y {
+        font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: var(--ink-2);
+      }
+      .mile-card.jim .mile-cover { background: var(--jim-soft); }
+      .mile-card.jim .mc-md { color: var(--jim); }
+      .mile-card.sea .mile-cover { background: var(--sea-soft); }
+      .mile-card.sea .mc-md { color: var(--sea); }
+      .mile-card.avo .mile-cover, .mile-card.trio .mile-cover { background: var(--avo-soft); }
+      .mile-card.avo .mc-md, .mile-card.trio .mc-md { color: var(--avo); }
+      .mile-card.duo .mile-cover { background: var(--violet-soft); }
+      .mile-card.duo .mc-md { color: var(--violet); }
+      .mile-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+      .mile-date {
+        font-family: var(--font-mono); font-size: 13px; font-weight: 700;
+        font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 8px;
+      }
+      .mile-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+      .mile-card.jim .mile-dot { background: var(--jim); }
+      .mile-card.sea .mile-dot { background: var(--sea); }
+      .mile-card.avo .mile-dot, .mile-card.trio .mile-dot { background: var(--avo); }
+      .mile-card.duo .mile-dot { background: var(--violet); }
+      .mile-card.jim .mile-date { color: var(--jim); }
+      .mile-card.sea .mile-date { color: var(--sea); }
+      .mile-card.avo .mile-date, .mile-card.trio .mile-date { color: var(--avo); }
+      .mile-card.duo .mile-date { color: var(--violet); }
+      .mile-who { margin-left: auto; font-family: var(--font-sans); font-weight: 500; font-size: 13px; color: var(--ink-2); }
+      .mile-title {
+        font-family: var(--font-serif); font-weight: 700; font-size: 19px; line-height: 1.4; margin: 0;
+      }
+      .mile-detail { color: var(--ink-2); font-size: 14.5px; line-height: 1.6; margin: 0; }
+      @media (max-width: 720px) {
+        .mile-track { margin: 0 -16px; padding: 2px 16px 16px; scroll-padding-left: 16px; }
+        .mile-card { flex-basis: 78vw; }
+        .mile-band-nav { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .mile-track { scroll-behavior: auto; }
+      }
     </style>
   </head>
   <body>
@@ -2687,10 +2801,10 @@
       <!-- ============ 里程碑 ============ -->
       <section id="milestones">
         <div class="sec-head">
-          <h2>2026 里程碑</h2>
-          <span class="sec-sub">共 25 项 · 这一年值得记住的日子</span>
+          <h2>里程碑</h2>
+          <span class="sec-sub">共 26 项 · 按年横滑 →</span>
         </div>
-        <div class="mile-list" id="mileList"></div>
+        <div class="mile-bands" id="mileList"></div>
       </section>
 
       </div>
@@ -3508,31 +3622,32 @@
     ];
 
     var MILES = [
-      ["01-18","Jimmy 毕业典礼（法政大学）"],
-      ["02-01","墨尔本 · Jimmy Ralph Lauren × 澳网决赛"],
-      ["03-21","东京 · GMMTV FANDAY 30"],
-      ["04-11–12","广州 · Jimmy（4/11）、Sea（4/12）见面会"],
-      ["04-24","中国台湾·台北 · \"Back With You\" 见面会（窝窝惊喜出场，一家三口）"],
-      ["05-02","窝窝第一次说话（@avocean.gmmtv 官方视频发布，窝窝惊喜 papa 们）"],
-      ["05-16","华为 FANFIT DAY WITH JIMMYSEA"],
-      ["05-22–24","LOL Fan Fest 2026 · 空中星星表演"],
-      ["06-21","新加坡 · DREAMSCAPE Fancon"],
-      ["07-17–18","中国香港 · DREAMSCAPE Fancon"],
-      ["08-08","中国澳门 · GMMTV FANFEST"],
-      ["09-05","胡志明 · \"Written in the Stars\" 见面会"],
-      ["09-11","纽约 · Calvin Klein 2027 春夏大秀（Sea 首登纽约时装周）"],
-      ["09-16","《小保护》Q1 开拍"],
-      ["09-19","大阪 · GMMTV FANDAY 33"],
-      ["09-23","吉隆坡 · Jimmy Ralph Lauren Suria KLCC 开业"],
-      ["09-24","华为 WATCH GT 7 发布会（JimmySea 双人出席）"],
-      ["10-25","圣安东尼奥 · GMMTV FANDAY 38"],
-      ["10-28","墨西哥城 · JimmySea & Avocean 见面会"],
-      ["11-07","马来西亚 · Pop Up（Sea 签名会 + Avocean 拍照会）"],
-      ["11-21","首尔 · JimmySea Fanmeeting in Korea"],
-      ["12-01","Jimmy Sea Concert 2027 官宣（2027-03-20–21 曼谷 Paragon Hall）"],
-      ["12-07","men's uno 中国香港 12 月号封面（Sea）"],
-      ["12-12","马德里 · White Christmas 见面会"],
-      ["12-19","《小保护》首映 · Save the First Date / 正式开播"]
+      ["2026","01-18","Jimmy 毕业典礼（法政大学）"],
+      ["2026","02-01","墨尔本 · Jimmy Ralph Lauren × 澳网决赛"],
+      ["2026","03-21","东京 · GMMTV FANDAY 30"],
+      ["2026","04-11–12","广州 · Jimmy（4/11）、Sea（4/12）见面会"],
+      ["2026","04-24","中国台湾·台北 · \"Back With You\" 见面会（窝窝惊喜出场，一家三口）"],
+      ["2026","05-02","窝窝第一次说话（@avocean.gmmtv 官方视频发布，窝窝惊喜 papa 们）"],
+      ["2026","05-16","华为 FANFIT DAY WITH JIMMYSEA"],
+      ["2026","05-22–24","LOL Fan Fest 2026 · 空中星星表演"],
+      ["2026","06-21","新加坡 · DREAMSCAPE Fancon"],
+      ["2026","07-17–18","中国香港 · DREAMSCAPE Fancon"],
+      ["2026","08-08","中国澳门 · GMMTV FANFEST"],
+      ["2026","09-05","胡志明 · \"Written in the Stars\" 见面会"],
+      ["2026","09-11","纽约 · Calvin Klein 2027 春夏大秀（Sea 首登纽约时装周）"],
+      ["2026","09-16","《小保护》Q1 开拍"],
+      ["2026","09-19","大阪 · GMMTV FANDAY 33"],
+      ["2026","09-23","吉隆坡 · Jimmy Ralph Lauren Suria KLCC 开业"],
+      ["2026","09-24","华为 WATCH GT 7 发布会（JimmySea 双人出席）"],
+      ["2026","10-25","圣安东尼奥 · GMMTV FANDAY 38"],
+      ["2026","10-28","墨西哥城 · JimmySea & Avocean 见面会"],
+      ["2026","11-07","马来西亚 · Pop Up（Sea 签名会 + Avocean 拍照会）"],
+      ["2026","11-21","首尔 · JimmySea Fanmeeting in Korea"],
+      ["2026","12-01","Jimmy Sea Concert 2027 官宣（2027-03-20–21 曼谷 Paragon Hall）"],
+      ["2026","12-07","men's uno 中国香港 12 月号封面（Sea）"],
+      ["2026","12-12","马德里 · White Christmas 见面会"],
+      ["2026","12-19","《小保护》首映 · Save the First Date / 正式开播"],
+      ["2027","03-20–21","曼谷 · Jimmy Sea Concert（Paragon Hall）"]
     ];
 
     /* ================= 工具 ================= */
@@ -4408,10 +4523,70 @@
       });
     })();
 
-    /* ================= 里程碑 ================= */
-    el("mileList").innerHTML = MILES.map(function(m){
-      return '<div class="mile"><span class="m-date">' + m[0] + '</span><span><span class="m-title">' + esc(m[1]) + '</span>' + (m[2] ? '<br /><span class="m-detail">' + esc(m[2]) + '</span>' : '') + '</span></div>';
-    }).join("");
+    /* ================= 里程碑：横向年份带 ================= */
+    (function(){
+      /* 已核实配图（其余用成员色日期封面，不串图） */
+      var PHOTO = {
+        "2026-05-02": ["assets/profile-avocean.jpg", "窝窝 Avocean"],
+        "2026-05-22–24": ["assets/lol-1.jpg", "Jimmy 与 Sea 在发光的星星装置上完成空中表演"],
+        "2026-09-11": ["assets/ck-1.jpg", "Sea 的 Calvin Klein 黑白肖像"],
+        "2026-09-16": ["assets/Q1-0916-1.jpg", "《小保护》Q1 片场"],
+        "2026-12-07": ["assets/mensuno-1207-1.jpg", "men's uno 中国香港 12 月号封面：Sea"],
+        "2026-12-19": ["assets/saveyou-premiere-poster.jpg", "《小保护》首映 Save the First Date 官宣海报"]
+      };
+      var WHO = { jim: "Jimmy 🥑", sea: "Sea 🌊", avo: "窝窝 🛟", duo: "双人 🤍", trio: "一家三口 🥑🌊🐶" };
+      function catOf(t){
+        if (/一家三口|窝窝惊喜出场/.test(t)) return "trio";
+        if (/窝窝第一次说话/.test(t)) return "avo";
+        if (/Jimmy 毕业|Jimmy Ralph|Jimmy（/.test(t) && !/Sea/.test(t)) return "jim";
+        if (/men's uno|Calvin Klein/.test(t)) return "sea";
+        return "duo";
+      }
+      function splitTitle(t){
+        var m = t.match(/^(.*?)（(.+)）\s*$/);
+        if (m) return [m[1].trim(), m[2].trim()];
+        var i = t.indexOf(" · ");
+        if (i > 0) return [t.slice(0, i).trim(), t.slice(i + 3).trim()];
+        return [t, ""];
+      }
+      var years = [];
+      MILES.forEach(function(m){
+        var y = years.filter(function(x){ return x.year === m[0]; })[0];
+        if (!y){ y = { year: m[0], items: [] }; years.push(y); }
+        y.items.push(m);
+      });
+      el("mileList").innerHTML = years.map(function(y){
+        var cards = y.items.map(function(m){
+          var cat = catOf(m[2]);
+          var parts = splitTitle(m[2]);
+          var photo = PHOTO[m[0] + "-" + m[1]];
+          var cover = photo
+            ? '<div class="mile-photo"><img src="' + photo[0] + '" alt="' + esc(photo[1]) + '" loading="lazy" /></div>'
+            : '<div class="mile-photo"><div class="mile-cover"><span class="mc-y">' + m[0] + '</span><span class="mc-md">' + esc(m[1]) + '</span></div></div>';
+          return '<article class="mile-card ' + cat + '">' + cover +
+            '<div class="mile-body">' +
+            '<div class="mile-date"><span class="mile-dot" aria-hidden="true"></span>' + m[0] + "-" + esc(m[1]) +
+            '<span class="mile-who">' + WHO[cat] + '</span></div>' +
+            '<h3 class="mile-title">' + esc(parts[0]) + '</h3>' +
+            (parts[1] ? '<p class="mile-detail">' + esc(parts[1]) + '</p>' : '') +
+            '</div></article>';
+        }).join("");
+        return '<div class="mile-band"><div class="mile-band-head">' +
+          '<span class="mile-year">' + y.year + '</span>' +
+          '<span class="mile-band-meta">' + y.items.length + ' 项 · 横滑查看 →</span>' +
+          '<span class="mile-band-nav"><button type="button" data-mile-nav="-1" aria-label="' + y.year + ' 年里程碑向左滑">‹</button>' +
+          '<button type="button" data-mile-nav="1" aria-label="' + y.year + ' 年里程碑向右滑">›</button></span></div>' +
+          '<div class="mile-track" tabindex="0" aria-label="' + y.year + ' 年里程碑，横向滑动">' + cards + '</div></div>';
+      }).join("");
+      el("mileList").addEventListener("click", function(e){
+        var btn = e.target.closest ? e.target.closest("[data-mile-nav]") : null;
+        if (!btn) return;
+        var track = btn.closest(".mile-band").querySelector(".mile-track");
+        var card = track.querySelector(".mile-card");
+        var step = card ? card.offsetWidth + 12 : 312;
+        track.scrollBy({ left: step * parseInt(btn.getAttribute("data-mile-nav"), 10), behavior: "smooth" });
+      });
+    })();
     </script>
     <script>
     /* ================= 塔罗小占卜（INTHU TAROT CARDS） ================= */
