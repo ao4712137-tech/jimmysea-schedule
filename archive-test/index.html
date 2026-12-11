@@ -102,69 +102,69 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
     <style>
       /* ---------- 主题系统：奶油 / 纯白 / 深色 / 粉梦（访客可切换，默认跟随系统） ----------
-         成员三色为低饱和墨水色（紫/蓝/绿），大面积色块退为中性，颜色只作点缀。 */
+         成员三色为鲜活足色（紫/蓝/绿，饱和度回调，文字对比度 ≥4.5:1），底色保持各主题原样。 */
       :root { --nav-h: 52px; }
       :root[data-theme="cream"] {
         color-scheme: light;
         --bg: #faf6ee; --surface: #fffdf8; --surface-2: #f1eadd;
-        --ink: #2c2721; --ink-2: #6e6455; --line: #e2d8c4;
-        --violet: #675c99; --violet-soft: #ebe8f2;
-        --sea: #47688f; --sea-soft: #e6edf3;
-        --jim: #6b5898; --jim-soft: #eeeaf4;
-        --avo: #457050; --avo-soft: #e8f0e9;
-        --coral: #b45f63; --air: #a04e4e; --air-soft: #f5e8e4;
-        --gold: #85652a; --gold-soft: #f3ead6;
+        --ink: #241e16; --ink-2: #5d5344; --line: #d3c4a4;
+        --violet: #6a45b8; --violet-soft: #e9e2f8;
+        --sea: #2f66a8; --sea-soft: #e0ebf7;
+        --jim: #6f4fc0; --jim-soft: #ece4f9;
+        --avo: #27703e; --avo-soft: #e2f1e6;
+        --coral: #b93f4b; --air: #b03a3a; --air-soft: #f9e6e3;
+        --gold: #8a5f0d; --gold-soft: #f6ecd2;
         --dark-band: #26242e; --dark-band-ink: #f0eee8;
-        --band-accent: #b9b3d6; --band-ink-2: #cfccc4; --band-line: #45424f; --band-fig: #1d1c24;
-        --map-ocean: #e3ebef; --map-land: #e9ecdd; --map-land-line: #a9b294; --map-grid: #ccd6da;
+        --band-accent: #c4b2f2; --band-ink-2: #ddd9d0; --band-line: #55505f; --band-fig: #1d1c24;
+        --map-ocean: #d4e4ee; --map-land: #e2ead2; --map-land-line: #8ba06e; --map-grid: #b8c9d2;
         --on-accent: #ffffff; --pc-bg: #e9e7e1;
         --logo-plate: #fffdf8;
       }
       :root[data-theme="white"] {
         color-scheme: light;
         --bg: #ffffff; --surface: #ffffff; --surface-2: #f4f4f6;
-        --ink: #232328; --ink-2: #5f5f68; --line: #e3e3e8;
-        --violet: #655b98; --violet-soft: #edebf4;
-        --sea: #47688f; --sea-soft: #e8eef4;
-        --jim: #6b5898; --jim-soft: #efecf5;
-        --avo: #457050; --avo-soft: #e9f1eb;
-        --coral: #b05a5e; --air: #9c4a4a; --air-soft: #f6e9e7;
-        --gold: #82632a; --gold-soft: #f4edda;
+        --ink: #1b1b21; --ink-2: #52525c; --line: #cfcfda;
+        --violet: #6a45b8; --violet-soft: #e9e2f8;
+        --sea: #2f66a8; --sea-soft: #e0ebf7;
+        --jim: #6f4fc0; --jim-soft: #ece4f9;
+        --avo: #27703e; --avo-soft: #e2f1e6;
+        --coral: #b93f4b; --air: #b03a3a; --air-soft: #f9e6e3;
+        --gold: #8a5f0d; --gold-soft: #f6ecd2;
         --dark-band: #23232b; --dark-band-ink: #f0eff4;
-        --band-accent: #b3abd4; --band-ink-2: #c9c7d2; --band-line: #42424e; --band-fig: #1b1b21;
-        --map-ocean: #e6edf2; --map-land: #e9eee2; --map-land-line: #a3b198; --map-grid: #cfd9de;
+        --band-accent: #c4b2f2; --band-ink-2: #d8d6e2; --band-line: #52525f; --band-fig: #1b1b21;
+        --map-ocean: #d6e6f2; --map-land: #e3eed8; --map-land-line: #87a06c; --map-grid: #bccfd9;
         --on-accent: #ffffff; --pc-bg: #ececee;
         --logo-plate: #ffffff;
       }
       :root[data-theme="dark"] {
         color-scheme: dark;
         --bg: #101014; --surface: #17171d; --surface-2: #1f1f27;
-        --ink: #eceaf2; --ink-2: #aaa8b8; --line: #2c2c36;
-        --violet: #a79cd0; --violet-soft: #292640;
-        --sea: #92b2d2; --sea-soft: #1e2a38;
-        --jim: #b2a4d4; --jim-soft: #2a2440;
-        --avo: #92bb9e; --avo-soft: #1f2d24;
-        --coral: #d18a8d; --air: #d2988c; --air-soft: #37241f;
-        --gold: #c9af78; --gold-soft: #2f291b;
+        --ink: #f4f2fa; --ink-2: #bdbad0; --line: #3d3d4d;
+        --violet: #ab93ec; --violet-soft: #2e2650;
+        --sea: #7fb0e8; --sea-soft: #1d2f47;
+        --jim: #b39df0; --jim-soft: #322759;
+        --avo: #7fc98f; --avo-soft: #1e3527;
+        --coral: #e88a92; --air: #eda08a; --air-soft: #3d2328;
+        --gold: #e0b95e; --gold-soft: #382e17;
         --dark-band: #1a1a22; --dark-band-ink: #eceaf2;
-        --band-accent: #b9b3d6; --band-ink-2: #c9c6d4; --band-line: #3a3a48; --band-fig: #14141a;
-        --map-ocean: #1a242e; --map-land: #232b24; --map-land-line: #54624f; --map-grid: #2c3844;
+        --band-accent: #b9a8f0; --band-ink-2: #d8d5e4; --band-line: #4a4a5c; --band-fig: #14141a;
+        --map-ocean: #16283a; --map-land: #1f2f22; --map-land-line: #5f7a58; --map-grid: #2c4256;
         --on-accent: #191722; --pc-bg: #26262f;
         --logo-plate: #f4f2ec;
       }
       :root[data-theme="pink"] {
         color-scheme: light;
         --bg: #fdf4f6; --surface: #fffafb; --surface-2: #f8e7ec;
-        --ink: #342830; --ink-2: #7a626e; --line: #ecd4dc;
-        --violet: #7f547a; --violet-soft: #f3e6f0;
-        --sea: #47688f; --sea-soft: #e7edf4;
-        --jim: #6b5898; --jim-soft: #efe9f5;
-        --avo: #457050; --avo-soft: #e9f1ea;
-        --coral: #bb6a72; --air: #984c4c; --air-soft: #f7e7e5;
-        --gold: #7d5f27; --gold-soft: #f4ecda;
+        --ink: #2c1e26; --ink-2: #6b4f5e; --line: #e0bcc9;
+        --violet: #8a3f82; --violet-soft: #f6e3f2;
+        --sea: #2f66a8; --sea-soft: #e0ebf7;
+        --jim: #6f4fc0; --jim-soft: #ece4f9;
+        --avo: #27703e; --avo-soft: #e2f1e6;
+        --coral: #c23a58; --air: #b03a3a; --air-soft: #f9e6e3;
+        --gold: #8a5f0d; --gold-soft: #f6ecd2;
         --dark-band: #2e2430; --dark-band-ink: #f4edf2;
-        --band-accent: #d3aec6; --band-ink-2: #d8c9d4; --band-line: #4e4050; --band-fig: #241b26;
-        --map-ocean: #e8ecf2; --map-land: #e9ecdf; --map-land-line: #a9b294; --map-grid: #d2d8de;
+        --band-accent: #e3b3d4; --band-ink-2: #e6d7e1; --band-line: #5f4e62; --band-fig: #241b26;
+        --map-ocean: #d8e4f0; --map-land: #e2ead2; --map-land-line: #8ba06e; --map-grid: #bcc9d4;
         --on-accent: #ffffff; --pc-bg: #f0e6e9;
         --logo-plate: #fffafb;
       }
@@ -1414,8 +1414,8 @@
       .pane-hero .ph-fade {
         position: absolute; inset: 0; pointer-events: none;
         background:
-          linear-gradient(90deg, var(--bg) 0%, var(--bg) 34%, color-mix(in srgb, var(--bg) 55%, transparent) 52%, transparent 74%),
-          linear-gradient(0deg, color-mix(in srgb, var(--bg) 72%, transparent) 0%, transparent 34%);
+          linear-gradient(90deg, var(--bg) 0%, var(--bg) 38%, color-mix(in srgb, var(--bg) 68%, transparent) 54%, transparent 76%),
+          linear-gradient(0deg, color-mix(in srgb, var(--bg) 82%, transparent) 0%, transparent 36%);
       }
       .pane-hero .ph-inner {
         position: relative; max-width: 1080px; margin: 0 auto;
@@ -1449,9 +1449,9 @@
       .ph-pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 20px; }
       .ph-pill {
         font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-        font-size: 12.5px; color: var(--ink-2);
+        font-size: 12.5px; color: var(--ink); font-weight: 600;
         border: 1px solid var(--line); border-radius: 5px; padding: 3px 9px;
-        background: color-mix(in srgb, var(--surface) 72%, transparent);
+        background: color-mix(in srgb, var(--surface) 88%, transparent);
       }
       .ph-stats { display: flex; flex-wrap: wrap; gap: 14px 34px; align-items: baseline; }
       .ph-stat { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
@@ -1522,6 +1522,7 @@
         .artist-chip img { width: 38px; height: 38px; }
         .artist-chip small { display: none; }
         .pane-hero .ph-img-saveyou { object-position: 50% 64% !important; }
+        .pane-hero .ph-img-premiere { object-position: 50% 14% !important; }
       }
 
       /* ============================================================
@@ -1767,10 +1768,10 @@
       </div>
     </nav>
     <div class="theme-menu" id="themeMenu" role="menu" aria-label="主题配色" hidden>
-      <button type="button" role="menuitemradio" aria-checked="false" data-theme-choice="white"><span class="theme-swatches" aria-hidden="true"><i style="background:#ffffff"></i><i style="background:#655b98"></i><i style="background:#47688f"></i><i style="background:#457050"></i></span>纯白<span class="theme-check" aria-hidden="true">✓</span></button>
-      <button type="button" role="menuitemradio" aria-checked="false" data-theme-choice="cream"><span class="theme-swatches" aria-hidden="true"><i style="background:#faf6ee"></i><i style="background:#675c99"></i><i style="background:#47688f"></i><i style="background:#457050"></i></span>奶油<span class="theme-check" aria-hidden="true">✓</span></button>
-      <button type="button" role="menuitemradio" aria-checked="false" data-theme-choice="pink"><span class="theme-swatches" aria-hidden="true"><i style="background:#fdf4f6"></i><i style="background:#7f547a"></i><i style="background:#bb6a72"></i><i style="background:#457050"></i></span>粉梦<span class="theme-check" aria-hidden="true">✓</span></button>
-      <button type="button" role="menuitemradio" aria-checked="false" data-theme-choice="dark"><span class="theme-swatches" aria-hidden="true"><i style="background:#101014"></i><i style="background:#a79cd0"></i><i style="background:#92b2d2"></i><i style="background:#92bb9e"></i></span>深色<span class="theme-check" aria-hidden="true">✓</span></button>
+      <button type="button" role="menuitemradio" aria-checked="false" data-theme-choice="white"><span class="theme-swatches" aria-hidden="true"><i style="background:#ffffff"></i><i style="background:#6a45b8"></i><i style="background:#2f66a8"></i><i style="background:#27703e"></i></span>纯白<span class="theme-check" aria-hidden="true">✓</span></button>
+      <button type="button" role="menuitemradio" aria-checked="false" data-theme-choice="cream"><span class="theme-swatches" aria-hidden="true"><i style="background:#faf6ee"></i><i style="background:#6a45b8"></i><i style="background:#2f66a8"></i><i style="background:#27703e"></i></span>奶油<span class="theme-check" aria-hidden="true">✓</span></button>
+      <button type="button" role="menuitemradio" aria-checked="false" data-theme-choice="pink"><span class="theme-swatches" aria-hidden="true"><i style="background:#fdf4f6"></i><i style="background:#8a3f82"></i><i style="background:#c23a58"></i><i style="background:#27703e"></i></span>粉梦<span class="theme-check" aria-hidden="true">✓</span></button>
+      <button type="button" role="menuitemradio" aria-checked="false" data-theme-choice="dark"><span class="theme-swatches" aria-hidden="true"><i style="background:#101014"></i><i style="background:#ab93ec"></i><i style="background:#7fb0e8"></i><i style="background:#7fc98f"></i></span>深色<span class="theme-check" aria-hidden="true">✓</span></button>
     </div>
     <nav class="bottomnav" aria-label="大类导航（手机）">
       <button type="button" class="cat-tab on" data-cat-tab="schedule" aria-pressed="true"><span class="tab-ico" aria-hidden="true">📅</span>行程</button>
@@ -2034,7 +2035,7 @@
 
       <div class="cat-pane" id="cat-works" data-cat-pane="works" aria-label="作品" hidden>
         <div class="pane-hero">
-          <img class="ph-img ph-img-saveyou" src="assets/saveyou-trailer-poster.jpg" alt="《小保护》I Will Always Save You 官方海报画面：Jimmy 与 Sea 近距离对视" style="object-position:68% 42%" loading="eager" decoding="async" />
+          <img class="ph-img ph-img-premiere" src="assets/saveyou-premiere-poster.jpg" alt="《小保护》首映 Save the First Date 官宣海报：Jimmy 黑皮衣、Sea 红亮片外套持麦，舞台灯背景" style="object-position:50% 16%" loading="eager" decoding="async" />
           <div class="ph-fade" aria-hidden="true"></div>
           <div class="ph-inner">
             <div class="ph-crumb">
@@ -2106,7 +2107,7 @@
           </article>
           <article class="film-card" data-film-cats="duo">
             <figure class="film-poster">
-              <img src="assets/saveyou-trailer-poster.jpg" alt="《小保护》I Will Always Save You 官方海报画面：Jimmy 与 Sea 近距离对视" loading="lazy" decoding="async" />
+              <img src="assets/saveyou-premiere-poster.jpg" alt="《小保护》首映 Save the First Date 官宣海报：Jimmy 黑皮衣、Sea 红亮片外套持麦，舞台灯背景" style="object-position:50% 18%" loading="lazy" decoding="async" />
               <figcaption>🎬 首映 Save the First Date · 2026-12-19 · BHIRAJ HALL BITEC BANGNA</figcaption>
             </figure>
             <div class="film-top"><span class="film-year">2026</span><span class="film-badge cat-duo">双人剧</span><span class="film-badge st-filming">拍摄中</span></div>
