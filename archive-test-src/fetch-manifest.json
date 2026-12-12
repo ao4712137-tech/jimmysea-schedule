@@ -1502,6 +1502,156 @@
    "size": 34761
   },
   {
+   "path": "assets/filmstrip-duo-01.jpg",
+   "sha256": "a278b9af7c67b73d1522166a16b864c8cd81fa07a78ca0461817fbc7e7528f92",
+   "size": 24428
+  },
+  {
+   "path": "assets/filmstrip-duo-02.jpg",
+   "sha256": "2f623a66d4a0179baf40f0b690eea82e273c237f9a24d95dd677381a8c00d2e9",
+   "size": 19520
+  },
+  {
+   "path": "assets/filmstrip-duo-03.jpg",
+   "sha256": "f3d5c140df28d78098056ac1ac4ba6e7bd3f6a57c74bc32da8009c7036f4fc39",
+   "size": 38998
+  },
+  {
+   "path": "assets/filmstrip-duo-04.jpg",
+   "sha256": "95034336b3a9da9b914e01ca9d7ae7d634c57f3debbc6f819b7aeaa20c52b530",
+   "size": 22276
+  },
+  {
+   "path": "assets/filmstrip-duo-05.jpg",
+   "sha256": "04ef88f1dd85ad840c685a69c6629083072ffe097156367857c96b4ea4e7f848",
+   "size": 19671
+  },
+  {
+   "path": "assets/filmstrip-jimmy-01.jpg",
+   "sha256": "1e07983dde99884a0812133c10058054851b3787c128851f80c0101fa1392f36",
+   "size": 38799
+  },
+  {
+   "path": "assets/filmstrip-jimmy-02.jpg",
+   "sha256": "85b59804c6034fface41be2782f31926f4cec8d7bee30e9587decf5c6582dd66",
+   "size": 40418
+  },
+  {
+   "path": "assets/filmstrip-jimmy-03.jpg",
+   "sha256": "5af64fc94b9c0c73e132503e06283517c0e0573c29f0014d9cc94d6696eaef55",
+   "size": 38149
+  },
+  {
+   "path": "assets/filmstrip-jimmy-04.jpg",
+   "sha256": "7683b7063fec71adccedbeab1b68d0abdca08c7465c68ca519222522510270cb",
+   "size": 29413
+  },
+  {
+   "path": "assets/filmstrip-jimmy-05.jpg",
+   "sha256": "0ef50488982aca0e5aacf6d99de535207814793c687a49811f0c6db501721209",
+   "size": 40118
+  },
+  {
+   "path": "assets/filmstrip-jimmy-06.jpg",
+   "sha256": "fb74abf65c73593ddf7ffe139c670b1af0849a64ae812a6535bc6332d50bc952",
+   "size": 44242
+  },
+  {
+   "path": "assets/filmstrip-jimmy-07.jpg",
+   "sha256": "41010e11a74ecbbe8bc920868945a1f53bf615ae0daebe999899265d659eeb50",
+   "size": 51750
+  },
+  {
+   "path": "assets/filmstrip-jimmy-08.jpg",
+   "sha256": "4e812e3e5600b2fbf2cb302cefb9dd38d587b28254afba9fc7b68854e613efbd",
+   "size": 61560
+  },
+  {
+   "path": "assets/filmstrip-jimmy-09.jpg",
+   "sha256": "c14abb1ba968690980f54164d2a10b57c975ea5474fbeb778ccb6ad814b36aae",
+   "size": 56476
+  },
+  {
+   "path": "assets/filmstrip-jimmy-10.jpg",
+   "sha256": "03b25fc51edac650b275d54878d4061c93ca28b2643cb78b30eaf2cbe5a4b650",
+   "size": 55942
+  },
+  {
+   "path": "assets/filmstrip-jimmy-11.jpg",
+   "sha256": "760885b0565d6f126ff6a37ab3afa36782b6e43055261cd57abe44092021a9b7",
+   "size": 59370
+  },
+  {
+   "path": "assets/filmstrip-sea-01.jpg",
+   "sha256": "a415c8eace9eee0bef7a55417f574518449847f0943eac8bc67e53cb3fab010f",
+   "size": 35266
+  },
+  {
+   "path": "assets/filmstrip-sea-02.jpg",
+   "sha256": "dcc670d53203856def92243b162e853b0d2712a09101b3fd7435f41301de6751",
+   "size": 37257
+  },
+  {
+   "path": "assets/filmstrip-sea-03.jpg",
+   "sha256": "ea4dfe03ea7c217c640d67f0ad5ec9487a2c337f9c86f7508594793fc199277e",
+   "size": 38434
+  },
+  {
+   "path": "assets/filmstrip-sea-04.jpg",
+   "sha256": "4673abc8e98bf19d90bad3cbe9da3a7f646b5622f1536d78b678f4a9736dcdb8",
+   "size": 37599
+  },
+  {
+   "path": "assets/filmstrip-sea-05.jpg",
+   "sha256": "cc0d59a2145012ccd77d66f76f8e0dc05143ed5282023ab834d207c2b82e7592",
+   "size": 31469
+  },
+  {
+   "path": "assets/filmstrip-sea-06.jpg",
+   "sha256": "384778cec0d972d648ee7cec68c09db1b2c9f23b08a145280df9e695e52d34c6",
+   "size": 34601
+  },
+  {
+   "path": "assets/filmstrip-sea-07.jpg",
+   "sha256": "14c38799fd1258fa234f76cc8f1eabc842599603f1642bfcc9724dec02dc6c23",
+   "size": 33956
+  },
+  {
+   "path": "assets/filmstrip-sea-08.jpg",
+   "sha256": "af24db5fa2da8260a49ae58d57c03b37ece0e7aaacbc2901e2433aa09bde1ea7",
+   "size": 40545
+  },
+  {
+   "path": "assets/filmstrip-sea-09.jpg",
+   "sha256": "ff39a7c57077d82902484b39b0bd4d55b86114c53e28e708fc110450fca973e0",
+   "size": 27069
+  },
+  {
+   "path": "assets/filmstrip-sea-10.jpg",
+   "sha256": "f08d7f4b4477f8d46693f87d60bcd4de2a383d05b48d2c0dca630134aabdb1eb",
+   "size": 34528
+  },
+  {
+   "path": "assets/filmstrip-sea-11.jpg",
+   "sha256": "7f1f6c7cb0f3dad1255ba368f5aadf44cc29de1cf2deb43e666e0909dac169cc",
+   "size": 29610
+  },
+  {
+   "path": "assets/filmstrip-sea-12.jpg",
+   "sha256": "d806afb131ab4bf4b60bd119dbfff457180d56bf988776e5d94ca8b592b429cf",
+   "size": 39443
+  },
+  {
+   "path": "assets/filmstrip-sea-13.jpg",
+   "sha256": "c6ef7104c813e658e9f5695c73fbb8d1aa7e31e5cb7e2d4ac18f579d5bf97bb5",
+   "size": 68257
+  },
+  {
+   "path": "assets/filmstrip-sea-14.jpg",
+   "sha256": "99cf584f4c8907cebc704d95f469afc672b8bfcc1a6c559b3b9ca7decf29f4bf",
+   "size": 38906
+  },
+  {
    "path": "assets/first-voice-20260502.mp4",
    "sha256": "10f964d5ea8f1b616a674c3f9833335fbfa05a5dce6698e1b5c35c9c3db830bc",
    "size": 7253763
