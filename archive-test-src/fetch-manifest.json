@@ -718,8 +718,8 @@
   },
   {
    "path": "assets/evt-20260112-y-universe-awards.jpg",
-   "sha256": "c2589f78e707ee4d1a63238493c87c8ea3e08811ef8f915d5afa9bdff901391a",
-   "size": 87399
+   "sha256": "8614032974f03188413db56b0e65c3568ef832c283bd074cc48e24a97b6013b9",
+   "size": 122054
   },
   {
    "path": "assets/evt-20260123-gmmtv-merch-fansign.jpg",
@@ -728,18 +728,18 @@
   },
   {
    "path": "assets/evt-20260124-friendlyme-riverlight.jpg",
-   "sha256": "7e7b0a357699d5723a8d08e409c4d66ab34e67768d9f8bd81ee716b11ce8353a",
-   "size": 125353
+   "sha256": "6a9d1c0ba0a96852d12707d1a309ae154feb8fa4c4eee16cd4d49ed3348accc7",
+   "size": 120443
   },
   {
    "path": "assets/evt-20260128-nuformula-grand-opening.jpg",
-   "sha256": "2538ec41594ad45604919baa36993b62ebf88de6584bea40c3a82222cbf52694",
-   "size": 203516
+   "sha256": "3b4dd0bffff7f6b36ee1c4d9131d28c708b833a99d8f8ea9f9922070fd4164ef",
+   "size": 190770
   },
   {
    "path": "assets/evt-20260131-gmmtv-musicon.jpg",
-   "sha256": "ffb2ac1162cab69c9b7d5330fab972d1c409353a05f42fe46521b9e065d91d6e",
-   "size": 292381
+   "sha256": "c415290891e8bbfffa39a67bd38162f5608dc06180901e77d1053cf33825b16c",
+   "size": 254630
   },
   {
    "path": "assets/evt-20260202-loreal-paris-live.jpg",
@@ -778,8 +778,8 @@
   },
   {
    "path": "assets/evt-20260216-joy-luck-love.jpg",
-   "sha256": "3d87c95d9d77dc83c4b988724a04182d3f1957e7e6e60d3d416b0675e60c1c55",
-   "size": 256530
+   "sha256": "f14e8ed0f641c524660015c625b9208c449934c7a3b4d03b104ae309812dbee7",
+   "size": 76649
   },
   {
    "path": "assets/evt-20260222-estee-lauder-sea.jpg",
@@ -790,6 +790,11 @@
    "path": "assets/evt-20260227-gohair-double-shine.jpg",
    "sha256": "460b134687ba7b3f30683d6fff6ee4f230b79593ff1a0c5035a25bd3bf5094a9",
    "size": 206954
+  },
+  {
+   "path": "assets/evt-20260227-loreal-glycolic-universe.jpg",
+   "sha256": "6d6eaa1de7d9074ce6cae4008e19bd15f1de867c6fb86c34f2da08b0b79bd20c",
+   "size": 115360
   },
   {
    "path": "assets/evt-20260304-srichand-glowolution.jpg",
@@ -823,13 +828,13 @@
   },
   {
    "path": "assets/evt-20260315-the-mall-summer.jpg",
-   "sha256": "c65b3a54748667a4ef6dd785214cd8847c6e97e220b0e277e8305624da582108",
-   "size": 196987
+   "sha256": "4f0691cd0e895535669d5093a9ac07b9925db3f38bf51b9516cf09b56aaadb77",
+   "size": 146735
   },
   {
    "path": "assets/evt-20260317-centralworld-summer-club.jpg",
-   "sha256": "8a2223e95ee265c3dd5adceac56920d278c69bcc4e4b0bb8a943f711317a38d0",
-   "size": 162284
+   "sha256": "c84ad2316f836a4e746124c4a22d208636911ccbcb8f4bf92a3288f4f48a5fa4",
+   "size": 117574
   },
   {
    "path": "assets/evt-20260321-the-mall-summer-cation-parade.jpg",
@@ -838,8 +843,8 @@
   },
   {
    "path": "assets/evt-20260322-trend-to-rangthong-ep1.jpg",
-   "sha256": "ec89481a32bad50f870372fee843678e38644494242e36d3770698b32d7ba11c",
-   "size": 251260
+   "sha256": "8a58966fea7be9023dc118ba2ca2e3f52078d7f08e9d380b125cf9c7dbddb882",
+   "size": 168901
   },
   {
    "path": "assets/evt-20260325-arm-share-ep200.jpg",
@@ -850,6 +855,11 @@
    "path": "assets/evt-20260326-gmmtv-fanival-funday.jpg",
    "sha256": "40240deb7eed09eee6bb9fcd72246486e631edaebbd3f3d7f3dfa5d8efa741f1",
    "size": 237920
+  },
+  {
+   "path": "assets/evt-20260326-gmmtv-fanival-funday1.jpg",
+   "sha256": "90a12ebd9bd5ac3c65ba019c7b0dd79c7a55d277d37ba8e8ae1d1793de9eb012",
+   "size": 264360
   },
   {
    "path": "assets/evt-20260328-the-mall-summer-korat.jpg",
@@ -867,14 +877,19 @@
    "size": 158918
   },
   {
+   "path": "assets/evt-20260404-art-of-beauty-allergan.jpg",
+   "sha256": "884830ae2a5853aee59b27683c2d660a2f961ea84e124173ebacfb4f222d2e0b",
+   "size": 97541
+  },
+  {
    "path": "assets/evt-20260404-funtopia.jpg",
    "sha256": "0d88de1d6aff52dd7a082e34edbbb60e952ad0dbec01999c576d5c4951a3b8ec",
    "size": 202835
   },
   {
    "path": "assets/evt-20260405-fanival.jpg",
-   "sha256": "32b2e403b43e6c1025833b20060019e838c774927a3daf365fa9326c624a05c8",
-   "size": 242003
+   "sha256": "488f543b4839c28a476c5c2b436e746985ac7a871f99f5e0560d1e903e984e9a",
+   "size": 150046
   },
   {
    "path": "assets/evt-20260409-king-power.jpg",
@@ -897,14 +912,24 @@
    "size": 255235
   },
   {
+   "path": "assets/evt-20260427-loreal-glycolic-bright.jpg",
+   "sha256": "1466879c8bd81fa79651cb528f44bd71bbc926952c2b2805a6b23437a104a3ce",
+   "size": 187367
+  },
+  {
+   "path": "assets/evt-20260501-sf-coke.jpg",
+   "sha256": "6069e1f4c7e711dc69344250bf6200f55bbdbb3a531625cdb5b720bcfecaf432",
+   "size": 121550
+  },
+  {
    "path": "assets/evt-20260501-sfxcoke-prada2.jpg",
    "sha256": "05a227379c2f57e428fa367dae9f5dd234956adf8db8e60efdbe6371e2fbad12",
    "size": 255507
   },
   {
    "path": "assets/evt-20260505-laroche-bright.jpg",
-   "sha256": "2c76a6e92c6c64ffc8239b329f1316f4a709d1df35bdacfac23c19ed8c0926f1",
-   "size": 206323
+   "sha256": "a9f1709e631ccbbbd3b9f534574e087af37ed01635d626b3ad8da9d9a4312854",
+   "size": 133000
   },
   {
    "path": "assets/evt-20260506-arm-share-ep203.jpg",
@@ -913,8 +938,8 @@
   },
   {
    "path": "assets/evt-20260506-tgdo-press.jpg",
-   "sha256": "e6d0e37d642dfce4d475e331cf5d8ffabcfb7ee51778c4a1104f40661193396a",
-   "size": 151259
+   "sha256": "8a81542b845dfcaf577dcdc0855896a6cbb3e1bac118d25ebcaffdaf3aba5525",
+   "size": 67377
   },
   {
    "path": "assets/evt-20260507-friendlyme-live.jpg",
@@ -923,13 +948,13 @@
   },
   {
    "path": "assets/evt-20260510-fineline.jpg",
-   "sha256": "248cb02882859d9f5b0a8107688a69bb2841b890015ae51f04f37621cfb3b9ee",
-   "size": 179351
+   "sha256": "09f1e5291851600ddd8feb337fe64ce0e5c0eacaef6c5b92662d72bd240835e8",
+   "size": 78401
   },
   {
    "path": "assets/evt-20260527-beautrium-nuformula.jpg",
-   "sha256": "42823b1839b23e982f8f7e12e2fce6775dae0a69100c172e8f87c2a081b4d127",
-   "size": 195579
+   "sha256": "cf20ff8abab2457047e853f1a8f6d0a7e1253d33f12397aeaef20ae583bdcc7c",
+   "size": 58474
   },
   {
    "path": "assets/evt-20260528-kissme-heroine-make.jpg",
@@ -948,8 +973,8 @@
   },
   {
    "path": "assets/evt-20260601-shopee-live.jpg",
-   "sha256": "3517a70487abd7e4798b7c6d00fb1a466c86548cc98a6d8987f435c8eef4c509",
-   "size": 72826
+   "sha256": "717a2454dd51eaebcafd6b0e3ff42a9fb680557f9b4691d8e35739068721412d",
+   "size": 278824
   },
   {
    "path": "assets/evt-20260606-city-of-pets-fun-fair.jpg",
@@ -958,8 +983,8 @@
   },
   {
    "path": "assets/evt-20260606-friendly-me-black-carpet.jpg",
-   "sha256": "298992c4126af36bb9afb78d26809d06cb21fd5156c2776ace17438b4a1944a1",
-   "size": 151281
+   "sha256": "7b0376b5fbf1048f2d5cf1fae5c17995b110b8f638d1723ca6432a147e351fc2",
+   "size": 142733
   },
   {
    "path": "assets/evt-20260611-meiji-bulgaria.jpg",
@@ -970,6 +995,11 @@
    "path": "assets/evt-20260611-secret-of-joseon.jpg",
    "sha256": "d7908c8241a9dbb3eb137705f5bf9cebdd1c68c631e2f8a712ff0968b4d0ee55",
    "size": 47905
+  },
+  {
+   "path": "assets/evt-20260613-honda-happy-paw.jpg",
+   "sha256": "6894396979db2adb27147ba58b562447864b3f4ea1656d1da2e7b8c883e11b25",
+   "size": 212147
   },
   {
    "path": "assets/evt-20260613-honda.jpg",
@@ -983,8 +1013,8 @@
   },
   {
    "path": "assets/evt-20260616-gmmtv-outing.jpg",
-   "sha256": "691d0ff77a99a3de5f936cb01d02a51fada27895d39445e276e22a49ae29bb32",
-   "size": 198604
+   "sha256": "7d8e67e6bbfd9897dea768d2df687d355e81dbb35e030707bda0151638a587bf",
+   "size": 173099
   },
   {
    "path": "assets/evt-20260618-chang.jpg",
@@ -1043,8 +1073,13 @@
   },
   {
    "path": "assets/evt-20260709-tcex.jpg",
-   "sha256": "49350d8c124cf88f431bf73317de9719df87f584829a3dc4199f0aa1a9dd9803",
-   "size": 148729
+   "sha256": "d78810cc682750627211aab7f0c36fcf7d6533544dff2aafa68e2bc192422377",
+   "size": 172292
+  },
+  {
+   "path": "assets/evt-20260711-nu-formula.jpg",
+   "sha256": "d42a5f709e590a2a8668b7243c15eb56272d217608c8cd6126e728e87d7add90",
+   "size": 68743
   },
   {
    "path": "assets/evt-20260711-nuformula-jimmys-secret.jpg",
@@ -1053,8 +1088,8 @@
   },
   {
    "path": "assets/evt-20260711-tcex.jpg",
-   "sha256": "5e65ee876833a94a846f4fc76d2c06ed0c7721b5159c67b56317774437e50e99",
-   "size": 146919
+   "sha256": "41f920f55225616fc2a2681f59d7ef0913bfef477fafbfbc9c52a9ff2a3d1025",
+   "size": 152350
   },
   {
    "path": "assets/evt-20260712-fraud-fighters-next-gen-ep4.jpg",
@@ -1083,8 +1118,8 @@
   },
   {
    "path": "assets/evt-20260725-nescafe-blend-brew.jpg",
-   "sha256": "84488d1db7e5099023cf78085f135f71c6fe4c92e5c46598d7f2efcdb9b8dc50",
-   "size": 186465
+   "sha256": "1d0806578f14df9ef1edd38c919ab3c7259bec5513eb4971560955e9d974e893",
+   "size": 268135
   },
   {
    "path": "assets/evt-20260730-stay-awake-ep3.jpg",
@@ -1098,8 +1133,13 @@
   },
   {
    "path": "assets/evt-20260815-character-fest.jpg",
-   "sha256": "14bc237871a2652a30477b2e130d678ae89e9d79e97fa804bda24ca2d49a2664",
-   "size": 100907
+   "sha256": "09e0229cfe2ae796213234074f82807db2fa04b49e375dccc26fe1837de49ffa",
+   "size": 63241
+  },
+  {
+   "path": "assets/evt-20260815-mami-sea.jpg",
+   "sha256": "4595b4b933cd8fb6e6313bd3fbbaba24f6e281f85bd90a8cd768fb8f10a91b76",
+   "size": 209527
   },
   {
    "path": "assets/evt-20260817-character-fest.jpg",
@@ -1108,8 +1148,8 @@
   },
   {
    "path": "assets/evt-20260820-lifestyle-asia-50-icons.jpg",
-   "sha256": "5c45a635ac44b0485dc24c6ba4f67c63b5aab251ac44cdc56b4d0b0de2591653",
-   "size": 103920
+   "sha256": "cfaa0cc70fc0eec5cabe4d4da29b851bacd7540f00066045c3064c62059d7a65",
+   "size": 59293
   },
   {
    "path": "assets/evt-20260824-gemm-house-open-house.jpg",
@@ -1127,14 +1167,24 @@
    "size": 298318
   },
   {
+   "path": "assets/evt-20260901-blackmores-fizzzers.jpg",
+   "sha256": "b72f856f7f7d44ee206f48ef97a09c5c73602241d64360f5bffdebb2acfb0a74",
+   "size": 125845
+  },
+  {
    "path": "assets/evt-20260901-garnier-witty-academy-s2-ep2.jpg",
    "sha256": "70a4d862e1527229cf234db0d0de4c58b370e4dfb07260bd3f1bf07baf3d22ca",
    "size": 263560
   },
   {
    "path": "assets/evt-20260904-praew-awards.jpg",
-   "sha256": "fb292807f3d806a5837263c3ab4bbd1d437914e262e9b4b84d90b73145d7a07d",
-   "size": 135005
+   "sha256": "553581d26c7184867fc437cd83379bf470dc7cc00afe92a6a2acdb4a210daa8d",
+   "size": 217623
+  },
+  {
+   "path": "assets/evt-20260906-nekko-pick-a-cat-card.jpg",
+   "sha256": "ce4d6424b43897f113751a20fc6bef2e85aca984423989ec330b311189b8ef7a",
+   "size": 133827
   },
   {
    "path": "assets/evt-20260906-nekko.jpg",
@@ -1167,14 +1217,44 @@
    "size": 182936
   },
   {
+   "path": "assets/evt-20261004-saveyou-novel.jpg",
+   "sha256": "fa5fcddc4b56e311508fbec270c7ee8addbede1d29bc34a74ee96fe15a20fadc",
+   "size": 207168
+  },
+  {
+   "path": "assets/evt-20261006-fanival-happy-family.jpg",
+   "sha256": "8a289c9021b32a62b63cd4b4a7bf0c1a3cc4e2d424c92b42b591f470c284d823",
+   "size": 165111
+  },
+  {
    "path": "assets/evt-20261009-vistra-sea.jpg",
-   "sha256": "5d81502945fd32aa5146150138c29c25788dbc8d55cf089059958e19126c8c4c",
-   "size": 235012
+   "sha256": "9030c260f49265359c867618dd12c218d0d6d4fc3c3b56cb14861a4116dccdb1",
+   "size": 116460
+  },
+  {
+   "path": "assets/evt-20261010-polident-sea.jpg",
+   "sha256": "746efa8b03a829648ba04c8cda42789929b2d0ecc15db172f18492d2166196be",
+   "size": 185070
+  },
+  {
+   "path": "assets/evt-20261013-fanival-happy-family.jpg",
+   "sha256": "5245409a469ac1a35b71e6318d085bd1e01c2046a102eba81c2f99f5a702cae3",
+   "size": 129787
   },
   {
    "path": "assets/evt-20261016-cibio2-jimmy-presenter.jpg",
    "sha256": "ebd3a33ee4e69621d7cc869e77c847ab8dffa91a3e2ab037173ac923990961f6",
    "size": 145372
+  },
+  {
+   "path": "assets/evt-20261016-cibio2-jimmy.jpg",
+   "sha256": "845676fa31038a61d097ced2d880eaee67ed6ee1e61383cc9fdc47a1155ebdc6",
+   "size": 82774
+  },
+  {
+   "path": "assets/evt-20261018-infinity-sea.jpg",
+   "sha256": "201feb8a035812cff944e77daa9bbfecc2953e3966c4d25f0d03c60371ad6a91",
+   "size": 44951
   },
   {
    "path": "assets/evt-20261020-howe-awards.jpg",
@@ -1202,14 +1282,29 @@
    "size": 189233
   },
   {
+   "path": "assets/evt-20261112-house-of-tea.jpg",
+   "sha256": "9ca5dc7898eb6c80bceca4ada1e68daa455515aa6dbd9e9fef860b6a0589eae6",
+   "size": 238193
+  },
+  {
    "path": "assets/evt-20261115-dnee-jimmysea-avocean.jpg",
    "sha256": "176103fc3e6377c14a54603d659840f17926542c322576167dfe707051ca4c48",
    "size": 126102
   },
   {
+   "path": "assets/evt-20261115-dnee.jpg",
+   "sha256": "8cac7b12e12dd4cead5d4846535d17c2a3264f3cdd8d5708510bf3a7185b18a6",
+   "size": 231099
+  },
+  {
    "path": "assets/evt-20261118-adman-awards.jpg",
    "sha256": "78aa839ccf0eb284640d0a4136ca563b145aed423f2b290ced3dc35784fd3f7e",
    "size": 54753
+  },
+  {
+   "path": "assets/evt-20261119-nu-formula.jpg",
+   "sha256": "181b4cd00593c1846a1f642ff25aa105fa2a1d6a7aae457fc1105213157aa4f6",
+   "size": 84876
   },
   {
    "path": "assets/evt-20261120-maybelline.jpg",
@@ -1237,19 +1332,44 @@
    "size": 176821
   },
   {
+   "path": "assets/evt-20261127-toshiba.jpg",
+   "sha256": "d95aedd5e7aef7065220c9ca440b2fe50bdf8dd645f3ccb38782b627d475f9c1",
+   "size": 83086
+  },
+  {
    "path": "assets/evt-20261128-starlympic.jpg",
-   "sha256": "fce3041ffaefbbbc659e9396465bc21a2e7bdb0b9eab761aa56b6da57a459ccb",
-   "size": 197001
+   "sha256": "ef67db448061273a66ad37a128e0914b25610e3d6291de2a706cafc0a3592946",
+   "size": 256881
   },
   {
    "path": "assets/evt-20261202-avocean-babii-dance.jpg",
-   "sha256": "e867876f4392e45d1960048b6dd00db6ea6415c12c291218b2e6284930da23fa",
-   "size": 201778
+   "sha256": "5f9081699cdde75ac2a2355bd873b2890265f4dd67f3ea9ec815fdd174a02add",
+   "size": 183223
+  },
+  {
+   "path": "assets/evt-20261202-dna-newyear.jpg",
+   "sha256": "4c464a96b3a7f872a7a7647c79dac32803e92c13bc7477d2d838543b8bac9af7",
+   "size": 196142
   },
   {
    "path": "assets/evt-20261204-nescafe.jpg",
    "sha256": "a1bc15ff96c1e675ae9d9f180e859f79cdc454a765ecff7679ffb0bf33ed6af5",
    "size": 50900
+  },
+  {
+   "path": "assets/evt-20261205-nu-formula.jpg",
+   "sha256": "ddcb80ef32e643afbc8451b85456d45bda90d30cbde580c5dd5c412df1902057",
+   "size": 148217
+  },
+  {
+   "path": "assets/evt-20261206-mediheal.jpg",
+   "sha256": "c98b43458df80357025941409d5c2f5126f8721daee4fd1b010a3bd5e26c9757",
+   "size": 133712
+  },
+  {
+   "path": "assets/evt-20261207-the-mall-pop-cuties.jpg",
+   "sha256": "da345bf198a623d59723fb90af753067239b6b585ab8a18f6e96a0a2e01887a3",
+   "size": 263757
   },
   {
    "path": "assets/evt-20261209-sealife.jpg",
@@ -1258,8 +1378,8 @@
   },
   {
    "path": "assets/evt-20261211-gmmtv-popup-osaka.jpg",
-   "sha256": "cd3b8e5754e6c2b639e3bfa40aa0c3e2a2ceff82158538ccbe57a3c8b5bea583",
-   "size": 263665
+   "sha256": "da870e659aa79fee2917342f9ac19c32ebeaa25df138ed3bb13b3a2c6fbc415f",
+   "size": 219017
   },
   {
    "path": "assets/evt-20261212-rinku.jpg",
