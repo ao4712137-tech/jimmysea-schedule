@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
+    <!-- 字体尽早发现+连接；display=optional：字体没赶上首帧就整页用度量对齐的本地回退，不再加载后换字体跳动；缓存命中时直接用 Noto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=optional" rel="stylesheet" />
     <title>JSA宇宙 · JimmySea × Avocean 2026</title>
     <script>
     /* 主题：访客手动选择优先（存 localStorage），没选过则跟随系统深浅（浅色->纯白，深色->深色） */
@@ -97,10 +101,19 @@
       document.addEventListener("DOMContentLoaded", function(){ scan(document.body); });
     })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
     <style>
+      /* 本地回退字体度量对齐 Noto SC（typo ascent 880 / descent -120 / lineGap 0，upm 1000）：
+         Noto 未就绪时先用 PingFang/雅黑/宋体顶上，行高与基线不跳；中文全角字宽一致，size-adjust 保持 100% */
+      @font-face {
+        font-family: "Noto Sans SC Fallback";
+        src: local("PingFang SC"), local("Microsoft YaHei"), local("Noto Sans CJK SC"), local("Source Han Sans SC");
+        ascent-override: 88%; descent-override: 12%; line-gap-override: 0%; size-adjust: 100%;
+      }
+      @font-face {
+        font-family: "Noto Serif SC Fallback";
+        src: local("Songti SC"), local("STSong"), local("SimSun"), local("Noto Serif CJK SC"), local("Source Han Serif SC");
+        ascent-override: 88%; descent-override: 12%; line-gap-override: 0%; size-adjust: 100%;
+      }
       /* ---------- 主题系统：奶油 / 纯白 / 深色 / 粉梦（访客可切换，默认跟随系统） ----------
          成员三色为鲜活足色（紫/蓝/绿，饱和度回调，文字对比度 ≥4.5:1），底色保持各主题原样。 */
       :root { --nav-h: 52px; }
@@ -254,10 +267,11 @@
       .stat-grid { display: grid; grid-template-columns: .82fr .98fr 1.14fr 1.14fr 1.3fr; gap: 12px; }
       .stat {
         background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
-        padding: 18px 14px 14px;
+        overflow: hidden; display: flex; flex-direction: column; min-width: 0;
       }
-      .stat .num { font-family: "Times New Roman", Times, "Noto Serif SC", serif; font-size: 46px; font-weight: 900; line-height: 1; }
-      .stat .who { font-weight: 700; margin-top: 8px; }
+      .stat .body { padding: 12px 14px 14px; }
+      .stat .num { font-family: "Times New Roman", Times, "Noto Serif SC", serif; font-size: 44px; font-weight: 900; line-height: 1; }
+      .stat .who { font-weight: 700; margin-top: 7px; white-space: nowrap; }
       .stat .detail { color: var(--ink-2); font-size: 13.5px; margin-top: 4px; }
       .stat .who img { width: 20px; height: 20px; vertical-align: -4px; }
       .stat.trio .num { color: var(--avo); }
@@ -1224,8 +1238,10 @@
         .topnav-inner { padding: 0 12px; gap: 2px; }
         .topnav .brand { font-size: 17px; padding-right: 8px; }
         .topnav a.navlink { font-size: 15px; padding: 0 9px; }
-        .stat-grid { grid-template-columns: repeat(2, 1fr); }
+        .stat-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
         .stat.avo { grid-column: span 2; }
+        .stat .body { padding: 10px 12px 12px; }
+        .stat .num { font-size: 38px; }
         .profile-grid { grid-template-columns: 1fr; }
         .ck-facts { grid-template-columns: 1fr; }
         .uno-grid, .uno-grid.hl-6 { grid-template-columns: repeat(2, 1fr); }
@@ -1956,9 +1972,9 @@
          标题思源宋体 / 正文思源黑体 / 数字日期编号等宽
          ============================================================ */
       :root {
-        --font-serif: "Times New Roman", Times, "Noto Serif SC", "Songti SC", "STSong", serif;
-        --font-sans: "Times New Roman", Times, "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-        --font-mono: "Times New Roman", Times, "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", serif;
+        --font-serif: "Times New Roman", Times, "Noto Serif SC", "Noto Serif SC Fallback", "Songti SC", "STSong", serif;
+        --font-sans: "Times New Roman", Times, "Noto Sans SC", "Noto Sans SC Fallback", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        --font-mono: "Times New Roman", Times, "Noto Sans SC", "Noto Sans SC Fallback", -apple-system, "PingFang SC", "Microsoft YaHei", serif;
       }
       body { font-family: var(--font-sans); font-weight: 400; }
       h1, h2, h3, h4, .serif, .ph-title, .profile-name h4, .spk-title,
@@ -2176,6 +2192,151 @@
         .role-avatar { width: 68px; height: 68px; }
         .role-card { gap: 13px; }
       }
+
+      /* ---------- 2026 全年总览：五张横向滑动大图卡（各一张底图） ---------- */
+      .overview-mag {
+        position: relative; overflow: hidden;
+        border-radius: 18px; margin-bottom: 10px;
+        background: var(--surface); border: 1px solid var(--line);
+      }
+      .overview-mag .sec-head {
+        margin: 0; padding: clamp(20px, 3.5vw, 30px) clamp(20px, 4vw, 40px) 14px;
+        border-bottom: 2px solid var(--ink); align-items: baseline;
+      }
+      .overview-mag .sec-head h2 { font-size: clamp(32px, 4.5vw, 42px); line-height: 1.1; }
+      .ov-swipe-hint { margin-left: auto; font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+      .ov-stage { position: relative; }
+      .overview-mag .stat-grid {
+        display: flex; gap: 0; margin: 0;
+        overflow-x: auto; overflow-y: hidden;
+        scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+        scrollbar-width: none; -webkit-overflow-scrolling: touch;
+        cursor: grab;
+      }
+      .overview-mag .stat-grid::-webkit-scrollbar { display: none; }
+      .overview-mag .stat-grid.dragging { cursor: grabbing; scroll-snap-type: none; }
+      .overview-mag .stat {
+        --slide-img: none; --slide-pos: 50% 30%; --slide-accent: #fff;
+        position: relative; isolation: isolate; overflow: hidden;
+        flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always;
+        height: clamp(340px, 44vw, 460px);
+        background: #17141f; border: 0; border-radius: 0; padding: 0;
+        display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
+      }
+      .overview-mag .stat::before {
+        content: ""; position: absolute; inset: 0; z-index: -2;
+        background: var(--slide-img) var(--slide-pos) / cover no-repeat;
+      }
+      .overview-mag .stat::after {
+        content: ""; position: absolute; inset: 0; z-index: -1;
+        background: linear-gradient(180deg,
+          rgb(12 10 18 / .08) 0%, rgb(12 10 18 / 0) 34%,
+          rgb(12 10 18 / .55) 68%, rgb(12 10 18 / .88) 100%);
+      }
+      .overview-mag .stat.duo  { --slide-img: url("assets/mile-2026-06-21-singapore-dreamscape.jpg"); --slide-pos: 50% 26%; --slide-accent: #d9c8ff; }
+      .overview-mag .stat.trio { --slide-img: url("assets/mile-2026-10-28-mexicocity-fanmeeting.jpg"); --slide-pos: 50% 40%; --slide-accent: #a7dcb5; }
+      .overview-mag .stat.jim  { --slide-img: url("assets/profile-jimmy.jpg"); --slide-pos: 50% 16%; --slide-accent: #cdbcf5; }
+      .overview-mag .stat.seap { --slide-img: url("assets/profile-sea.jpg"); --slide-pos: 50% 14%; --slide-accent: #a9cdf2; }
+      .overview-mag .stat.avo  { --slide-img: url("assets/profile-avocean.jpg"); --slide-pos: 50% 20%; --slide-accent: #a7dcb5; }
+      .overview-mag .stat .body {
+        padding: 0 clamp(20px, 4vw, 40px) clamp(40px, 5vw, 52px);
+        color: #fff; max-width: 640px;
+      }
+      .overview-mag .stat .num {
+        font-size: clamp(76px, 10vw, 118px); line-height: .95; letter-spacing: -.02em;
+        color: var(--slide-accent); text-shadow: 0 2px 18px rgb(0 0 0 / .35);
+      }
+      .overview-mag .stat .who {
+        font-size: clamp(19px, 2.4vw, 23px); font-weight: 700; margin-top: 10px;
+        white-space: normal; color: #fff; text-shadow: 0 1px 10px rgb(0 0 0 / .45);
+      }
+      .overview-mag .stat .detail {
+        font-size: 14.5px; line-height: 1.6; margin-top: 5px;
+        color: rgb(255 255 255 / .88); text-shadow: 0 1px 8px rgb(0 0 0 / .5);
+      }
+      .ov-dots {
+        position: absolute; right: clamp(16px, 3vw, 28px); bottom: 16px; z-index: 2;
+        display: flex; align-items: center; gap: 7px;
+      }
+      .ov-dots button {
+        width: 26px; height: 26px; min-height: 26px; padding: 0; border: 0; background: none;
+        cursor: pointer; display: grid; place-items: center;
+      }
+      .ov-dots button::before {
+        content: ""; width: 8px; height: 8px; border-radius: 999px;
+        background: rgb(255 255 255 / .45); transition: width .25s ease, background .25s ease;
+      }
+      .ov-dots button.on::before { width: 22px; background: #fff; }
+      .ov-count {
+        position: absolute; right: clamp(16px, 3vw, 28px); top: 14px; z-index: 2;
+        font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: #fff;
+        background: rgb(12 10 18 / .45); border-radius: 999px; padding: 3px 11px;
+        font-variant-numeric: tabular-nums; pointer-events: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ov-dots button::before { transition: none; }
+      }
+      @media (max-width: 720px) {
+        .overview-mag { border-radius: 14px; }
+        .overview-mag .sec-head { padding: 20px 18px 12px; }
+        .overview-mag .stat { height: min(104vw, 430px); }
+        .overview-mag .stat.duo { --slide-pos: 50% 22%; }
+        .overview-mag .stat.trio { --slide-pos: 50% 34%; }
+        .overview-mag .stat.jim { --slide-pos: 50% 10%; }
+        .overview-mag .stat.seap { --slide-pos: 50% 8%; }
+        .overview-mag .stat.avo { --slide-pos: 50% 14%; }
+        .overview-mag .stat .body { padding: 0 18px 46px; }
+        .overview-mag .stat .num { font-size: 82px; }
+        .overview-mag .stat .who { font-size: 19px; margin-top: 8px; }
+        .ov-count { top: 12px; right: 14px; }
+        .ov-dots { right: 10px; bottom: 10px; }
+      }
+
+      /* ---------- 行程列表：里程碑式横向卡（左图右文），每月一排横向滑动 ---------- */
+      .month-entries {
+        display: flex; gap: 12px; padding: 14px 2px 10px;
+        overflow-x: auto; overflow-y: hidden;
+        scroll-snap-type: x proximity; scroll-padding-left: 2px;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none; -webkit-overflow-scrolling: touch;
+        cursor: grab;
+      }
+      .month-entries::-webkit-scrollbar { display: none; }
+      .month-entries.dragging { cursor: grabbing; scroll-snap-type: none; }
+      .month-entries[hidden] { display: none; }
+      .month-toggle .m-swipe { margin-left: auto; font-size: 12.5px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+      .month-toggle .m-swipe + .m-chev { margin-left: 2px; }
+      .entry-card {
+        --mc: var(--violet); --mc-soft: var(--violet-soft);
+        display: grid; grid-template-columns: 200px 1fr; min-height: 164px; min-width: 0;
+        flex: 0 0 min(540px, 88%);
+        scroll-snap-align: start;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+      }
+      .entry-card.jim { --mc: var(--jim); --mc-soft: var(--jim-soft); }
+      .entry-card.seap { --mc: var(--sea); --mc-soft: var(--sea-soft); }
+      .entry-card.avo, .entry-card.trio { --mc: var(--avo); --mc-soft: var(--avo-soft); }
+      .entry-card.air { --mc: var(--air); --mc-soft: var(--air-soft); }
+      .ec-photo { background: var(--mc-soft); position: relative; min-height: 0; }
+      .ec-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+      .ec-photo.logo img { object-fit: contain; padding: 24px; box-sizing: border-box; }
+      .ec-body { padding: 13px 15px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+      .ec-date {
+        font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; color: var(--mc);
+        font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 7px;
+      }
+      .ec-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--mc); }
+      .ec-title { font-family: var(--font-serif); font-weight: 700; font-size: 17.5px; line-height: 1.35; margin: 0; }
+      .ec-detail { color: var(--ink-2); font-size: 13.5px; line-height: 1.55; margin: 0; }
+      .ec-tags { margin-top: auto; padding-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+      @media (max-width: 720px) {
+        .month-entries { gap: 10px; padding-top: 12px; }
+        .entry-card { grid-template-columns: 128px 1fr; min-height: 150px; flex-basis: 88%; }
+        .ec-photo.logo img { padding: 16px; }
+        .ec-body { padding: 11px 13px 11px; }
+        .ec-title { font-size: 16px; }
+        .ec-detail { font-size: 13px; }
+      }
     </style>
   </head>
   <body>
@@ -2248,12 +2409,19 @@
         </nav>
       <!-- ============ 总览 ============ -->
       <section class="hero" id="overview">
-        <div class="sec-head">
-          <h2>2026 全年总览</h2>
-          <span class="sec-sub">schedule · 2026</span>
-        </div>
+        <div class="overview-mag">
+          <div class="sec-head">
+            <h2>2026 全年总览</h2>
+            <span class="sec-sub">schedule · 2026</span>
+            <span class="ov-swipe-hint" aria-hidden="true">左右滑动 ›</span>
+          </div>
 
-        <div class="stat-grid" id="statGrid"></div>
+          <div class="ov-stage">
+            <div class="stat-grid" id="statGrid" tabindex="0" role="region" aria-label="2026 全年总览数字，左右滑动切换"></div>
+            <span class="ov-count" id="ovCount" aria-hidden="true">1 / 5</span>
+            <div class="ov-dots" id="ovDots" role="group" aria-label="总览切换"></div>
+          </div>
+        </div>
 
         <div class="profile-head">
           <h3>成员介绍</h3>
@@ -3907,6 +4075,38 @@
       });
     }
 
+    /* 横向滑动轨道：鼠标拖拽滚动（触摸/触控板走原生滚动），拖动后抑制误触点击 */
+    function dragScroll(track){
+      if (!track || track.dataset.dragBound) return;
+      track.dataset.dragBound = "1";
+      var down = false, moved = false, startX = 0, startLeft = 0;
+      track.addEventListener("pointerdown", function(ev){
+        if (ev.pointerType !== "mouse" || ev.button !== 0) return;
+        down = true; moved = false; startX = ev.clientX; startLeft = track.scrollLeft;
+      });
+      track.addEventListener("pointermove", function(ev){
+        if (!down) return;
+        var dx = ev.clientX - startX;
+        if (!moved && Math.abs(dx) > 4){
+          moved = true;
+          track.classList.add("dragging");
+          try { track.setPointerCapture(ev.pointerId); } catch (e) {}
+        }
+        if (moved) track.scrollLeft = startLeft - dx;
+      });
+      function end(){
+        if (!down) return;
+        down = false;
+        track.classList.remove("dragging");
+      }
+      track.addEventListener("pointerup", end);
+      track.addEventListener("pointercancel", end);
+      track.addEventListener("click", function(ev){
+        if (moved){ ev.preventDefault(); ev.stopPropagation(); moved = false; }
+      }, true);
+      track.addEventListener("dragstart", function(ev){ ev.preventDefault(); });
+    }
+
     /* ================= 总览统计卡（数字从 EVENTS 计算） ================= */
     (function(){
       function cnt(f){ return EVENTS.filter(function(e){ return (!e.y || e.y === 2026) && f(e); }).length; }
@@ -3923,20 +4123,48 @@
       var avoTotal = trio + avoWithPapa + avoSolo;
       var trioIco = '<img src="assets/emoji-avocado.png" alt="" /><img src="assets/emoji-wave.png" alt="" />🐶';
       var cards = [
-        {cls:"duo", num:duoTotal, who:"🤍 合体活动", detail:""},
-        {cls:"trio", num:trio, who:trioIco + " 一家三口", detail:""},
-        {cls:"jim", num:jimTotal, who:"Jimmy 全年总数", detail:"一家三口 " + trio + " · 双人 " + duoOnly + " · 单人 " + jimSingle},
-        {cls:"seap", num:seaTotal, who:"Sea 全年总数", detail:"一家三口 " + trio + " · 双人 " + duoOnly + " · 单人 " + seaSingle},
-        {cls:"avo", num:avoTotal, who:"Avocean 全年总数", detail:"一家三口 " + trio + " · 与 papa 同台 " + avoWithPapa + " · solo " + avoSolo + "（按天计）"}
+        {cls:"duo", num:duoTotal, label:"合体活动", who:"🤍 合体活动", detail:""},
+        {cls:"trio", num:trio, label:"一家三口", who:trioIco + " 一家三口", detail:""},
+        {cls:"jim", num:jimTotal, label:"Jimmy 全年总数", who:"Jimmy 全年总数", detail:"一家三口 " + trio + " · 双人 " + duoOnly + " · 单人 " + jimSingle},
+        {cls:"seap", num:seaTotal, label:"Sea 全年总数", who:"Sea 全年总数", detail:"一家三口 " + trio + " · 双人 " + duoOnly + " · 单人 " + seaSingle},
+        {cls:"avo", num:avoTotal, label:"Avocean 全年总数", who:"Avocean 全年总数", detail:"一家三口 " + trio + " · 与 papa 同台 " + avoWithPapa + " · solo " + avoSolo + "（按天计）"}
       ];
       [["hsDuo", duoTotal], ["hsJim", jimTotal], ["hsSea", seaTotal], ["hsAvo", avoTotal]].forEach(function(p){
         var n = el(p[0]); if (n) n.textContent = p[1];
       });
-      el("statGrid").innerHTML = cards.map(function(c){
-        return '<div class="stat ' + c.cls + '"><div class="num">' + c.num + '</div>' +
+      var track = el("statGrid");
+      track.innerHTML = cards.map(function(c, i){
+        return '<div class="stat ' + c.cls + '" role="group" aria-label="' + (i + 1) + ' / ' + cards.length + '：' +
+          esc(c.label) + ' ' + c.num + (c.detail ? '（' + esc(c.detail) + '）' : '') + '">' +
+          '<div class="body"><div class="num">' + c.num + '</div>' +
           '<div class="who">' + c.who + '</div>' +
-          (c.detail ? '<div class="detail">' + c.detail + '</div>' : '') + '</div>';
+          (c.detail ? '<div class="detail">' + c.detail + '</div>' : '') + '</div></div>';
       }).join("");
+      /* 滑动指示：圆点 + 计数，点圆点跳到对应一张 */
+      var dotsWrap = el("ovDots"), countEl = el("ovCount"), ticking = false;
+      dotsWrap.innerHTML = cards.map(function(c, i){
+        return '<button type="button" data-ov-dot="' + i + '" aria-label="看第 ' + (i + 1) + ' 张：' +
+          esc(c.label) + ' ' + c.num + '"' + (i === 0 ? ' class="on"' : '') + '></button>';
+      }).join("");
+      var dots = Array.prototype.slice.call(dotsWrap.querySelectorAll("button"));
+      function syncDots(){
+        ticking = false;
+        var w = track.clientWidth || 1;
+        var idx = Math.max(0, Math.min(cards.length - 1, Math.round(track.scrollLeft / w)));
+        dots.forEach(function(d, i){ d.classList.toggle("on", i === idx); });
+        if (countEl) countEl.textContent = (idx + 1) + " / " + cards.length;
+      }
+      track.addEventListener("scroll", function(){
+        if (!ticking){ ticking = true; requestAnimationFrame(syncDots); }
+      }, { passive: true });
+      dots.forEach(function(d, i){
+        d.addEventListener("click", function(){
+          var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? "auto" : "smooth" });
+        });
+      });
+      dragScroll(track);
+      syncDots();
     })();
 
     /* ================= 介绍卡生日倒计时 ================= */
@@ -4171,6 +4399,119 @@
           ((parseInt(a.d.split("-")[1], 10) || 0) - (parseInt(b.d.split("-")[1], 10) || 0));
       });
     }
+    /* 行程卡配图：站内已有官方图优先；品牌活动用品牌标志；没有的用成员官方照兜底 */
+    var EVENT_PHOTO = [
+      [/毕业典礼/, "assets/mile-2026-01-18-jimmy-graduation.jpg", "Jimmy 毕业典礼，学位服捧证书"],
+      [/澳网决赛/, "assets/mile-2026-02-01-melbourne-ralph-lauren-ao.jpg", "Jimmy 墨尔本 Ralph Lauren × 澳网决赛"],
+      [/FANDAY 30/, "assets/mile-2026-03-21-tokyo-fanday30.jpg", "东京 GMMTV FANDAY 30 双人舞台"],
+      [/广州见面会/, "assets/mile-2026-04-11-guangzhou-fanmeeting.jpg", "广州见面会"],
+      [/Back With You/, "assets/mile-2026-04-24-taipei-back-with-you.jpg", "台北 Back With You 见面会，一家三口同台"],
+      [/FANFIT/, "assets/mile-2026-05-16-huawei-fanfit.jpg", "HUAWEI FANFIT DAY 双人同台"],
+      [/LOL Fan Fest 2026 Press/, "assets/lol-4.jpg", "Jimmy 与 Sea 双人走向悬空的星星装置"],
+      [/HEART RACE LIVE/, "assets/lol-1.jpg", "Jimmy 与 Sea 在发光的星星装置上完成空中表演"],
+      [/LOL Fan Fest 2026（/, "assets/mile-2026-05-22-lol-fanfest.jpg", "LOL Fan Fest 2026 空中星星表演"],
+      [/DREAMSCAPE Fancon 新加坡/, "assets/mile-2026-06-21-singapore-dreamscape.jpg", "新加坡 DREAMSCAPE Fancon"],
+      [/DREAMSCAPE Fancon 中国香港/, "assets/mile-2026-07-17-hongkong-dreamscape.jpg", "中国香港 DREAMSCAPE Fancon"],
+      [/DREAMSCAPE 写真书/, "assets/pc-fancon-dreamscape-2025-duo-021.webp", "DREAMSCAPE 双人官方小卡"],
+      [/FANFEST 中国澳门/, "assets/mile-2026-08-08-macau-fanfest.jpg", "中国澳门 GMMTV FANFEST"],
+      [/Written in the Stars/, "assets/mile-2026-09-05-hochiminh-written-in-stars.jpg", "胡志明 Written in the Stars 见面会"],
+      [/Calvin Klein/, "assets/mile-2026-09-11-newyork-calvin-klein.jpg", "Sea 纽约 Calvin Klein 大秀"],
+      [/Q1 开拍/, "assets/mile-2026-09-16-saveyou-q1.jpg", "《小保护》Q1 开拍片场"],
+      [/FANDAY 33/, "assets/mile-2026-09-19-osaka-fanday33.jpg", "大阪 GMMTV FANDAY 33"],
+      [/Ralph Lauren 吉隆坡/, "assets/mile-2026-09-23-kualalumpur-ralph-lauren.jpg", "Jimmy 吉隆坡 Ralph Lauren 开业"],
+      [/WATCH GT 7/, "assets/mile-2026-09-24-huawei-watch-gt7.jpg", "华为 WATCH GT 7 发布会双人合影"],
+      [/FANDAY 38/, "assets/mile-2026-10-25-sanantonio-fanday38.jpg", "圣安东尼奥 GMMTV FANDAY 38"],
+      [/Fanmeeting in Mexico/, "assets/mile-2026-10-28-mexicocity-fanmeeting.jpg", "墨西哥城 JimmySea & Avocean 见面会"],
+      [/马来西亚 Pop Up/, "assets/mile-2026-11-07-malaysia-popup.jpg", "马来西亚 Pop Up"],
+      [/Fanmeeting in Korea/, "assets/mile-2026-11-21-seoul-fanmeeting.jpg", "首尔 JimmySea Fanmeeting"],
+      [/men's uno/, "assets/mensuno-1207-1.jpg", "men's uno 中国香港 12 月号封面 Sea"],
+      [/White Christmas/, "assets/mile-2026-12-12-madrid-white-christmas.jpg", "马德里 White Christmas 见面会"],
+      [/首映活动|EP1 播出|EP2 播出/, "assets/saveyou-premiere-poster.jpg", "《小保护》首映 Save the First Date 海报"],
+      [/I Will Always Save You|小保护/, "assets/saveyou-trailer-poster.jpg", "《小保护》官方海报"],
+      [/Ticket To Heaven/, "assets/film-ticket-to-heaven-sea.jpg", "《Ticket To Heaven》官方海报"],
+      [/WEIRDO 101/, "assets/film-weirdo-101-sea.jpg", "《WEIRDO 101》官方海报"],
+      [/Happy Family/, "assets/poster-happy-family.jpg", "Happy Family 官方海报"],
+      [/Avocean 生日/, "assets/profile-avocean.jpg", "Avocean 窝窝抱着一本书，牛油果身、红白游泳圈"],
+      [/SF Friends|SFxCOKE|SF Friends Screening/, "assets/brand-sf-cinema.png", "SF Cinema 品牌标志", "logo"],
+      [/AJINOMOTO/, "assets/brand-ajinomoto.png", "AJINOMOTO 品牌标志", "logo"],
+      [/Maybelline/, "assets/brand-maybelline.png", "Maybelline 品牌标志", "logo"],
+      [/La Roche-Posay/, "assets/brand-la-roche-posay.png", "La Roche-Posay 品牌标志", "logo"],
+      [/King Power/, "assets/brand-king-power.png", "King Power 品牌标志", "logo"],
+      [/Garnier/, "assets/brand-garnier.png", "Garnier 品牌标志", "logo"],
+      [/Fineline/, "assets/brand-fineline.png", "Fineline 品牌标志", "logo"],
+      [/Meiji Bulgaria/, "assets/brand-meiji-bulgaria.png", "Meiji Bulgaria 品牌标志", "logo"],
+      [/Sunsilk/, "assets/brand-sunsilk.png", "Sunsilk 品牌标志", "logo"],
+      [/Blackmores/, "assets/brand-blackmores.png", "Blackmores 品牌标志", "logo"],
+      [/NEKKO/, "assets/brand-nekko.png", "NEKKO 品牌标志", "logo"],
+      [/Dnee/, "assets/brand-dnee.png", "Dnee 品牌标志", "logo"],
+      [/LINE Stickers/, "assets/brand-line-stickers.png", "LINE Stickers 品牌标志", "logo"],
+      [/MEDIHEAL/, "assets/brand-mediheal.png", "MEDIHEAL 品牌标志", "logo"],
+      [/NESCAFÉ/, "assets/brand-nescafe.png", "NESCAFÉ 品牌标志", "logo"],
+      [/GPO/, "assets/brand-gpo.png", "GPO 品牌标志", "logo"],
+      [/NU FORMULA/, "assets/brand-nu-formula.png", "NU FORMULA 品牌标志", "logo"],
+      [/L'Oréal Professionnel/, "assets/brand-loreal-professionnel.png", "L'Oréal Professionnel 品牌标志", "logo"],
+      [/GO HAIR/, "assets/brand-go-hair.png", "GO HAIR 品牌标志", "logo"],
+      [/Barenbliss/, "assets/brand-barenbliss.png", "Barenbliss 品牌标志", "logo"],
+      [/REMY/, "assets/brand-remy.png", "REMY 品牌标志", "logo"],
+      [/CeraVe/, "assets/brand-cerave.png", "CeraVe 品牌标志", "logo"],
+      [/Kiss Me/, "assets/brand-kiss-me-heroine-make.png", "Kiss Me Heroine Make 品牌标志", "logo"],
+      [/COKE ZERO/, "assets/brand-coke-zero.png", "Coke Zero 品牌标志", "logo"],
+      [/VCare/, "assets/brand-vcare.png", "VCare 品牌标志", "logo"],
+      [/BSC/, "assets/brand-bsc.png", "BSC 品牌标志", "logo"],
+      [/CIBIO/, "assets/brand-cibio2.png", "CIBIO'2 品牌标志", "logo"],
+      [/Biore/, "assets/brand-biore-uv.png", "Biore UV 品牌标志", "logo"],
+      [/DNA/, "assets/brand-dutch-mill.png", "Dutch Mill 品牌标志", "logo"],
+      [/TOSHIBA/, "assets/brand-toshiba.png", "TOSHIBA 品牌标志", "logo"],
+      [/SmartHeart/, "assets/brand-smartheart.png", "SmartHeart 品牌标志", "logo"],
+      [/Friendly Me/, "assets/brand-friendly-me.png", "Friendly Me 品牌标志", "logo"],
+      [/ESTÉE LAUDER/, "assets/brand-estee-lauder.png", "Estée Lauder 品牌标志", "logo"],
+      [/SRICHAND/, "assets/brand-srichand.png", "SRICHAND 品牌标志", "logo"],
+      [/ALLERGAN/, "assets/brand-allergan.png", "Allergan 品牌标志", "logo"],
+      [/3CE/, "assets/brand-3ce.png", "3CE 品牌标志", "logo"],
+      [/Dr\.Choice/, "assets/brand-dr-choice.png", "Dr.Choice 品牌标志", "logo"],
+      [/Narciso Rodriguez/, "assets/brand-narciso-rodriguez.png", "Narciso Rodriguez 品牌标志", "logo"],
+      [/Chang U/, "assets/brand-chang-u.png", "Chang U 品牌标志", "logo"],
+      [/Matin Kim/, "assets/brand-matin-kim.png", "Matin Kim 品牌标志", "logo"],
+      [/Secret of Joseon/, "assets/brand-secret-of-joseon.png", "Secret of Joseon 品牌标志", "logo"],
+      [/MOO Bangkok/, "assets/brand-moo-bangkok.png", "MOO Bangkok 品牌标志", "logo"],
+      [/Dutch Mill/, "assets/brand-dutch-mill.png", "Dutch Mill 品牌标志", "logo"],
+      [/PROTEN/, "assets/brand-proten.png", "PROTEN 品牌标志", "logo"],
+      [/L'Oréal Paris|欧莱雅/, "assets/brand-loreal-paris.png", "L'Oréal Paris 品牌标志", "logo"],
+      [/MAMI/, "assets/brand-mami.png", "MAMI 品牌标志", "logo"],
+      [/Anker/, "assets/brand-anker-soundcore.png", "Anker soundcore 品牌标志", "logo"],
+      [/Head and Shoulders/, "assets/brand-head-and-shoulders.png", "Head & Shoulders 品牌标志", "logo"],
+      [/IT'S SKIN/, "assets/brand-its-skin.png", "IT'S SKIN 品牌标志", "logo"],
+      [/VISTRA/, "assets/brand-vistra.png", "VISTRA 品牌标志", "logo"],
+      [/Polident/, "assets/brand-polident.png", "Polident 品牌标志", "logo"],
+      [/Infinity Medical/, "assets/brand-infinity-medical-clinic.png", "Infinity Medical Clinic 品牌标志", "logo"],
+      [/SEA LIFE/, "assets/brand-sea-life-bangkok.png", "SEA LIFE Bangkok 品牌标志", "logo"],
+      [/House of TEA/, "assets/brand-house-of-tea-plus.png", "House of TEA+ 品牌标志", "logo"],
+      [/GrabFood/, "assets/brand-grabfood.png", "GrabFood 品牌标志", "logo"],
+      [/FWD/, "assets/brand-fwd.png", "FWD 品牌标志", "logo"],
+      [/Honda/, "assets/brand-honda.png", "Honda 品牌标志", "logo"],
+      [/SHEEP/, "assets/brand-sheep.png", "SHEEP 品牌标志", "logo"],
+      [/Shopee/, "assets/brand-shopee.png", "Shopee 品牌标志", "logo"],
+      [/7-Eleven/, "assets/brand-7-eleven-thailand.png", "7-Eleven Thailand 品牌标志", "logo"],
+      [/The World in One Bite/, "assets/brand-the-world-in-one-bite.png", "The World in One Bite 品牌标志", "logo"],
+      [/CentralwOrld/, "assets/brand-centralworld.png", "centralwOrld 品牌标志", "logo"],
+      [/THE MALL/, "assets/brand-the-mall.png", "The Mall 品牌标志", "logo"],
+      [/Ralph Lauren/, "assets/brand-ralph-lauren.png", "Ralph Lauren 品牌标志", "logo"],
+      [/HUAWEI|华为/, "assets/brand-huawei.png", "HUAWEI 品牌标志", "logo"],
+      [/PEPSI/, "assets/brand-pepsi.png", "PEPSI 品牌标志", "logo"],
+      [/City of Pets/, "assets/brand-nekko.png", "NEKKO 品牌标志", "logo"],
+      [/GMMTV/, "assets/brand-gmmtv.png", "GMMTV 品牌标志", "logo"]
+    ];
+    function eventPhoto(e){
+      for (var i = 0; i < EVENT_PHOTO.length; i++){
+        if (EVENT_PHOTO[i][0].test(e.t)) return EVENT_PHOTO[i];
+      }
+      if (e.air) return [null, "assets/saveyou-premiere-poster.jpg", "《小保护》首映 Save the First Date 海报"];
+      if (e.trio) return [null, "assets/mile-2026-10-28-mexicocity-fanmeeting.jpg", "Jimmy、Sea 与 Avocean 一家三口合照"];
+      if (e.cat === "jim") return [null, "assets/profile-jimmy.jpg", "Jimmy 的 GMMTV 2026 官方公示照"];
+      if (e.cat === "sea") return [null, "assets/profile-sea.jpg", "Sea 的 GMMTV 2026 官方公示照"];
+      if (e.cat === "avo") return [null, "assets/profile-avocean.jpg", "Avocean 窝窝抱着一本书，牛油果身、红白游泳圈"];
+      return [null, "assets/mile-2026-03-21-tokyo-fanday30.jpg", "Jimmy 与 Sea 双人舞台照"];
+    }
     function renderTl(){
       function cnt2026(f){ return EVENTS.filter(function(e){ return (!e.y || e.y === 2026) && matchFilter(e, f); }).length; }
       var defs = [
@@ -4210,18 +4551,26 @@
             '" aria-expanded="' + (open ? "true" : "false") + '">' +
             (y !== 2026 ? y + " 年 " : "") + MONTHNAME[e.m] +
             '<span class="m-count">' + mc + ' 项</span>' +
+            (mc > 1 ? '<span class="m-swipe" aria-hidden="true">左右滑动 ›</span>' : "") +
             '<span class="m-chev" aria-hidden="true">' + (open ? "▾" : "▸") + "</span></button></h3>" +
             '<div class="month-entries"' + (open ? "" : " hidden") + ">";
         }
-        html += '<div class="entry"><span class="e-date">' + e.d + '</span>' +
-          '<span><span class="e-title">' + (e.air ? '<img class="air-ico" src="assets/emoji-tv.png" alt="播出" />' : "") + esc(e.t) + '</span>' +
-          (e.x ? '<span class="e-detail">' + esc(e.x) + '</span>' : "") +
-          (e.link ? '<span class="e-detail"><a href="' + e.link + '" target="_blank" rel="noopener">' + esc(e.linkLabel || "来源链接") + '</a></span>' : "") +
-          (e.links ? e.links.map(function(lk){ return '<span class="e-detail"><a href="' + lk[0] + '" target="_blank" rel="noopener">' + esc(lk[1]) + '</a></span>'; }).join("") : "") + '</span>' +
-          '<span class="e-tags">' + tagsFor(e) + '</span></div>';
+        var ph = eventPhoto(e);
+        var ecCls = e.trio ? "trio" : (e.cat === "sea" ? "seap" : e.cat);
+        html += '<article class="entry-card ' + ecCls + '">' +
+          '<div class="ec-photo' + (ph[3] === "logo" ? " logo" : "") + '"><img src="' + ph[1] + '" alt="' + esc(ph[2]) + '" loading="lazy" decoding="async" /></div>' +
+          '<div class="ec-body">' +
+          '<div class="ec-date"><span class="ec-dot" aria-hidden="true"></span>' + y + "-" + esc(e.d) + '</div>' +
+          '<h4 class="ec-title">' + (e.air ? '<img class="air-ico" src="assets/emoji-tv.png" alt="播出" />' : "") + esc(e.t) + '</h4>' +
+          (e.x ? '<p class="ec-detail">' + esc(e.x) + '</p>' : "") +
+          (e.link ? '<p class="ec-detail"><a href="' + e.link + '" target="_blank" rel="noopener">' + esc(e.linkLabel || "来源链接") + '</a></p>' : "") +
+          (e.links ? e.links.map(function(lk){ return '<p class="ec-detail"><a href="' + lk[0] + '" target="_blank" rel="noopener">' + esc(lk[1]) + '</a></p>'; }).join("") : "") +
+          '<div class="ec-tags">' + tagsFor(e) + '</div>' +
+          '</div></article>';
       });
       if (curKey) html += "</div></div>";
       el("tlBody").innerHTML = html || '<p class="tl-empty">没有符合条件的条目，换个关键词试试。</p>';
+      Array.prototype.forEach.call(el("tlBody").querySelectorAll(".month-entries"), dragScroll);
       Array.prototype.forEach.call(el("tlBody").querySelectorAll(".month-toggle"), function(btn){
         btn.addEventListener("click", function(){
           var key = btn.getAttribute("data-month-key");
