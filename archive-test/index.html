@@ -467,7 +467,7 @@
       /* ---------- 活动地图 ---------- */
       .map-legend { display: flex; gap: 8px 18px; flex-wrap: wrap; margin: 0 0 14px; font-size: 14.5px; color: var(--ink-2); }
       .map-legend span { display: inline-flex; align-items: center; gap: 5px; }
-      .map-legend img, .city-chip img, .map-entry-mark img { width: 18px; height: 18px; display: inline-block; vertical-align: -4px; }
+      .map-legend img { width: 18px; height: 18px; display: inline-block; vertical-align: -4px; }
       .map-layout { display: block; }
       .map-wrap { min-width: 0; }
       .svg-map {
@@ -516,40 +516,6 @@
         position: absolute; left: 10px; top: 8px; font-size: 13px; font-weight: 700; color: var(--ink-2);
         letter-spacing: .12em; pointer-events: none;
       }
-      .city-row { scroll-margin-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 12px); }
-      .city-list { columns: 2; column-gap: 14px; margin-top: 16px; }
-      .city-row { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; break-inside: avoid; margin-bottom: 10px; }
-      .city-row.map-selected { border-color: var(--coral); box-shadow: 0 0 0 2px var(--coral); }
-      .city-head {
-        width: 100%; min-height: 56px; border: 0; background: none; color: var(--ink);
-        font-family: inherit; text-align: left; cursor: pointer; padding: 10px 14px;
-        display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: center;
-      }
-      .city-num {
-        width: 28px; height: 28px; border-radius: 50%; background: var(--violet); color: #fff;
-        display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;
-      }
-      .city-row.map-selected .city-num { background: var(--coral); }
-      .city-name { font-family: "Times New Roman", Times, "Noto Serif SC", serif; font-weight: 900; font-size: 20px; }
-      .city-total { color: var(--ink-2); font-size: 14px; margin-left: 8px; font-family: "Times New Roman", Times, "Noto Sans SC", sans-serif; font-weight: 500; }
-      .city-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
-      .city-chip {
-        display: inline-flex; align-items: center; gap: 4px; font-size: 13.5px; font-weight: 700;
-        border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; background: var(--surface-2);
-      }
-      .city-chevron { color: var(--ink-2); font-size: 20px; line-height: 1; }
-      .city-panel { border-top: 1px solid var(--line); max-height: 460px; overflow-y: auto; overscroll-behavior: contain; padding: 6px 14px 12px; }
-      .city-panel.bangkok-panel { max-height: 540px; }
-      .map-month { font-family: "Times New Roman", Times, "Noto Serif SC", serif; font-weight: 900; font-size: 17px; margin: 14px 0 2px; }
-      .map-entry {
-        display: grid; grid-template-columns: 58px 1fr auto; gap: 10px; align-items: baseline;
-        padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 15px;
-      }
-      .map-entry:last-child { border-bottom: 0; }
-      .map-entry-date { color: var(--ink-2); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-      .map-entry-title { font-weight: 600; }
-      .map-entry-detail { display: block; color: var(--ink-2); font-size: 13.5px; }
-      .map-entry-mark { white-space: nowrap; font-size: 15px; }
       .map-note { color: var(--ink-2); font-size: 14px; margin-top: 12px; }
       /* 真实地理底图（奶油色调；深色模式下地图卡保持浅色可读） */
       .real-map { position: relative; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--map-ocean); color: var(--ink); }
@@ -559,18 +525,10 @@
       .map-leader-line { stroke: var(--ink-2); stroke-width: 1.7; stroke-dasharray: 5 4; opacity: .85; }
       .inset-map .map-arc { stroke-width: 5; }
       .inset-map .map-leader-line { stroke-width: 3.4; }
-      .real-map .map-pin .pin-dot { width: 24px; height: 24px; font-size: 12px; background: var(--jim); }
-      .real-map .map-pin.pin-hub .pin-dot { background: var(--coral); width: 32px; height: 32px; font-size: 14px; }
+      .real-map .map-pin .pin-dot { min-width: 24px; height: 24px; padding: 0 5px; border-radius: 999px; font-size: 12px; background: var(--jim); }
+      .real-map .map-pin.pin-hub .pin-dot { background: var(--coral); min-width: 32px; height: 32px; font-size: 14px; }
       .real-map .map-pin.pin--on .pin-dot { background: var(--coral); }
-      /* 历年（2023–2025）落点：仅历年为白底虚线圈，历年+2026 都有为深紫带外圈 */
-      .real-map .map-pin.pin-hist .pin-dot { background: #fff; color: var(--jim); border: 2px dashed var(--jim); }
-      .real-map .map-pin.pin-both .pin-dot { box-shadow: 0 0 0 3px #fff, 0 0 0 5.5px var(--jim), 0 2px 8px rgb(0 0 0 / .35); }
-      .real-map .map-pin.pin-hist.pin--on .pin-dot, .real-map .map-pin.pin-both.pin--on .pin-dot { background: var(--coral); color: #fff; border-color: #fff; }
       .legend-dot { display: inline-block; width: 15px; height: 15px; border-radius: 50%; background: var(--jim); border: 2px solid #fff; box-shadow: 0 1px 4px rgb(0 0 0 / .3); vertical-align: -3px; }
-      .legend-dot.hist { background: #fff; border: 2px dashed var(--jim); box-shadow: none; }
-      .legend-dot.both { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--jim); }
-      .map-hist-note { color: var(--ink-2); font-size: 13.5px; line-height: 1.65; margin: 0 0 14px; }
-      .city-chip.hist-chip { border-style: dashed; }
       .map-label {
         position: absolute; transform: translate(-50%, -50%); z-index: 3; cursor: pointer;
         background: color-mix(in srgb, var(--surface) 95%, transparent); border: 1px solid var(--line); border-radius: 8px;
@@ -961,6 +919,11 @@
         background: var(--surface-2);
       }
       .film-bg-row { flex: 1 1 0; min-height: 0; display: flex; gap: 2px; }
+      /* 底图跟筛选对应：双人/Jimmy/Sea 只显示对应条（客串用双人条作中性），全部三组都显示 */
+      #filmography[data-film-bg="duo"] .film-bg-row:not([data-strip="duo"]),
+      #filmography[data-film-bg="guest"] .film-bg-row:not([data-strip="duo"]),
+      #filmography[data-film-bg="jimmy"] .film-bg-row:not([data-strip="jimmy"]),
+      #filmography[data-film-bg="sea"] .film-bg-row:not([data-strip="sea"]) { display: none; }
       .film-bg-row img {
         flex: 1 1 0; min-width: 0; width: 0; height: 100%;
         object-fit: cover; object-position: center 58%;
@@ -1315,22 +1278,17 @@
         .cal-mark { font-size: 12px; }
         .cal-mark img { width: 13px; height: 13px; }
         .cal-title { font-size: 21px; }
-        .city-list { columns: 1; }
         .inset-grid { grid-template-columns: 1fr; }
         .inset-card.thailand-card { grid-row: auto; }
         .inset-card.australia-card { grid-column: auto; }
         .inset-card.thailand-card .real-map { width: 66%; margin: 0 auto; }
         .map-label { font-size: 11px; padding: 1px 5px; border-radius: 7px; }
         .map-label small { font-size: 9.5px; }
-        .real-map .map-pin .pin-dot { width: 22px; height: 22px; font-size: 11px; }
-        .real-map .map-pin.pin-hub .pin-dot { width: 30px; height: 30px; }
-        .city-head { min-height: 60px; padding: 10px 12px; }
-        .city-panel, .city-panel.bangkok-panel { max-height: 430px; padding: 6px 12px 10px; }
+        .real-map .map-pin .pin-dot { min-width: 22px; height: 22px; font-size: 11px; }
+        .real-map .map-pin.pin-hub .pin-dot { min-width: 30px; height: 30px; }
         .lc-table { min-width: 0; font-size: 10.5px; }
         .lc-table td:first-child, .lc-table th:first-child { white-space: normal; }
         .lc-table th, .lc-table td { padding: 3px 2px; }
-        .map-entry { grid-template-columns: 52px 1fr; }
-        .map-entry-mark { grid-column: 2; }
       }
 
       /* ---------- 四大类重组：类导航 / 子导航 / 手机底部导航 ---------- */
@@ -1531,7 +1489,7 @@
       /* 内容区：浅色卡片、1px 细边框、低圆角、去阴影；成员色只作点缀 */
       .stat, .profile-card, .chart-card, .film-card, .endorse, .role-card,
       .tarot-card, .trailer-card, .q-progress, .biz-note, .collect-notice,
-      .collect-sync, .play-soon-card, .flight-panel, .city-panel, .mv-card,
+      .collect-sync, .play-soon-card, .flight-panel, .mv-card,
       .brand-item, .collect-group, .tl-month, .cal-wrap, .map-wrap {
         border-radius: 6px; box-shadow: none;
       }
@@ -2037,7 +1995,7 @@
         font-family: var(--font-mono); font-weight: 700; font-variant-numeric: tabular-nums;
       }
       .entry .e-date, .mile .m-date, .brand li .d, .flight-card li .d,
-      .map-entry-date, .prod-date, .cal-cell .cd, .cal-cell .cc,
+      .prod-date, .cal-cell .cd, .cal-cell .cc,
       .profile-meta, .spk-mile span, .q-item, .tl-count, .cal-count {
         font-family: var(--font-mono); font-variant-numeric: tabular-nums;
       }
@@ -2674,28 +2632,24 @@
       <section id="map">
         <div class="sec-head">
           <h2>活动地图</h2>
-          <span class="sec-sub">32 座城市 · 2026 与历年 · 点落点看清单</span>
+          <span class="sec-sub">32 座城市 · 2023–2026</span>
         </div>
-        <p class="sec-lede">曼谷出发，弧线连到每一座活动城市。点落点看该城市的活动清单；下方票根是每趟出国的出发图。已落点 <span id="mapLedeTotal">134</span> 项，其中曼谷 <span id="mapLedeBangkok">106</span> 项，历年海外 28 项也在同一张图上。</p>
+        <p class="sec-lede">曼谷出发，弧线连到每一座活动城市，落点数字是 2023–2026 合计项数。点落点或下方票根，高亮对应城市。已落点 <span id="mapLedeTotal">162</span> 项，其中曼谷 <span id="mapLedeBangkok">106</span> 项。</p>
         <div class="map-legend" aria-label="地图图例">
           <span>🤍 双人</span>
           <span><img src="assets/emoji-avocado.png" alt="" /><img src="assets/emoji-wave.png" alt="" />🐶 一家三口</span>
           <span><img src="assets/emoji-avocado.png" alt="" />Jimmy 个人</span>
           <span><img src="assets/emoji-wave.png" alt="" />Sea 个人</span>
           <span>🐶 窝窝个人/同台</span>
-          <span><i class="legend-dot" aria-hidden="true"></i>2026 落点</span>
-          <span><i class="legend-dot hist" aria-hidden="true"></i>仅历年落点（2023–2025）</span>
-          <span><i class="legend-dot both" aria-hidden="true"></i>历年与 2026 都有</span>
+          <span><i class="legend-dot" aria-hidden="true"></i>活动落点（数字为 2023–2026 合计项数）</span>
         </div>
-        <p class="map-hist-note">历年海外：2023 年 3 项 · 2024 年 17 项 · 2025 年 8 项。</p>
         <div class="map-layout">
           <div class="map-wrap" id="mapWrap"></div>
-          <div class="city-list" id="cityList"></div>
         </div>
         <div class="ticket-block" id="ticketBlock">
           <div class="ticket-head">
             <h3>出发票根</h3>
-            <span class="tk-sub">每趟出国一张票 · 横滑翻票 · 点票看城市清单</span>
+            <span class="tk-sub">每趟出国一张票 · 横滑翻票 · 点票高亮地图落点</span>
             <span class="tk-nav">
               <button type="button" id="tkPrev" aria-label="票根向左滑">‹</button>
               <button type="button" id="tkNext" aria-label="票根向右滑">›</button>
@@ -2706,25 +2660,44 @@
         </div>
         <p class="map-note" id="mapNote"></p>
         <div class="flight-panel" id="flightStats">
-          <h3>2026 飞行统计</h3>
-          <p class="f-lede">2026 年从曼谷出发的境外行程。双人、一家三口、窝窝三栏合计为全年总览，papa 单人另列。</p>
-          <p class="flight-total">全年总览 <strong>153,944 km</strong> · 约 <strong>208.0 小时</strong> · <strong>15 趟</strong></p>
+          <h3>飞行统计 · 2023–2026</h3>
+          <p class="f-lede">2023–2026 · 曼谷出发只计境外。双人、一家三口、窝窝三栏合计为总览，papa 单人另列。</p>
+          <p class="flight-total">总览 <strong>299,828 km</strong> · 约 <strong>410.9 小时</strong> · <strong>34 趟</strong></p>
           <div class="flight-grid">
             <article class="flight-card duo">
               <div class="fc-who">🤍 双人</div>
-              <div class="fc-big">88,208 <small>km</small></div>
-              <div class="fc-meta">9 趟 · 8 个国家/地区 · 约 119.8 小时</div>
-              <div class="fc-meta">日本、新加坡、中国香港、中国澳门、越南、韩国、美国、西班牙</div>
+              <div class="fc-big">234,092 <small>km</small></div>
+              <div class="fc-meta">28 趟 · 15 个国家/地区 · 约 322.7 小时</div>
+              <div class="fc-meta">日本、菲律宾、中国台湾、中国澳门、越南、中国香港、柬埔寨、美国、墨西哥、巴西、法国、德国、新加坡、韩国、西班牙</div>
               <ul>
-                <li><span class="d">3/21</span><span>日本·东京</span></li>
-                <li><span class="d">6/21</span><span>新加坡</span></li>
-                <li><span class="d">7/17</span><span>中国香港</span></li>
-                <li><span class="d">8/8</span><span>中国澳门</span></li>
-                <li><span class="d">9/5</span><span>越南·胡志明</span></li>
-                <li><span class="d">9/19</span><span>日本·大阪</span></li>
-                <li><span class="d">10/25</span><span>美国·圣安东尼奥</span></li>
-                <li><span class="d">11/21</span><span>韩国·首尔</span></li>
-                <li><span class="d">12/12</span><span>西班牙·马德里</span></li>
+                <li><span class="d">2023-10-09</span><span>日本·横滨</span></li>
+                <li><span class="d">2023-11-03</span><span>日本·东京</span></li>
+                <li><span class="d">2023-11-18</span><span>菲律宾·马尼拉</span></li>
+                <li><span class="d">2024-01-07</span><span>中国台湾·台北</span></li>
+                <li><span class="d">2024-01-20</span><span>中国澳门</span></li>
+                <li><span class="d">2024-02-24</span><span>日本·立川</span></li>
+                <li><span class="d">2024-03-17</span><span>越南·胡志明市</span></li>
+                <li><span class="d">2024-04-21</span><span>中国香港</span></li>
+                <li><span class="d">2024-06-02</span><span>柬埔寨·金边</span></li>
+                <li><span class="d">2024-06-23</span><span>日本·名古屋</span></li>
+                <li><span class="d">2024-07-06</span><span>中国香港</span></li>
+                <li><span class="d">2024-10-12</span><span>菲律宾·马尼拉</span></li>
+                <li><span class="d">2024-10-26</span><span>中国台湾·新北</span></li>
+                <li><span class="d">2024-11-08</span><span>美国·Glendale → 墨西哥城 → 圣保罗</span></li>
+                <li><span class="d">2024-12-08</span><span>中国澳门</span></li>
+                <li><span class="d">2025-01-13</span><span>日本·东京</span></li>
+                <li><span class="d">2025-03-01</span><span>中国香港</span></li>
+                <li><span class="d">2025-05-24</span><span>法国·巴黎 → 德国·柏林</span></li>
+                <li><span class="d">2025-11-08</span><span>中国澳门</span></li>
+                <li><span class="d">2026-03-21</span><span>日本·东京</span></li>
+                <li><span class="d">2026-06-21</span><span>新加坡</span></li>
+                <li><span class="d">2026-07-17</span><span>中国香港</span></li>
+                <li><span class="d">2026-08-08</span><span>中国澳门</span></li>
+                <li><span class="d">2026-09-05</span><span>越南·胡志明</span></li>
+                <li><span class="d">2026-09-19</span><span>日本·大阪</span></li>
+                <li><span class="d">2026-10-25</span><span>美国·圣安东尼奥</span></li>
+                <li><span class="d">2026-11-21</span><span>韩国·首尔</span></li>
+                <li><span class="d">2026-12-12</span><span>西班牙·马德里</span></li>
               </ul>
             </article>
             <article class="flight-card trio">
@@ -2733,8 +2706,8 @@
               <div class="fc-meta">2 趟 · 2 个国家/地区 · 约 47.7 小时</div>
               <div class="fc-meta">中国台湾、墨西哥</div>
               <ul>
-                <li><span class="d">4/24</span><span>中国台湾·台北</span></li>
-                <li><span class="d">10/28</span><span>墨西哥·墨西哥城</span></li>
+                <li><span class="d">2026-04-24</span><span>中国台湾·台北</span></li>
+                <li><span class="d">2026-10-28</span><span>墨西哥·墨西哥城</span></li>
               </ul>
             </article>
             <article class="flight-card avo">
@@ -2743,10 +2716,10 @@
               <div class="fc-meta">4 趟 · 2 个国家 · 约 40.5 小时</div>
               <div class="fc-meta">日本、马来西亚</div>
               <ul>
-                <li><span class="d">9/26</span><span>日本·群马</span></li>
-                <li><span class="d">11/7</span><span>马来西亚·吉隆坡</span></li>
-                <li><span class="d">11/21</span><span>日本·羽生</span></li>
-                <li><span class="d">12/11</span><span>日本·大阪</span></li>
+                <li><span class="d">2026-09-26</span><span>日本·群马</span></li>
+                <li><span class="d">2026-11-07</span><span>马来西亚·吉隆坡</span></li>
+                <li><span class="d">2026-11-21</span><span>日本·羽生</span></li>
+                <li><span class="d">2026-12-11</span><span>日本·大阪</span></li>
               </ul>
               <p class="fc-note">窝窝实际总飞行 <strong>6 趟 · 65,736 km · 约 88.2 小时 · 4 个国家/地区</strong>。</p>
             </article>
@@ -2754,29 +2727,34 @@
           <div class="flight-grid solo-grid">
             <article class="flight-card jim">
               <div class="fc-who">🥑 papa Jimmu 单人</div>
-              <div class="fc-big">20,522 <small>km</small></div>
-              <div class="fc-meta">3 趟 · 3 个国家/地区 · 约 28.7 小时</div>
-              <div class="fc-meta">澳大利亚、中国、马来西亚</div>
+              <div class="fc-big">24,251 <small>km</small></div>
+              <div class="fc-meta">4 趟 · 3 个国家/地区 · 约 34.4 小时</div>
+              <div class="fc-meta">中国、澳大利亚、马来西亚</div>
               <ul>
-                <li><span class="d">2/1</span><span>澳大利亚·墨尔本</span><span class="km">14,745 km</span></li>
-                <li><span class="d">4/11</span><span>中国内地·广州</span><span class="km">3,401 km</span></li>
-                <li><span class="d">9/23</span><span>马来西亚·吉隆坡</span><span class="km">2,375 km</span></li>
+                <li><span class="d">2025-04-12</span><span>中国内地·重庆</span><span class="km">3,729 km</span></li>
+                <li><span class="d">2026-02-01</span><span>澳大利亚·墨尔本</span><span class="km">14,745 km</span></li>
+                <li><span class="d">2026-04-11</span><span>中国内地·广州</span><span class="km">3,401 km</span></li>
+                <li><span class="d">2026-09-23</span><span>马来西亚·吉隆坡</span><span class="km">2,375 km</span></li>
               </ul>
             </article>
             <article class="flight-card sea">
               <div class="fc-who">🌊 papa Nong Sea 单人</div>
-              <div class="fc-big">33,641 <small>km</small></div>
-              <div class="fc-meta">3 趟 · 3 个国家/地区 · 约 45.1 小时</div>
-              <div class="fc-meta">中国、美国、马来西亚</div>
+              <div class="fc-big">51,098 <small>km</small></div>
+              <div class="fc-meta">7 趟 · 6 个国家/地区 · 约 70.9 小时</div>
+              <div class="fc-meta">日本、中国香港、柬埔寨、中国、美国、马来西亚</div>
               <ul>
-                <li><span class="d">4/12</span><span>中国内地·广州</span><span class="km">3,401 km</span></li>
-                <li><span class="d">9/11</span><span>美国·纽约</span><span class="km">27,864 km</span></li>
-                <li><span class="d">11/7</span><span>马来西亚·吉隆坡</span><span class="km">2,375 km</span></li>
+                <li><span class="d">2024-05-15</span><span>日本·东京</span><span class="km">9,198 km</span></li>
+                <li><span class="d">2024-08-18</span><span>中国香港</span><span class="km">3,458 km</span></li>
+                <li><span class="d">2024-10-05</span><span>柬埔寨·金边</span><span class="km">1,072 km</span></li>
+                <li><span class="d">2025-04-13</span><span>中国内地·重庆</span><span class="km">3,729 km</span></li>
+                <li><span class="d">2026-04-12</span><span>中国内地·广州</span><span class="km">3,401 km</span></li>
+                <li><span class="d">2026-09-11</span><span>美国·纽约</span><span class="km">27,864 km</span></li>
+                <li><span class="d">2026-11-07</span><span>马来西亚·吉隆坡</span><span class="km">2,375 km</span></li>
               </ul>
-              <p class="fc-note">11/7 吉隆坡与窝窝同趟，已计入窝窝栏。</p>
+              <p class="fc-note">2026-11-07 吉隆坡与窝窝同趟，已计入窝窝栏。</p>
             </article>
           </div>
-          <p class="flight-foot">里程为往返大圆距离，飞行时间为估算。泰国国内不计。</p>
+          <p class="flight-foot">里程为往返大圆距离（多城巡游逐段相加，合 1 趟），飞行时间为估算。泰国国内不计。</p>
         </div>
       </section>
 
@@ -2844,11 +2822,11 @@
           <button type="button" class="chip" data-chip-target="milestones">里程碑</button>
         </nav>
       <!-- ============ 影视作品年表 ============ -->
-      <section id="filmography">
+      <section id="filmography" data-film-bg="all">
         <div class="film-bg" aria-hidden="true">
-          <div class="film-bg-row"><img src="assets/filmstrip-duo-01.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-duo-02.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-duo-03.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-duo-04.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-duo-05.jpg" alt="" loading="lazy" decoding="async" /></div>
-          <div class="film-bg-row"><img src="assets/filmstrip-jimmy-01.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-jimmy-02.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-jimmy-03.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-jimmy-04.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-jimmy-05.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-jimmy-06.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-jimmy-07.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-jimmy-08.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-jimmy-09.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-jimmy-10.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-jimmy-11.jpg" alt="" loading="lazy" decoding="async" /></div>
-          <div class="film-bg-row"><img src="assets/filmstrip-sea-01.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-sea-02.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-sea-03.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-sea-04.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-sea-05.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-sea-06.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-sea-07.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-sea-08.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-sea-09.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-sea-10.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-sea-11.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-sea-12.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-sea-13.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-sea-14.jpg" alt="" loading="lazy" decoding="async" /></div>
+          <div class="film-bg-row" data-strip="duo"><img src="assets/filmstrip-duo-01.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-duo-02.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-duo-03.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-duo-04.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-duo-05.jpg" alt="" loading="lazy" decoding="async" /></div>
+          <div class="film-bg-row" data-strip="jimmy"><img src="assets/filmstrip-jimmy-01.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-jimmy-02.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-jimmy-03.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-jimmy-04.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-jimmy-05.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-jimmy-06.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-jimmy-07.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-jimmy-08.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-jimmy-09.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-jimmy-10.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-jimmy-11.jpg" alt="" loading="lazy" decoding="async" /></div>
+          <div class="film-bg-row" data-strip="sea"><img src="assets/filmstrip-sea-01.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-sea-02.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-sea-03.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-sea-04.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-sea-05.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-sea-06.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-sea-07.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-sea-08.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-sea-09.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-sea-10.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-sea-11.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-sea-12.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-sea-13.jpg" alt="" loading="lazy" decoding="async" /><img src="assets/filmstrip-sea-14.jpg" alt="" loading="lazy" decoding="async" /></div>
         </div>
         <div class="sec-head">
           <h2>🎬 影视作品</h2>
@@ -5002,8 +4980,8 @@
 
     /* ================= 活动地图 ================= */
     (function(){
-      /* 32 城（2026 落点 22 座 + 历年新增 10 座）：km 为与曼谷的大圆约距，flight 为飞行（或陆路）时间；
-         hist 为历年海外活动（2023–2025，官方确认+多源一致口径）：n 次数、years 年份构成、region 国家/地区 */
+      /* 32 城：km 为与曼谷的大圆约距，flight 为飞行（或陆路）时间；
+         hist.n 为 2023–2025 海外活动项数（官方确认+多源一致），落点次数 = 2026 项数 + hist.n */
       var MAP_CITIES = [
         {key:"bangkok", label:"曼谷", km:"", flight:"", hub:true},
         {key:"korat", label:"呵叻", km:"约220 km", flight:"陆路约3h"},
@@ -5038,70 +5016,6 @@
         {key:"mexicocity", label:"墨西哥城", km:"约15740 km", flight:"飞约19h+转机", hist:{n:1, years:"2024", region:"墨西哥"}},
         {key:"saopaulo", label:"圣保罗", km:"约16400 km", flight:"飞约21h+转机", hist:{n:1, years:"2024", region:"巴西"}}
       ];
-      /* 历年海外活动明细（2023–2025 共 28 项，官方确认+多源一致；待核实 7 项未计入、不上地图）：
-         每项 [日期, 活动, 场馆/说明, 类别]，台北含新北场 */
-      var HIST_EVENTS = {
-        hongkong: [
-          ["2024-04-21", "JimmySea 1st Fan Meeting in Hong Kong", "MacPherson Stadium · 中国香港", "duo"],
-          ["2024-07-06", "Last Twilight Fan Meeting in Hong Kong", "AXA Dreamland · 中国香港", "duo"],
-          ["2024-08-18", "GMMTV Musicon in Hong Kong", "AXA Dreamland · 中国香港", "sea"],
-          ["2025-03-01", "Wishing Upon the Stars: JimmySea 2nd Fan Meeting in Hong Kong", "AXA Dreamland · 中国香港", "duo"]
-        ],
-        tokyo: [
-          ["2023-11-03", "GMMTV Fan Event in Tokyo", "Animate Ikebukuro · 日本（11/3–4）", "duo"],
-          ["2024-05-15", "GMMTV Fan Event in Tokyo", "Animate Theatre · 日本", "sea"],
-          ["2025-01-13", "GMMTV Fan Fest 2025 Live in Japan", "Tokyo Garden Theater · 日本", "duo"]
-        ],
-        macau: [
-          ["2024-01-20", "JimmySea Fan Meeting in Macau", "H853 Entertainment Place · 中国澳门", "duo"],
-          ["2024-12-08", "GMMTV Fan Fest 2024 in Macau", "Galaxy Arena · 中国澳门", "duo"],
-          ["2025-11-08", "Time Capsule: JimmySea FanMeeting in Macao 2025", "The Londoner Theatre · 中国澳门", "duo"]
-        ],
-        manila: [
-          ["2023-11-18", "GMMTV Fan Day 8 in Manila", "The Podium Hall · 菲律宾", "duo"],
-          ["2024-10-12", "Last Twilight Fan Meeting in Manila", "UP Theater · 菲律宾", "duo"]
-        ],
-        taipei: [
-          ["2024-01-07", "JimmySea 1st Fan Meeting in Taipei", "Legacy Taipei · 中国台湾", "duo"],
-          ["2024-10-26", "Last Twilight Fan Meeting in Taipei", "Zepp New Taipei · 中国台湾", "duo"]
-        ],
-        phnompenh: [
-          ["2024-06-02", "GMMTV Fan Day 10 in Cambodia", "NagaWorld · 柬埔寨", "duo"],
-          ["2024-10-05", "GMMTV Musicon in Cambodia", "NABA Theatre, NagaWorld2 · 柬埔寨", "sea"]
-        ],
-        paris: [
-          ["2025-05-24", "Jimmy & Sea 1st Fan Meeting in Paris", "La Palmeraie · 法国", "duo"],
-          ["2025-05-25", "Tout à fait Thaï 2025 泰文化节演出", "Parc de Bagatelle · 法国", "duo"]
-        ],
-        chongqing: [
-          ["2025-04-12", "The Purple Twilight: Jimmy Fan Meeting in Chongqing", "中国", "jim"],
-          ["2025-04-13", "Shining Blue Sky: Sea Fan Meeting in Chongqing", "中国", "sea"]
-        ],
-        yokohama: [
-          ["2023-10-09", "GMMTV Fan Fest 2023 Live in Japan", "Pia Arena MM · 日本", "duo"]
-        ],
-        tachikawa: [
-          ["2024-02-24", "GMMTV Happy Weekend", "Tachikawa Stage Garden · 日本", "duo"]
-        ],
-        hochiminh: [
-          ["2024-03-17", "JimmySea – The Magic Moment in Vietnam", "District 10 Cultural Center · 越南", "duo"]
-        ],
-        nagoya: [
-          ["2024-06-23", "GMMTV Fan Day 12 in Japan", "Winc Aichi · 日本", "duo"]
-        ],
-        glendale: [
-          ["2024-11-08", "JimmySea 1st USA & Latin America Tour – USA 站", "Alex Theatre · 美国", "duo"]
-        ],
-        mexicocity: [
-          ["2024-11-13", "JimmySea USA & Latin America Tour – Mexico 站", "Teatro Metropólitan · 墨西哥", "duo"]
-        ],
-        saopaulo: [
-          ["2024-11-15", "JimmySea USA & Latin America Tour – Brazil 站", "Terra SP · 巴西", "duo"]
-        ],
-        berlin: [
-          ["2025-05-28", "Jimmy & Sea 1st Fan Meeting in Berlin", "Säälchen · 德国", "duo"]
-        ]
-      };
       var CITY_RULES = [
         ["korat", /Korat|呵叻/],
         ["chiangrai", /清莱/],
@@ -5127,10 +5041,6 @@
       ];
       var OTHER_CITY = /马来西亚 Pop Up/;
       var NOT_ON_MAP = /YouTube|TikTok|直播|Reel|线上|上架|官宣|播出|节目|第 6 集|MV 发布|媒体类|LINE 贴纸|地点未注明|公司出游|HEART RACE LIVE|oneD Exclusive LIVE|Workpoint\s*23|12 月号封面/;
-      function mapCat(e){
-        if (e.trio) return "trio";
-        return e.cat;
-      }
       function mapCityFor(e){
         if (e.air || e.t === "Avocean 生日" || (e.y && e.y !== 2026)) return null;
         var txt = e.t + " " + e.x;
@@ -5140,92 +5050,19 @@
         if (OTHER_CITY.test(txt) || NOT_ON_MAP.test(txt)) return null;
         return "bangkok";
       }
-      var jimIco = '<img src="assets/emoji-avocado.png" alt="" />';
-      var seaIco = '<img src="assets/emoji-wave.png" alt="" />';
-      var CAT_MARK = {
-        duo: "🤍",
-        trio: jimIco + seaIco + "🐶",
-        jim: jimIco,
-        sea: seaIco,
-        avo: "🐶"
-      };
-      var CAT_LABEL = {duo:"双人", trio:"一家三口", jim:"Jimmy 个人", sea:"Sea 个人", avo:"窝窝个人/同台"};
-      function entryMark(e){
-        var mark = CAT_MARK[mapCat(e)];
-        if (e.seaTag && mapCat(e) === "jim") mark += seaIco;
-        if (e.avoTag && !e.trio && e.cat !== "avo") mark += "🐶";
-        return mark;
-      }
       var byCity = {};
       MAP_CITIES.forEach(function(c){ byCity[c.key] = []; });
       EVENTS.forEach(function(e){
         var key = mapCityFor(e);
         if (key && byCity[key]) byCity[key].push(e);
       });
-      MAP_CITIES.forEach(function(c){
-        byCity[c.key].sort(function(a, b){ return a.m - b.m || (a.d < b.d ? -1 : a.d > b.d ? 1 : 0); });
-      });
-      function entryHtml(e){
-        return '<div class="map-entry"><span class="map-entry-date">' + e.d + '</span>' +
-          '<span><span class="map-entry-title">' + esc(e.t) + '</span>' +
-          '<span class="map-entry-detail">' + esc(e.x || "场馆未注明") + '</span></span>' +
-          '<span class="map-entry-mark" title="' + CAT_LABEL[mapCat(e)] + '">' + entryMark(e) + '</span></div>';
-      }
-      var html = "";
-      MAP_CITIES.forEach(function(c, idx){
-        var list = byCity[c.key];
-        var counts = {duo:0, trio:0, jim:0, sea:0, avo:0};
-        list.forEach(function(e){ counts[mapCat(e)]++; if (e.avoTag && !e.trio && e.cat !== "avo") counts.avo++; });
-        var chips = ["duo","trio","jim","sea","avo"].filter(function(k){ return counts[k] > 0; }).map(function(k){
-          return '<span class="city-chip" title="' + CAT_LABEL[k] + '">' + CAT_MARK[k] + " " + counts[k] + "</span>";
-        }).join("");
-        if (c.hist) chips += '<span class="city-chip hist-chip" title="历年海外活动（2023–2025）">' + c.hist.region + " · 历年 " + c.hist.n + " 项</span>";
-        var totalText = c.hist
-          ? (list.length ? "2026 年 " + list.length + " 项 · 历年 " + c.hist.n + " 项（" + c.hist.years + "）" : "历年 " + c.hist.n + " 项（" + c.hist.years + "）")
-          : list.length + " 项";
-        var panel = "";
-        if (c.key === "bangkok"){
-          var curM = 0;
-          list.forEach(function(e){
-            if (e.m !== curM){
-              curM = e.m;
-              var mc = list.filter(function(x){ return x.m === curM; }).length;
-              panel += '<div class="map-month">' + MONTHNAME[curM] + ' · ' + mc + ' 项</div>';
-            }
-            panel += entryHtml(e);
-          });
-        } else {
-          ["duo","trio","jim","sea","avo"].forEach(function(k){
-            var sub = list.filter(function(e){ return mapCat(e) === k; });
-            if (!sub.length) return;
-            panel += '<div class="map-cat-head">' + CAT_MARK[k] + " " + CAT_LABEL[k] + " · " + sub.length + " 项</div>" + sub.map(entryHtml).join("");
-          });
-          if (!list.length && !c.hist) panel = '<p class="tl-empty">该城市暂无已落点活动。</p>';
-        }
-        if (c.hist && HIST_EVENTS[c.key]){
-          panel += '<div class="map-cat-head">历年海外活动（2023–2025）· ' + c.hist.n + " 项</div>" +
-            HIST_EVENTS[c.key].map(function(h){
-              return '<div class="map-entry"><span class="map-entry-date">' + h[0].slice(0, 4) + "<br>" + h[0].slice(5) + "</span>" +
-                '<span><span class="map-entry-title">' + esc(h[1]) + "</span>" +
-                '<span class="map-entry-detail">' + esc(h[2]) + "</span></span>" +
-                '<span class="map-entry-mark" title="' + CAT_LABEL[h[3]] + '">' + CAT_MARK[h[3]] + "</span></div>";
-            }).join("");
-        }
-        html += '<article class="city-row' + (idx === 0 ? " map-selected" : "") + '" data-city-index="' + idx + '">' +
-          '<button type="button" class="city-head" aria-expanded="' + (idx === 0 ? "true" : "false") + '" aria-controls="cityPanel' + idx + '">' +
-          '<span class="city-num">' + (idx + 1) + '</span>' +
-          '<span><span class="city-name">' + c.label + '</span><span class="city-total">' + totalText + '</span>' + (c.hub ? '' : '<span class="city-dist">' + c.km + ' · ' + c.flight + '</span>') +
-          '<span class="city-chips">' + chips + '</span></span>' +
-          '<span class="city-chevron" aria-hidden="true">' + (idx === 0 ? "▴" : "▾") + '</span></button>' +
-          '<div class="city-panel' + (c.key === "bangkok" ? " bangkok-panel" : "") + '" id="cityPanel' + idx + '"' + (idx === 0 ? "" : " hidden") + '>' + panel + '</div></article>';
-      });
-      el("cityList").innerHTML = html;
-      var mappedTotal = MAP_CITIES.reduce(function(sum, c){ return sum + byCity[c.key].length; }, 0);
+      /* 落点次数：2023–2026 合计（2026 落点 + 2023–2025 海外项数） */
+      function cityTotal(c){ return byCity[c.key].length + (c.hist ? c.hist.n : 0); }
+      var mappedTotal = MAP_CITIES.reduce(function(sum, c){ return sum + cityTotal(c); }, 0);
       el("mapLedeTotal").textContent = mappedTotal;
-      el("mapLedeBangkok").textContent = byCity.bangkok.length;
-      el("mapNote").textContent = "2026 年已落点 " + mappedTotal + " 项，其中曼谷 " + byCity.bangkok.length + " 项；历年海外另计 28 项。线上活动不落点，在上方时间线里。";
+      el("mapLedeBangkok").textContent = cityTotal(MAP_CITIES[0]);
+      el("mapNote").textContent = "2023–2026 已落点 " + mappedTotal + " 项，其中曼谷 " + cityTotal(MAP_CITIES[0]) + " 项。线上活动不落点，在上方时间线里。";
 
-      var rows = Array.prototype.slice.call(el("cityList").querySelectorAll(".city-row"));
       /* 真实底图：落点坐标为图片百分比（Web-Mercator 投影对位）；
          pins 每项 [城市key, x, y, 标签中心x, 标签中心y, 手机标签x, 手机标签y]，密集处标签引线错开 */
       var MAP_VIEWS = [
@@ -5314,23 +5151,19 @@
           var c = MAP_CITIES[idx];
           var btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "map-pin" + (c.hub ? " pin-hub" : "") +
-            (c.hist && byCity[c.key].length ? " pin-both" : c.hist ? " pin-hist" : "") +
-            (idx === 0 ? " pin--on" : "");
+          btn.className = "map-pin" + (c.hub ? " pin-hub" : "") + (idx === 0 ? " pin--on" : "");
           btn.setAttribute("aria-label", c.label + (c.hub ? "，枢纽城市" : "，" + c.km + "，" + c.flight) +
-            (byCity[c.key].length ? "，2026 年 " + byCity[c.key].length + " 项活动" : "") +
-            (c.hist ? "，历年海外活动 " + c.hist.n + " 项（" + c.hist.years + "）" : "") + "，查看清单");
-          btn.setAttribute("aria-expanded", idx === 0 ? "true" : "false");
-          btn.setAttribute("aria-controls", "cityPanel" + idx);
+            "，2023–2026 共 " + cityTotal(c) + " 项活动，高亮落点");
+          btn.setAttribute("aria-pressed", idx === 0 ? "true" : "false");
           btn.style.left = pin[1] + "%";
           btn.style.top = pin[2] + "%";
-          btn.innerHTML = '<span class="pin-dot">' + (idx + 1) + "</span>";
-          btn.addEventListener("click", function(){ setCityOpen(idx, true, true); });
+          btn.innerHTML = '<span class="pin-dot">' + cityTotal(c) + "</span>";
+          btn.addEventListener("click", function(){ highlightCity(idx, false); });
           wrap.appendChild(btn);
           var label = document.createElement("div");
           label.className = "map-label" + (idx === 0 ? " label--on" : "");
-          label.innerHTML = (c.short || c.label) + "<small>" + (c.hub ? byCity[c.key].length + " 项" : c.km + " · " + c.flight) + "</small>";
-          label.addEventListener("click", function(){ setCityOpen(idx, true, true); });
+          label.innerHTML = (c.short || c.label) + "<small>" + (c.hub ? cityTotal(c) + " 项" : c.km + " · " + c.flight) + "</small>";
+          label.addEventListener("click", function(){ highlightCity(idx, false); });
           wrap.appendChild(label);
           allPins.push({idx: idx, btn: btn, label: label});
           items.push({pin: pin, labelEl: label});
@@ -5386,47 +5219,39 @@
         clearTimeout(mapResizeTimer);
         mapResizeTimer = setTimeout(layoutMapLabels, 120);
       });
-      function setCityOpen(index, open, scroll){
-        rows.forEach(function(row, i){
-          var head = row.querySelector(".city-head");
-          var panel = row.querySelector(".city-panel");
-          var chev = row.querySelector(".city-chevron");
-          var isOpen = i === index && open;
-          panel.hidden = !isOpen;
-          head.setAttribute("aria-expanded", isOpen ? "true" : "false");
-          chev.textContent = isOpen ? "▴" : "▾";
-          row.classList.toggle("map-selected", isOpen);
-        });
+      /* 点落点/票根：只高亮地图落点（城市明细清单已删，活动看票根与时间线） */
+      function highlightCity(index, scroll){
         allPins.forEach(function(p){
-          var isOpen = p.idx === index && open;
-          p.btn.classList.toggle("pin--on", isOpen);
-          p.btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
-          p.label.classList.toggle("label--on", isOpen);
+          var on = p.idx === index;
+          p.btn.classList.toggle("pin--on", on);
+          p.btn.setAttribute("aria-pressed", on ? "true" : "false");
+          p.label.classList.toggle("label--on", on);
         });
-        if (scroll && index !== null && open && rows[index]) rows[index].scrollIntoView({block:"start"});
+        if (scroll){
+          for (var i = 0; i < allPins.length; i++){
+            if (allPins[i].idx === index){
+              allPins[i].btn.scrollIntoView({block:"center"});
+              break;
+            }
+          }
+        }
       }
-      rows.forEach(function(row, index){
-        row.querySelector(".city-head").addEventListener("click", function(){
-          var panel = row.querySelector(".city-panel");
-          setCityOpen(index, panel.hidden, false);
-        });
-      });
-      /* ---------- 出发票根：历年 28 项 + 2026 出国 24 项 ----------
-         每项 [日期, 城市key, 目的地代码, 城市·地区, 活动, 类别, 出发图(无则 null), 备注]；
-         出发图为 GMMTV/品牌官方出发帖图，无图的标待补，不拿别的图顶替 */
+      /* ---------- 出发票根：2023–2026 出国行程 ----------
+         每项 [日期, 城市key, 目的地代码, 城市·地区, 活动, 类别, 图(无则 null), 备注, 图标签(缺省出发图)]；
+         窝窝票根用活动当天窝窝自己 IG 帖图，缺出发图的补官方活动图；无图的标待补，不拿别的图顶替 */
       var TICKETS = [
         ["2026-12-13","osaka","KIX","大阪 · 日本","CHARACTER EXPO IN RINKU 2026","avo",null,"第 2 天"],
         ["2026-12-12","osaka","KIX","大阪 · 日本","CHARACTER EXPO IN RINKU 2026","avo",null,"第 1 天"],
         ["2026-12-12","madrid","MAD","马德里 · 西班牙","White Christmas 2026: Jimmy Sea Madrid Fan Meeting","duo","assets/dep-20261210-madrid.jpg","团体出发"],
-        ["2026-12-11","osaka","KIX","大阪 · 日本","GMMTV 快闪店来店 + 1:1 拍照会","avo",null,""],
-        ["2026-11-22","hanyu","TYO","羽生 · 日本","World Character Summit in Hanyu 2026","avo",null,"第 2 天 · 经东京"],
-        ["2026-11-21","hanyu","TYO","羽生 · 日本","World Character Summit in Hanyu 2026","avo",null,"第 1 天 · 经东京"],
+        ["2026-12-11","osaka","KIX","大阪 · 日本","GMMTV 快闪店来店 + 1:1 拍照会","avo","assets/avo-20261211-osaka.jpg","","活动图"],
+        ["2026-11-22","hanyu","TYO","羽生 · 日本","World Character Summit in Hanyu 2026","avo","assets/avo-20261121-hanyu.jpg","第 2 天 · 经东京","活动图"],
+        ["2026-11-21","hanyu","TYO","羽生 · 日本","World Character Summit in Hanyu 2026","avo","assets/avo-20261121-hanyu.jpg","第 1 天 · 经东京","活动图"],
         ["2026-11-21","seoul","ICN","首尔 · 韩国","JimmySea Fanmeeting in Korea","duo","assets/dep-20261120-seoul.jpg",""],
-        ["2026-11-07","kualalumpur","KUL","吉隆坡 · 马来西亚","GMMTV Pop Up Store Malaysia","seaavo","assets/dep-20261106-kualalumpur-sea.jpg","Sea 签名会 + 窝窝拍照会"],
-        ["2026-10-28","mexicocity","MEX","墨西哥城 · 墨西哥","JimmySea & Avocean Fanmeeting in Mexico","trio","assets/dep-20261026-mexicocity.jpg",""],
+        ["2026-11-07","kualalumpur","KUL","吉隆坡 · 马来西亚","GMMTV Pop Up Store Malaysia","seaavo","assets/avo-20261107-kuala-lumpur.jpg","Sea 签名会 + 窝窝拍照会","活动图"],
+        ["2026-10-28","mexicocity","MEX","墨西哥城 · 墨西哥","JimmySea & Avocean Fanmeeting in Mexico","trio","assets/dep-20261026-mexicocity.jpg","窝窝活动图待补"],
         ["2026-10-25","sanantonio","SAT","圣安东尼奥 · 美国","GMMTV FANDAY 38 IN SAN ANTONIO","duo","assets/dep-20261023-sanantonio.jpg","团体出发"],
-        ["2026-09-27","gunma","TYO","群马 · 日本","Local Character Carnival in Gunma 2026","avo",null,"第 2 天 · 经东京"],
-        ["2026-09-26","gunma","TYO","群马 · 日本","Local Character Carnival in Gunma 2026","avo",null,"第 1 天 · 经东京"],
+        ["2026-09-27","gunma","TYO","群马 · 日本","Local Character Carnival in Gunma 2026","avo","assets/avo-20260926-gunma.jpg","第 2 天 · 经东京","活动图"],
+        ["2026-09-26","gunma","TYO","群马 · 日本","Local Character Carnival in Gunma 2026","avo","assets/avo-20260926-gunma.jpg","第 1 天 · 经东京","活动图"],
         ["2026-09-23","kualalumpur","KUL","吉隆坡 · 马来西亚","Ralph Lauren Suria KLCC 开业","jim","assets/dep-20260922-kualalumpur-jimmy.jpg","同行 Love Pattranite"],
         ["2026-09-19","osaka","KIX","大阪 · 日本","GMMTV FANDAY 33 大阪","duo","assets/dep-20260918-osaka.jpg","团体出发"],
         ["2026-09-11","newyork","JFK","纽约 · 美国","Calvin Klein Collection 2027 春夏大秀","sea","assets/dep-20260908-newyork.jpg",""],
@@ -5434,7 +5259,7 @@
         ["2026-08-08","macau","MFM","中国澳门","GMMTV FANFEST 中国澳门","duo","assets/dep-20260807-macau.jpg","团体出发（14 人）"],
         ["2026-07-17–18","hongkong","HKG","中国香港","DREAMSCAPE Fancon 中国香港","duo","assets/dep-20260716-hongkong.jpg","两场"],
         ["2026-06-21","singapore","SIN","新加坡","DREAMSCAPE Fancon 新加坡","duo","assets/dep-20260620-singapore.jpg",""],
-        ["2026-04-24","taipei","TPE","中国台湾 · 台北","“Back With You” Fan Meeting","trio","assets/dep-20260423-taipei.jpg","窝窝抱着泳圈先到台北等 papa 们"],
+        ["2026-04-24","taipei","TPE","中国台湾 · 台北","“Back With You” Fan Meeting","trio","assets/dep-20260423-taipei.jpg","窝窝抱着泳圈先到台北等 papa 们 · 窝窝活动图待补"],
         ["2026-04-12","guangzhou","CAN","广州 · 中国","广州见面会 · Sea 个人场","sea","assets/dep-20260411-guangzhou-sea.jpg",""],
         ["2026-04-11","guangzhou","CAN","广州 · 中国","广州见面会 · Jimmy 个人场","jim","assets/dep-20260410-guangzhou-jimmy.jpg",""],
         ["2026-03-21","tokyo","TYO","东京 · 日本","GMMTV FANDAY 30 IN TOKYO","duo","assets/dep-20260320-tokyo.jpg",""],
@@ -5443,30 +5268,30 @@
         ["2025-05-28","berlin","BER","柏林 · 德国","Jimmy & Sea 1st Fan Meeting in Berlin","duo","assets/dep-20250526-berlin.jpg",""],
         ["2025-05-25","paris","CDG","巴黎 · 法国","Tout à fait Thaï 2025 泰文化节演出","duo","assets/dep-20250522-paris.jpg","与巴黎见面会同一趟"],
         ["2025-05-24","paris","CDG","巴黎 · 法国","Jimmy & Sea 1st Fan Meeting in Paris","duo","assets/dep-20250522-paris.jpg",""],
-        ["2025-04-13","chongqing","CKG","重庆 · 中国","Shining Blue Sky: Sea Fan Meeting in Chongqing","sea",null,"生日场"],
+        ["2025-04-13","chongqing","CKG","重庆 · 中国","Shining Blue Sky: Sea Fan Meeting in Chongqing","sea","assets/evt-20250413-chongqing.jpg","生日场","活动图"],
         ["2025-04-12","chongqing","CKG","重庆 · 中国","The Purple Twilight: Jimmy Fan Meeting in Chongqing","jim",null,""],
         ["2025-03-01","hongkong","HKG","中国香港","Wishing Upon the Stars: JimmySea 2nd Fan Meeting","duo","assets/dep-20250228-hongkong.jpg",""],
         ["2025-01-13","tokyo","TYO","东京 · 日本","GMMTV Fan Fest 2025 Live in Japan","duo","assets/dep-20250111-tokyo.jpg","团体出发（8 人）"],
-        ["2024-12-08","macau","MFM","中国澳门","GMMTV Fan Fest 2024 in Macau","duo",null,"团体"],
-        ["2024-11-15","saopaulo","GRU","圣保罗 · 巴西","JimmySea USA & Latin America Tour – Brazil 站","duo",null,""],
-        ["2024-11-13","mexicocity","MEX","墨西哥城 · 墨西哥","JimmySea USA & Latin America Tour – Mexico 站","duo",null,""],
+        ["2024-12-08","macau","MFM","中国澳门","GMMTV Fan Fest 2024 in Macau","duo","assets/evt-20241208-macau.jpg","团体","活动图"],
+        ["2024-11-15","saopaulo","GRU","圣保罗 · 巴西","JimmySea USA & Latin America Tour – Brazil 站","duo","assets/evt-20241115-sao-paulo.jpg","","活动图"],
+        ["2024-11-13","mexicocity","MEX","墨西哥城 · 墨西哥","JimmySea USA & Latin America Tour – Mexico 站","duo","assets/evt-20241113-mexico-city.jpg","","活动图"],
         ["2024-11-08","glendale","LAX","Glendale · 美国","JimmySea 1st USA & Latin America Tour – USA 站","duo","assets/dep-20241108-glendale.jpg",""],
-        ["2024-10-26","taipei","TPE","中国台湾 · 新北","Last Twilight Fan Meeting in Taipei","duo",null,""],
-        ["2024-10-12","manila","MNL","马尼拉 · 菲律宾","Last Twilight Fan Meeting in Manila","duo",null,""],
+        ["2024-10-26","taipei","TPE","中国台湾 · 新北","Last Twilight Fan Meeting in Taipei","duo","assets/evt-20241026-new-taipei.jpg","","活动图"],
+        ["2024-10-12","manila","MNL","马尼拉 · 菲律宾","Last Twilight Fan Meeting in Manila","duo","assets/evt-20241012-manila.jpg","","活动图"],
         ["2024-10-05","phnompenh","PNH","金边 · 柬埔寨","GMMTV Musicon in Cambodia","sea",null,"团体"],
-        ["2024-08-18","hongkong","HKG","中国香港","GMMTV Musicon in Hong Kong","sea",null,"团体"],
-        ["2024-07-06","hongkong","HKG","中国香港","Last Twilight Fan Meeting in Hong Kong","duo",null,"嘉宾 Ohm"],
+        ["2024-08-18","hongkong","HKG","中国香港","GMMTV Musicon in Hong Kong","sea","assets/evt-20240818-hong-kong.jpg","团体","活动图"],
+        ["2024-07-06","hongkong","HKG","中国香港","Last Twilight Fan Meeting in Hong Kong","duo","assets/evt-20240706-hong-kong.jpg","嘉宾 Ohm","活动图"],
         ["2024-06-23","nagoya","NGO","名古屋 · 日本","GMMTV Fan Day 12 in Japan","duo",null,""],
         ["2024-06-02","phnompenh","PNH","金边 · 柬埔寨","GMMTV Fan Day 10 in Cambodia","duo",null,""],
-        ["2024-05-15","tokyo","TYO","东京 · 日本","GMMTV Fan Event in Tokyo","sea",null,"同行 Keen"],
-        ["2024-04-21","hongkong","HKG","中国香港","JimmySea 1st Fan Meeting in Hong Kong","duo",null,""],
-        ["2024-03-17","hochiminh","SGN","胡志明市 · 越南","JimmySea – The Magic Moment in Vietnam","duo",null,""],
-        ["2024-02-24","tachikawa","TYO","立川 · 日本","GMMTV Happy Weekend","duo",null,"团体 · 经东京"],
-        ["2024-01-20","macau","MFM","中国澳门","JimmySea Fan Meeting in Macau","duo",null,""],
-        ["2024-01-07","taipei","TPE","中国台湾 · 台北","JimmySea 1st Fan Meeting in Taipei","duo",null,""],
-        ["2023-11-18","manila","MNL","马尼拉 · 菲律宾","GMMTV Fan Day 8 in Manila","duo",null,""],
-        ["2023-11-03","tokyo","TYO","东京 · 日本","GMMTV Fan Event in Tokyo","duo",null,"11/3–4 两天"],
-        ["2023-10-09","yokohama","TYO","横滨 · 日本","GMMTV Fan Fest 2023 Live in Japan","duo",null,"团体 · 经东京"]
+        ["2024-05-15","tokyo","TYO","东京 · 日本","GMMTV Fan Event in Tokyo","sea","assets/evt-20240515-tokyo.jpg","同行 Keen","活动图"],
+        ["2024-04-21","hongkong","HKG","中国香港","JimmySea 1st Fan Meeting in Hong Kong","duo","assets/evt-20240421-hong-kong.jpg","","活动图"],
+        ["2024-03-17","hochiminh","SGN","胡志明市 · 越南","JimmySea – The Magic Moment in Vietnam","duo","assets/evt-20240317-ho-chi-minh-city.jpg","","活动图"],
+        ["2024-02-24","tachikawa","TYO","立川 · 日本","GMMTV Happy Weekend","duo","assets/evt-20240224-tachikawa.jpg","团体 · 经东京","活动图"],
+        ["2024-01-20","macau","MFM","中国澳门","JimmySea Fan Meeting in Macau","duo","assets/evt-20240120-macau.jpg","","活动图"],
+        ["2024-01-07","taipei","TPE","中国台湾 · 台北","JimmySea 1st Fan Meeting in Taipei","duo","assets/evt-20240107-taipei.jpg","","活动图"],
+        ["2023-11-18","manila","MNL","马尼拉 · 菲律宾","GMMTV Fan Day 8 in Manila","duo","assets/evt-20231118-manila.jpg","","活动图"],
+        ["2023-11-03","tokyo","TYO","东京 · 日本","GMMTV Fan Event in Tokyo","duo","assets/evt-20231103-tokyo.jpg","11/3–4 两天","活动图"],
+        ["2023-10-09","yokohama","TYO","横滨 · 日本","GMMTV Fan Fest 2023 Live in Japan","duo","assets/evt-20231009-yokohama.jpg","团体 · 经东京","活动图"]
       ];
       var TK_WHO = {
         duo: ["Jimmy + Sea", '<i class="d-jim"></i><i class="d-sea"></i>'],
@@ -5480,11 +5305,12 @@
       function ticketHtml(t){
         var city = MAP_CITIES[cityIndexByKey[t[1]]];
         var who = TK_WHO[t[5]];
+        var tag = t[8] || "出发图";
         var photo = t[6]
-          ? '<span class="tk-photo"><img src="' + t[6] + '" alt="' + esc(t[3] + "出发图：" + t[4]) + '" loading="lazy" decoding="async" /><span class="tk-photo-tag">出发图</span></span>'
-          : '<span class="tk-photo tk-none"><span class="tk-none-city">' + esc(t[3].split(" · ")[0]) + '</span><span class="tk-none-sub">出发图待补</span></span>';
+          ? '<span class="tk-photo"><img src="' + t[6] + '" alt="' + esc(t[3] + tag + "：" + t[4]) + '" loading="lazy" decoding="async" /><span class="tk-photo-tag">' + tag + '</span></span>'
+          : '<span class="tk-photo tk-none"><span class="tk-none-city">' + esc(t[3].split(" · ")[0]) + '</span><span class="tk-none-sub">活动图待补</span></span>';
         return '<button type="button" class="ticket cat-' + t[5] + '" data-tk-city="' + t[1] + '" aria-label="' +
-          esc(t[0] + " BKK 到 " + t[3] + "，" + t[4] + "，看城市清单") + '">' + photo +
+          esc(t[0] + " BKK 到 " + t[3] + "，" + t[4] + "，高亮地图落点") + '">' + photo +
           '<span class="tk-main">' +
           '<span class="tk-route"><span class="tk-code">BKK</span><span class="tk-arrow" aria-hidden="true">✈</span><span class="tk-code">' + t[2] + '</span>' +
           '<span class="tk-km">' + city.km + ' · ' + city.flight + '</span></span>' +
@@ -5511,7 +5337,7 @@
         });
         Array.prototype.forEach.call(rail.querySelectorAll(".ticket"), function(btn){
           btn.addEventListener("click", function(){
-            setCityOpen(cityIndexByKey[btn.getAttribute("data-tk-city")], true, true);
+            highlightCity(cityIndexByKey[btn.getAttribute("data-tk-city")], true);
           });
         });
       }
@@ -6815,6 +6641,7 @@
     (function(){
       var grid = document.getElementById("filmGrid");
       if (!grid) return;
+      var section = document.getElementById("filmography");
       var cards = Array.prototype.slice.call(grid.querySelectorAll("[data-film-cats]"));
       var btns = Array.prototype.slice.call(document.querySelectorAll("[data-film-filter]"));
       btns.forEach(function(btn){
@@ -6829,6 +6656,7 @@
             var cats = (card.getAttribute("data-film-cats") || "").split(" ");
             card.hidden = !(f === "all" || cats.indexOf(f) >= 0);
           });
+          if (section) section.setAttribute("data-film-bg", f);
         });
       });
     })();

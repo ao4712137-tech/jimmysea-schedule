@@ -312,6 +312,26 @@
       "size": 17972
     },
     {
+      "path": "assets/avo-20260926-gunma.jpg",
+      "sha256": "32cbb4121d44316584b9adc5100ef6c44d171548d28384c9ccf68e48e690f02d",
+      "size": 107122
+    },
+    {
+      "path": "assets/avo-20261107-kuala-lumpur.jpg",
+      "sha256": "b831157a209fbb67d2c884aaac786c25d027c62ab0a85db69bf0ad561dcc9bf8",
+      "size": 165761
+    },
+    {
+      "path": "assets/avo-20261121-hanyu.jpg",
+      "sha256": "73302b333ba107797157e10a4d2d6507937b5bc8aec05f0fb2a6d341ba7ec51e",
+      "size": 196242
+    },
+    {
+      "path": "assets/avo-20261211-osaka.jpg",
+      "sha256": "b6eb489147f7c069153229dd732bc2d4b14d2dbd2bb0e50b8820ce19c66a1f80",
+      "size": 193917
+    },
+    {
       "path": "assets/brand-3ce.png",
       "sha256": "915bf9f026b157af8d4457af1dc4918da8b682eb537ba334b8d971ef12d2715d",
       "size": 30977
@@ -830,6 +850,91 @@
       "path": "assets/emoji-wave.png",
       "sha256": "847a381e65f18b261c76f59d43582c370b595cd1d485177d6d20b33666048079",
       "size": 31551
+    },
+    {
+      "path": "assets/evt-20231009-yokohama.jpg",
+      "sha256": "cabe67e1f2e498168633b47a609fb56ac998ac6746956e2e96bb7f75ffeef864",
+      "size": 243824
+    },
+    {
+      "path": "assets/evt-20231103-tokyo.jpg",
+      "sha256": "a8eb1af1147f921404725e14d437bb4cba58d02bdfe54c6aa048f923197d721b",
+      "size": 173781
+    },
+    {
+      "path": "assets/evt-20231118-manila.jpg",
+      "sha256": "35abe1d939ede7bdba9b7d9793bee56fb8c773236394950537630766693d090a",
+      "size": 91320
+    },
+    {
+      "path": "assets/evt-20240107-taipei.jpg",
+      "sha256": "3a2fdeb3761d2f9de450c164f8896b54c638388117bd97c6a9cd1e17c57d8930",
+      "size": 132956
+    },
+    {
+      "path": "assets/evt-20240120-macau.jpg",
+      "sha256": "44949f5ceb8d4d140f4fcd7385e2d45ebba2a548fc26ce534487fbcaeddaca1d",
+      "size": 161275
+    },
+    {
+      "path": "assets/evt-20240224-tachikawa.jpg",
+      "sha256": "f3213fe91d73903d70f66aac35200777be594a81d0243541e31dc947257e382d",
+      "size": 216224
+    },
+    {
+      "path": "assets/evt-20240317-ho-chi-minh-city.jpg",
+      "sha256": "3971098d78d47a3d4b84c61d433e40cf29ff16e7708d867dd8f9fb121aa705ce",
+      "size": 276860
+    },
+    {
+      "path": "assets/evt-20240421-hong-kong.jpg",
+      "sha256": "a9f43a5523f2137df452c20bc86c03d753cfc7f7043df50366326219b25fa147",
+      "size": 222381
+    },
+    {
+      "path": "assets/evt-20240515-tokyo.jpg",
+      "sha256": "137fbf47f503ea044aa9c0609f482b94f1a437042e5cb830731704d32555ccef",
+      "size": 90108
+    },
+    {
+      "path": "assets/evt-20240706-hong-kong.jpg",
+      "sha256": "1c4435db844dd7007ae7962a59ef660138d0e7c7787b9bd510c44a6821e7f918",
+      "size": 184351
+    },
+    {
+      "path": "assets/evt-20240818-hong-kong.jpg",
+      "sha256": "1648ae774eedef694a75b816477deeb8ec7587ecaa6c9f7232fc1f66afb42575",
+      "size": 81033
+    },
+    {
+      "path": "assets/evt-20241012-manila.jpg",
+      "sha256": "8c45bd0049af5ee3c4cc160a9fd8341712ab309bf087e6f749fe1869c40d28f2",
+      "size": 241553
+    },
+    {
+      "path": "assets/evt-20241026-new-taipei.jpg",
+      "sha256": "c9e8f54f5e0ee5ffb63257bc77bcd00c212db877c3ab481715bec4444abc4db7",
+      "size": 211982
+    },
+    {
+      "path": "assets/evt-20241113-mexico-city.jpg",
+      "sha256": "cf59662cbfbc39beca3947d69481dcdc0697e2a9ff5759c6444c8914e3184bc8",
+      "size": 235120
+    },
+    {
+      "path": "assets/evt-20241115-sao-paulo.jpg",
+      "sha256": "cd4dc6c739c2549813ba823fd1688e466910e13d3a5da09ace4ad671f4993ad2",
+      "size": 124238
+    },
+    {
+      "path": "assets/evt-20241208-macau.jpg",
+      "sha256": "17264c37a92912ddcf5534a7660296cc5dab7a7b3ba07dd4bad71b00f73dd06b",
+      "size": 164484
+    },
+    {
+      "path": "assets/evt-20250413-chongqing.jpg",
+      "sha256": "fb75f152653f1fe5ca97760ff33363a9e76fd82b7f45bb9bb939c35b7aa92b41",
+      "size": 180622
     },
     {
       "path": "assets/evt-20260112-y-universe-awards.jpg",
