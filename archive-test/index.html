@@ -2538,16 +2538,92 @@
       /* 里程碑双人分开两张图（广州 Jimmy / Sea） */
       .mile-photo.split { display: grid; grid-template-columns: 1fr 1fr; }
       .mile-photo.split img { position: static; width: 100%; height: 100%; min-height: 0; }
+
+      /* ---------- 高光板块（2026-12-13 新增，与商务分开；方案1 时间轴） ---------- */
+      .hl-band { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 18px; margin-top: 8px; }
+      .hl-col { display: contents; }
+      .hl-col:nth-child(1) > * { grid-column: 1; }
+      .hl-col:nth-child(2) > * { grid-column: 2; }
+      .hl-col:nth-child(3) > * { grid-column: 3; }
+      .hl-col:nth-child(4) > * { grid-column: 4; }
+      .hl-year { grid-row: 1; font-family: "Times New Roman", Times, "Noto Serif SC", serif; font-size: 54px; font-weight: 900; line-height: 1.05; margin: 0 0 10px; font-variant-numeric: tabular-nums; }
+      .hl-year.c-jim { color: var(--jim); }
+      .hl-year.c-sea { color: var(--sea); }
+      .hl-year.c-avo { color: var(--avo); }
+      .hl-card { grid-row: 2; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--violet); border-radius: 14px; overflow: hidden; }
+      .hl-card.c-jim { border-top-color: var(--jim); }
+      .hl-card.c-sea { border-top-color: var(--sea); }
+      .hl-card.c-avo { border-top-color: var(--avo); }
+      .hl-card img { width: 100%; height: 148px; object-fit: cover; object-position: 50% 18%; display: block; background: var(--surface-2); }
+      .hl-card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
+      .hl-card h3 { margin: 0; font-size: 20px; font-weight: 900; line-height: 1.3; }
+      .hl-thai { color: var(--ink-2); font-size: 13.5px; line-height: 1.45; }
+      .hl-roles { font-size: 14.5px; font-weight: 600; }
+      .hl-meta { color: var(--ink-2); font-size: 14px; line-height: 1.55; }
+      .hl-hit { margin-top: auto; padding-top: 8px; font-size: 14.5px; font-weight: 700; }
+      .hl-hit.c-jim { color: var(--jim); }
+      .hl-hit.c-sea { color: var(--sea); }
+      .hl-hit.c-avo { color: var(--avo); }
+      .hl-dotcell { grid-row: 3; position: relative; height: 34px; }
+      .hl-dotcell::before { content: ""; position: absolute; left: -9px; right: -9px; top: 50%; height: 2px; margin-top: -1px; background: var(--line); }
+      .hl-col:first-child .hl-dotcell::before { left: 50%; }
+      .hl-col:last-child .hl-dotcell::before { right: 50%; }
+      .hl-dot { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 3px var(--bg); }
+      .hl-dot.c-jim { background: var(--jim); }
+      .hl-dot.c-sea { background: var(--sea); }
+      .hl-dot.c-avo { background: var(--avo); }
+      .hl-node { grid-row: 4; min-height: 76px; }
+      .hl-node-card { border: 1.5px solid var(--violet); background: var(--violet-soft); border-radius: 12px; padding: 10px 14px; font-size: 14.5px; line-height: 1.5; }
+      .hl-node-card strong { font-size: 15.5px; }
+      .hl-node-card .hl-node-sub { color: var(--ink-2); font-size: 13.5px; }
+      .hl-node-card.dashed { border-style: dashed; border-color: var(--avo); background: transparent; }
+      .hl-node-card.dashed strong { color: var(--avo); }
+      .hl-awards { background: var(--dark-band); color: var(--dark-band-ink); border-radius: 18px; padding: 26px 28px 22px; margin-top: 10px; }
+      .hl-awards-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 6px; }
+      .hl-awards-head h3 { margin: 0; font-size: 27px; font-weight: 900; }
+      .hl-awards-head .n { font-family: "Times New Roman", Times, serif; color: #e0b95e; }
+      .hl-awards-sub { color: var(--band-ink-2); font-size: 14.5px; }
+      .hl-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 8px 0 16px; font-size: 13.5px; color: var(--band-ink-2); }
+      .hl-legend span { display: inline-flex; align-items: center; gap: 7px; }
+      .hl-bar { width: 22px; height: 5px; border-radius: 3px; flex: none; }
+      .hl-bar.duo { background: linear-gradient(90deg, #b39df0 0 50%, #7fb0e8 50% 100%); }
+      .hl-bar.jim { background: #b39df0; }
+      .hl-bar.sea { background: #7fb0e8; }
+      .hl-award-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 36px; }
+      .hl-award { display: flex; gap: 12px; padding: 9px 0; border-top: 1px solid var(--band-line); align-items: flex-start; }
+      .hl-award .hl-bar { width: 5px; height: 34px; margin-top: 3px; }
+      .hl-award .hl-bar.duo { background: linear-gradient(180deg, #b39df0 0 50%, #7fb0e8 50% 100%); }
+      .hl-award-year { font-family: "Times New Roman", Times, serif; font-weight: 900; font-size: 17px; color: #e0b95e; min-width: 44px; font-variant-numeric: tabular-nums; }
+      .hl-award-main { font-size: 15.5px; line-height: 1.5; }
+      .hl-award-main strong { font-weight: 700; }
+      .hl-award-sub { color: var(--band-ink-2); font-size: 13.5px; }
+      .hl-notes { margin-top: 18px; border: 1.5px dashed var(--line); border-radius: 14px; padding: 16px 20px 12px; }
+      .hl-notes h3 { margin: 0 0 8px; font-size: 17px; font-weight: 900; }
+      .hl-notes ul { margin: 0; padding-left: 20px; color: var(--ink-2); font-size: 14px; line-height: 1.7; }
+      @media (max-width: 900px) {
+        .hl-band { grid-template-columns: 1fr; gap: 0; }
+        .hl-col:nth-child(n) > * { grid-column: 1; }
+        .hl-year { grid-row: auto; font-size: 40px; margin: 26px 0 8px; }
+        .hl-col:first-child .hl-year { margin-top: 4px; }
+        .hl-card { grid-row: auto; flex-direction: row; }
+        .hl-card img { width: 118px; height: auto; min-height: 150px; flex: none; }
+        .hl-dotcell { display: none; }
+        .hl-node { grid-row: auto; min-height: 0; margin-top: 10px; }
+        .hl-node:empty { display: none; }
+        .hl-award-list { grid-template-columns: 1fr; }
+        .hl-awards { padding: 20px 18px 14px; }
+      }
     </style>
   </head>
   <body>
     <nav class="topnav" aria-label="大类导航">
       <div class="topnav-inner">
         <a class="brand" href="#overview"><img class="brand-js" src="assets/jimmysea-js-logo.png" alt="JimmySea 官方 JS logo" /><img class="brand-agnes" src="assets/agnes-logo-2026-12-09.png" alt="Agnes 的 logo" /><span>JSA宇宙</span></a>
-        <div class="cat-tabs" role="group" aria-label="四大类">
+        <div class="cat-tabs" role="group" aria-label="五大类">
           <button type="button" class="cat-tab on" data-cat-tab="schedule" aria-pressed="true"><span class="tab-ico" aria-hidden="true">📅</span>行程</button>
           <button type="button" class="cat-tab" data-cat-tab="works" aria-pressed="false"><span class="tab-ico" aria-hidden="true">🎬</span>作品</button>
           <button type="button" class="cat-tab" data-cat-tab="business" aria-pressed="false"><span class="tab-ico" aria-hidden="true">💼</span>商务</button>
+          <button type="button" class="cat-tab" data-cat-tab="highlights" aria-pressed="false"><span class="tab-ico" aria-hidden="true">✨</span>高光</button>
           <button type="button" class="cat-tab" data-cat-tab="play" aria-pressed="false"><span class="tab-ico" aria-hidden="true">🎡</span>互动</button>
         </div>
         <button type="button" class="theme-btn" aria-haspopup="menu" aria-expanded="false" aria-label="切换主题配色"><span class="theme-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="theme-btn-name">主题</span></button>
@@ -2563,6 +2639,7 @@
       <button type="button" class="cat-tab on" data-cat-tab="schedule" aria-pressed="true"><span class="tab-ico" aria-hidden="true">📅</span>行程</button>
       <button type="button" class="cat-tab" data-cat-tab="works" aria-pressed="false"><span class="tab-ico" aria-hidden="true">🎬</span>作品</button>
       <button type="button" class="cat-tab" data-cat-tab="business" aria-pressed="false"><span class="tab-ico" aria-hidden="true">💼</span>商务</button>
+      <button type="button" class="cat-tab" data-cat-tab="highlights" aria-pressed="false"><span class="tab-ico" aria-hidden="true">✨</span>高光</button>
       <button type="button" class="cat-tab" data-cat-tab="play" aria-pressed="false"><span class="tab-ico" aria-hidden="true">🎡</span>互动</button>
     </nav>
 
@@ -3449,7 +3526,7 @@
               <span class="sep">/</span><span class="cur">商务</span>
               <span class="ph-nav">
                 <button type="button" data-cat-tab="works">← 作品</button>
-                <button type="button" data-cat-tab="play">互动 →</button>
+                <button type="button" data-cat-tab="highlights">高光 →</button>
               </span>
             </div>
             <h2 class="ph-title">商务档案</h2>
@@ -3657,6 +3734,160 @@
 
       </div>
 
+      <div class="cat-pane" id="cat-highlights" data-cat-pane="highlights" aria-label="高光" hidden>
+        <div class="pane-hero">
+          <img class="ph-img" src="assets/evt-20260112-y-universe-awards.jpg" alt="Y Universe Awards 2025 现场，Jimmy 与 Sea 深色西装站在活动背景板前合照" style="object-position:50% 26%" loading="eager" decoding="async" />
+          <div class="ph-fade" aria-hidden="true"></div>
+          <div class="ph-inner">
+            <div class="ph-crumb">
+              <button type="button" data-cat-tab="schedule">首页</button>
+              <span class="sep">/</span><span class="cur">高光</span>
+              <span class="ph-nav">
+                <button type="button" data-cat-tab="business">← 商务</button>
+                <button type="button" data-cat-tab="play">互动 →</button>
+              </span>
+            </div>
+            <h2 class="ph-title">✨ 高光</h2>
+            <p class="ph-sub">2022 → 2026 双人整剧节点与主要获奖，单独成册。</p>
+            <div class="ph-pills"><span class="ph-pill">双人整剧 3 部已播</span><span class="ph-pill">主要获奖 10 项</span><span class="ph-pill">《小保护》12.19 首播</span></div>
+            <div class="ph-stats"><span class="ph-stat duo"><span class="n">3</span><span class="l">部已播整剧</span></span><span class="ph-stat gold"><span class="n">10</span><span class="l">项主要获奖</span></span><span class="ph-stat"><span class="n">2.3M+</span><span class="l">MMP 大结局 X 帖</span></span></div>
+          </div>
+        </div>
+        <div class="artist-row" aria-label="成员">
+          <span class="ar-label">3 位成员</span>
+          <span class="artist-chip jim"><img src="assets/profile-jimmy.jpg" alt="Jimmy 头像" loading="lazy" />Jimmy<small>🥑 papa Jimmu</small></span>
+          <span class="artist-chip sea"><img src="assets/profile-sea.jpg" alt="Sea 头像" loading="lazy" />Sea<small>🌊 papa Nong Sea</small></span>
+          <span class="artist-chip avo"><img src="assets/profile-avocean.jpg" alt="Avocean 窝窝头像" loading="lazy" />Avocean<small>🛟 窝窝</small></span>
+        </div>
+
+        <nav class="subnav" aria-label="高光板块导航">
+          <button type="button" class="chip" data-chip-target="hl-timeline">整剧时间轴</button>
+          <button type="button" class="chip" data-chip-target="hl-awards">奖项带</button>
+          <button type="button" class="chip" data-chip-target="hl-notes">待核实</button>
+        </nav>
+
+      <!-- ============ 高光 · 整剧时间轴 ============ -->
+      <section id="hl-timeline">
+        <div class="sec-head">
+          <h2>整剧时间轴</h2>
+          <span class="sec-sub">2022 → 2026 · 双人主演</span>
+        </div>
+        <p class="sec-lede">平台一路走：YouTube 全球同步（2022–23）→ Viu（2025）→ OneD（2026）。</p>
+        <div class="hl-band">
+          <div class="hl-col">
+            <p class="hl-year c-jim">2022</p>
+            <article class="hl-card c-jim">
+              <img src="assets/film-vice-versa.jpg" alt="Vice Versa 官方海报" loading="lazy" decoding="async" />
+              <div class="hl-card-body">
+                <h3>Vice Versa</h3>
+                <span class="hl-thai">รักสลับโลก</span>
+                <span class="hl-roles">Puen / Tun · Talay / Tess</span>
+                <span class="hl-meta">12 集 · GMM25 + YouTube 全球同步<br />2022-07-16 – 10-01 · 周六 20:30 ICT</span>
+                <span class="hl-hit c-jim">EP1 收视 0.239 · 全剧最高</span>
+              </div>
+            </article>
+            <div class="hl-dotcell" aria-hidden="true"><span class="hl-dot c-jim"></span></div>
+            <div class="hl-node"></div>
+          </div>
+          <div class="hl-col">
+            <p class="hl-year c-sea">2023</p>
+            <article class="hl-card c-sea">
+              <img src="assets/film-last-twilight.jpg" alt="Last Twilight 官方海报" loading="lazy" decoding="async" />
+              <div class="hl-card-body">
+                <h3>Last Twilight</h3>
+                <span class="hl-thai">ภาพนายไม่เคยลืม</span>
+                <span class="hl-roles">Mhok · Day</span>
+                <span class="hl-meta">12 集 · GMM25 + YouTube 全球同步<br />2023-11-10 – 2024-01-26 · 周五 20:30 ICT</span>
+                <span class="hl-hit c-sea">ContentAsia 金奖 · Maya 年度剧</span>
+              </div>
+            </article>
+            <div class="hl-dotcell" aria-hidden="true"><span class="hl-dot c-sea"></span></div>
+            <div class="hl-node">
+              <div class="hl-node-card"><strong>2023 · Our Skyy 2 续篇 2 集</strong><br /><span class="hl-node-sub">PuenTalay 篇 · GMM25 + YouTube · 2023-05-10 – 05-11，非整剧</span></div>
+            </div>
+          </div>
+          <div class="hl-col">
+            <p class="hl-year c-jim">2025</p>
+            <article class="hl-card c-jim">
+              <img src="assets/film-my-magic-prophecy.jpg" alt="My Magic Prophecy 官方海报" loading="lazy" decoding="async" />
+              <div class="hl-card-body">
+                <h3>My Magic Prophecy</h3>
+                <span class="hl-thai">ทำนายทายทัพ</span>
+                <span class="hl-roles">Dr. Thapfah (Thap) · Inthu (In)</span>
+                <span class="hl-meta">10 集 · GMM25 + Viu<br />2025-07-27 – 09-28 · 周日 20:30 ICT</span>
+                <span class="hl-hit c-jim">大结局 X 帖 2.3M+ · 74 地区上榜</span>
+              </div>
+            </article>
+            <div class="hl-dotcell" aria-hidden="true"><span class="hl-dot c-jim"></span></div>
+            <div class="hl-node"></div>
+          </div>
+          <div class="hl-col">
+            <p class="hl-year c-avo">2026</p>
+            <article class="hl-card c-avo">
+              <img src="assets/saveyou-trailer-poster.jpg" alt="《小保护》I Will Always Save You 正式预告片画面：Jimmy 与 Sea 近距离对视" loading="lazy" decoding="async" />
+              <div class="hl-card-body">
+                <h3>I Will Always Save You《小保护》</h3>
+                <span class="hl-thai">โปรดอยู่ในความคุ้มครองของป้องปืน</span>
+                <span class="hl-roles">Pongpuen · Pepper</span>
+                <span class="hl-meta">10 集 · GMM25 + OneD 回放<br />周六 20:30 ICT</span>
+                <span class="hl-hit c-avo">2026-12-19 首播</span>
+              </div>
+            </article>
+            <div class="hl-dotcell" aria-hidden="true"><span class="hl-dot c-avo"></span></div>
+            <div class="hl-node">
+              <div class="hl-node-card dashed"><strong>Music Box · 待播</strong><br /><span class="hl-node-sub">合集剧 Boys 4 Moms 篇章之一 · 待公布 · 口径等 khun yai 定</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 高光 · 奖项带 ============ -->
+      <section id="hl-awards">
+        <div class="sec-head">
+          <h2>奖项带</h2>
+          <span class="sec-sub">获奖为主 · 提名不进计数</span>
+        </div>
+        <div class="hl-awards">
+          <div class="hl-awards-head">
+            <h3>主要获奖 <span class="n">10</span> 项</h3>
+            <span class="hl-awards-sub">双人 / 剧集 8 · 个人 2（提名不计）</span>
+          </div>
+          <div class="hl-legend" aria-label="颜色图例">
+            <span><i class="hl-bar duo" aria-hidden="true"></i>双人 / 剧集</span>
+            <span><i class="hl-bar jim" aria-hidden="true"></i>Jimmy 🥑</span>
+            <span><i class="hl-bar sea" aria-hidden="true"></i>Sea 🌊</span>
+          </div>
+          <ul class="hl-award-list">
+            <li class="hl-award"><i class="hl-bar duo" aria-hidden="true"></i><span class="hl-award-year">2024</span><span class="hl-award-main"><strong>Kom Chad Luek Awards</strong> · Clear Face Couple<br /><span class="hl-award-sub">Jimmy + Sea</span></span></li>
+            <li class="hl-award"><i class="hl-bar duo" aria-hidden="true"></i><span class="hl-award-year">2024</span><span class="hl-award-main"><strong>ContentAsia Awards</strong> · Best Asian LGBTQ+ Programme — Gold<br /><span class="hl-award-sub">Last Twilight</span></span></li>
+            <li class="hl-award"><i class="hl-bar duo" aria-hidden="true"></i><span class="hl-award-year">2024</span><span class="hl-award-main"><strong>Maya TV Awards</strong> · Series of the Year<br /><span class="hl-award-sub">Last Twilight</span></span></li>
+            <li class="hl-award"><i class="hl-bar duo" aria-hidden="true"></i><span class="hl-award-year">2024</span><span class="hl-award-main"><strong>HOWE Awards</strong> · Hottest Series<br /><span class="hl-award-sub">Last Twilight</span></span></li>
+            <li class="hl-award"><i class="hl-bar duo" aria-hidden="true"></i><span class="hl-award-year">2024</span><span class="hl-award-main"><strong>Y Entertain Awards</strong> · Best BL Series of the Year<br /><span class="hl-award-sub">Last Twilight</span></span></li>
+            <li class="hl-award"><i class="hl-bar duo" aria-hidden="true"></i><span class="hl-award-year">2024</span><span class="hl-award-main"><strong>Y Universe Awards</strong> · Best Series of the Year<br /><span class="hl-award-sub">Last Twilight</span></span></li>
+            <li class="hl-award"><i class="hl-bar sea" aria-hidden="true"></i><span class="hl-award-year">2024</span><span class="hl-award-main"><strong>Y Universe Awards</strong> · Best Leading Actor<br /><span class="hl-award-sub">Sea 🌊 · Last Twilight</span></span></li>
+            <li class="hl-award"><i class="hl-bar duo" aria-hidden="true"></i><span class="hl-award-year">2025</span><span class="hl-award-main"><strong>Thailand Headlines Person of the Year</strong> · Culture and Entertainment<br /><span class="hl-award-sub">Jimmy + Sea · 2025-12-16</span></span></li>
+            <li class="hl-award"><i class="hl-bar duo" aria-hidden="true"></i><span class="hl-award-year">2026</span><span class="hl-award-main"><strong>Y Universe Awards 2025</strong> · The Best BL Series<br /><span class="hl-award-sub">My Magic Prophecy · 2026-01-12 公布</span></span></li>
+            <li class="hl-award"><i class="hl-bar jim" aria-hidden="true"></i><span class="hl-award-year">2026</span><span class="hl-award-main"><strong>The Viral Hits Awards 2025</strong> · Best BL Actor of the Year<br /><span class="hl-award-sub">Jimmy 🥑 · 获奖作品栏待核实</span></span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ 高光 · 待核实 ============ -->
+      <section id="hl-notes">
+        <div class="hl-notes">
+          <h3>待核实 · 等 khun yai 定</h3>
+          <ul>
+            <li>收视全表待核实：Last Twilight / My Magic Prophecy 泰收视（Nielsen）未检索到可靠全表，Vice Versa 个别集待原表复核。</li>
+            <li>Music Box 口径等 khun yai 定：合集剧 Boys 4 Moms 篇章之一，角色、集数、平台、播出时间均待公布。</li>
+            <li>幕后奖是否收录等 khun yai 定：Last Twilight 导演 / 编剧 / 剪辑等幕后获奖暂未进奖项带。</li>
+            <li>The Viral Hits Awards 2025 Jimmy 获奖作品栏、颁奖日期待核实；早期奖项（2022–2023）待泰文源补查。</li>
+            <li>提名不进获奖计数：Vice Versa、Last Twilight、My Magic Prophecy 与双人提名暂未单列，是否展示等 khun yai 定。</li>
+          </ul>
+        </div>
+      </section>
+
+      </div>
+
       <div class="cat-pane" id="cat-play" data-cat-pane="play" aria-label="互动" hidden>
         <div class="pane-hero">
           <img class="ph-img" src="assets/merch-dreamscape-fancon-collectible-random-card.jpg" alt="Jimmy Sea Dreamscape Fancon 官方小卡卡包，粉色梦境风包装" style="object-position:34% 46%" loading="eager" decoding="async" />
@@ -3666,7 +3897,7 @@
               <button type="button" data-cat-tab="schedule">首页</button>
               <span class="sep">/</span><span class="cur">互动</span>
               <span class="ph-nav">
-                <button type="button" data-cat-tab="business">← 商务</button>
+                <button type="button" data-cat-tab="highlights">← 高光</button>
                 <button type="button" data-cat-tab="schedule">行程 →</button>
               </span>
             </div>
@@ -3851,6 +4082,7 @@
           <li>小保护拍戏进度与照片：剧方官方账号 @alwayssaveyou 与导演 Jo 本人发布；进度拍到 Q23（12 月 9 日，已确认：导演 Jo 本人发帖 + IG 故事 Q23 贴纸）；Q22（12 月 8 日，待确认：剧组故事图带 Q22 贴纸，非官号/导演本人发布）；Q21（12 月 7 日，已确认，官帖待发，官图待补）；Q20 于 12 月 4 日拍摄（2026-12-09 定版），官号 12 月 7 日泰时 21:16 发双人剧照（居家场景，<a href="https://www.instagram.com/p/Dgpn2YpEwco/" target="_blank" rel="noopener">instagram.com/p/Dgpn2YpEwco</a>），官图已收 2 张（居家 + 厨房场景）；Q18 定版 11 月 30 日、官号帖 2026-12-01 发出，Q19（12 月 1 日拍摄）官号帖 12 月 2 日发出，两组轮播各 2 张已于 12 月 3 日归档；Q22 收 1 张、Q23 收 1 张，另收 2026-12-12 导演 Jo X 发布的沙发戏幕后 BTS 1 张（非新拍戏日、不计 Q），照片总数 59 张。</li>
           <li>12 月行程：GMMTV 官方 12 月行程图、品牌与商场官方发布逐项核对（2026-12-07 审计同步）。12/12 马德里 White Christmas 2026: Jimmy Sea Madrid Fan Meeting（Paul VI Foundation auditorium，当地时间 16:30 CET）已开票，Ticketmelon / Billetto 约 €56.4–460.27；12/31 ROAD TO EM DISTRICT BANGKOK EXTRAVAGANZA COUNTDOWN 2027（泰时 22:00 为商场官方阵容帖时间）计入合体总数。窝窝 12 月工作 10 天（按天计；12/2 两条 Reel、12/6 MEDIHEAL、12/7 THE MALL LIFESTORE POP CUTIES 商场出场——商场官方 @themalllifestore 发布、12/9 SEA LIFE Bangkok「Ocean of Wonders」、12/11 大阪快闪店到场日、12/12–13 CHARACTER EXPO IN RINKU 2026 两天、12/25 SF Friends Screening 一家三口观影、12/31 Siam Paragon Giggle Gang 跨年），全年 Avocean 共 78 天（按天计；另 9 项待核实未计入）。大阪快闪店：窝窝到场日 12/11（日本时间 14:00–15:00 来店 + 1:1 拍照会，心斋桥 Organic Building，问候时段待官方放出）；快闪店 12/4 起周边在售，但 12/4–5 窝窝本人不在场。Rinku 已确认：舞台日本时间 11:00–11:05，Asahi Chintai Rinku Stage + Rinku Ice Park。窝窝 12/31 泰时 21:00 在 Parc Paragon MF 随 Giggle Gang 阵容跨年，与 papa 们的 EM District 分开两地。12/19《小保护》首映活动 Save the First Date 为 GMMTV 官宣场次，计入合体总数；EP1（12/19）与 EP2（12/26）为播出安排，已同步记于小保护专区，并在时间线与日历视图中改用电视符号单列为「播出」标记、注明集数，不计入活动总数（合体 58 / Jimmy 90 / Sea 108）。注：官方 home 行程表所列 12/26 EP2 时间与预告片官方播出信息不一致，本站播出时间按预告片官方信息记载（GMM25 泰时 20:30、OneD 泰时 21:30）。</li>
           <li>口径：A 版只计公开活动（合体 56 / Jimmy 87 / Sea 103）；B 版再加已核实参与人条目与 2/22 窝窝生日，再加 12 月已确认行程（合体 58 / Jimmy 90 / Sea 108；Avocean 78 天，按天计）。一家三口口径（2026-12-09 重算）：Jimmy、Sea、Avocean 同属同一活动节目（同一舞台段、放映、见面会、综艺集数，或同一活动的不同节目段）计一家三口；仅吉祥物区展示不计（如 LOL Fan Fest）。B 版合体 58 = 纯双人 38 + 一家三口 20；Jimmy 90 = 一家三口 20 + 双人 38 + 单人 32；Sea 108 = 20 + 38 + 50；Avocean 78 天 = 一家三口 20 + 与 papa 同台 9 + solo 49。2026-12-09 X 全年校对补录：Jimmy +1（3/9 Barenbliss 直播）、Sea +3（2/3《FACE OFF》、8/20 Lifestyle Asia 50 ICONS、9/1 Garnier Witty Academy S2 EP.2）、Avocean solo +9 天（3 月 THE MALL SUMMER-CATION 巡游 3 天、GMMTV FANIVAL FUNDAY 4 天、6/1 Shopee Live、9/30 ARM SHARE EP.214），另 6/6 City of Pets 与 7/24 MOANA 补计窝窝与 papa 同台（+2 天）。2026-12-09 理肤泉核查：7/5 La Roche-Posay Effaclar Supramolecular 发布活动（One Bangkok Parade Square G 层，泰时 14:00）官方阵容含 Sea 与 Avocean，Avocean 在主舞台与 Sea 互动采访、合影，计与 papa 同台（来源：<a href="https://www.facebook.com/LaRochePosayThailand/posts/pfbid0oW5cK8cWVhcrb5XtuJmFd3AHwbL4PCZr92FJEHUid89zRa25rXSAbPDK1z4yNo9cl" target="_blank" rel="noopener">品牌官方官宣帖</a>、<a href="https://www.facebook.com/LaRochePosayThailand/posts/pfbid026tRVqf33tGiCrACr1z858WE69aYjUzrgmY9Nk3ivQfMT9hcPM9Xavfe8ugvjr8ifl" target="_blank" rel="noopener">品牌官方回顾帖</a>、<a href="https://www.instagram.com/reel/DaaaP2NyMzb/" target="_blank" rel="noopener">Parade at One Bangkok 官方 Reel</a>）。窝窝工作量按天计：多日活动逐日计入（TCEX 3天、Character Fest 2天、Fanival 5天、羽生 2天、Rinku 2天）；一家三口按活动计 20 场（均为单日）；Jimmy/Sea 计数不变。本次重算纠正：2/8 Mascot Games（Japan Expo Thailand）JimmySea 未出席（2025 照片混淆），改窝窝 solo（合体、Jimmy、Sea 各 −1）；3/28 The Mall Korat 双人与窝窝同场合并为一家三口 1 项；《STAY AWAKE》EP.3（7/30）改一家三口合体；另核实 2/9、3/15、4/5、4/9、4/24、5/1、6/23、10/4、11/3 等场窝窝同场，升级一家三口。12/19 首映窝窝出席未核实，按双人计。2026-12-09 定版修订：上海两场签售（Sea 6/13、Jimmy 6/14）延期后于 2026-08-18 被主办方取消、未举办，不计入（Jimmy 6/14 此前误计，已删除）；9/24 华为 WATCH GT 7 发布会（EMSPHERE）为 Jimmy 与 Sea 双人出席，改按合体计；Q20 定版 12 月 4 日。2026-12-09 官方核查修订：综艺按集计入出席者（双人嘉宾集计合体）——《STAY AWAKE》全季 5 集隔周播出（EP.1 7/2、EP.2 7/16、EP.3 7/30、EP.4 8/13、EP.5 8/27），Jimmy 常驻 5 集，Sea 仅 EP.3（7/30）嘉宾，Avocean 为 EP.3（7/30）与 EP.4（8/13）嘉宾；补录 ARM SHARE EP.199（3/11，Jimmy + Sea + Avocean）、EP.200（3/25，Sea）、EP.203（5/6，Sea）、Trend to ร่างทอง EP.1（3/22，Sea）、แก้เกมโกง NEXT GEN EP.4（7/12，Jimmy + Sea 双人嘉宾，计合体）、3เกลอชวน EAT EP.4（9/25，Jimmy）；School Rangers EP.16（3/7）、GMMTV LIVE HOUSE（6/2）、Sea EFM Fandom Live（4/9）经官方核查不成立，已移除；Avocean 补录群马 Local Character Carnival 第 2 天（9/27，第 1 天为 9/26）与 GMMTV STARLYMPICS（11/28，窝窝出场，多方佐证），呵叻 The Mall Korat 场次日期更正为 3/28（17:00）；Avocean 8 月娃娃活动为 Character Fest Thailand 第 2 届（8/15、8/17 两天出场）；2026 年 9 月无书展；另有 9 项待核实未计入（BOOK EXPO 2026 10/15、10/18——该展实际展期为 10/23–11/01；东京 SHIBUYA109 快闪 7/25、7/26、8/2、8/8、8/9、8/23 共 6 天；8/30 GMMTV LIVE HOUSE 吉祥物日——X 月度海报未读到，待核实后另行补计）；中国香港 DREAMSCAPE Fancon Day 1（7/17）与 Day 2（7/18）日历分别显示、计 1 项。2026-12-07 数据可靠性审计裁决：11/5 GMMTV Live House 当期嘉宾为 Tay / Tu / Ciize，非 JimmySea 活动，已从时间线移除、合体数减 1；11/7 马来西亚 Pop Up（Sea 签名会 14:00–15:30、Avocean 拍照会 16:00–17:00，马来西亚时间）与 11/11 MOON SERUM MOMENT WITH SEA &amp; AVOCEAN（TikTok Shop 线上直播，泰时 18:00–19:00）补计窝窝出场；11/27 TOSHIBA OriginTech（SCB Next Tech，Siam Paragon 4 楼）计入 Jimmy 个人；11/12 House of TEA+ 与 11/18 GrabFood Mega Gale 确认为窝窝已确认条目；11/18 Adman Awards & Symposium 2026（Samyan Mitrtown Hall）经 @avocean.gmmtv 官方帖核实，计入窝窝 solo；12/3 品牌拼写 SmartHeart，整场泰时 19:30–21:30（Jimmy + Lunar 段 20:00–21:00，19:30 正式开播），按 Jimmy 个人计；12/20 普吉 Infinity Medical Clinic 按 Sea 个人计、12/25 SF 观影按合体计、12/7 men's uno 中国香港 12 月号封面（Sea 个人，Balenciaga 服装，摄影 Bert Sivakorn，官方图取自 <a href="https://www.instagram.com/p/DgohhgUp3fi/" target="_blank" rel="noopener">@mensuno.asia 封面帖</a> 等 4 帖；采访提 2027 年初带 Avocean 再度登陆大马）按 Sea 个人计。2027-01-31 吉隆坡 Sea + Avocean 见面会（马来西亚时间 18:00，票价 RM368–1,288）为明年行程，不计入 2026 年总数。CK 纽约行程只计 9/11 大秀 1 项，9/15 拍摄为同行不单独计。Jimmy 8 月无月度海报，该月可能仍有遗漏；上海签售会两场（Sea 6/13、Jimmy 6/14）均已取消未办，未计入。2026-12-09 裁定：伴侣出席里程碑不计——1/18 Jimmy 毕业典礼 Sea 到场献花不计 Sea 个人、不计合体，维持 Jimmy 个人里程碑；4/26 Sea 生日活动 Jimmy 上台献蛋糕不计 Jimmy 个人、不计合体，维持 Sea 个人；毕业场馆仅保留法政官方 Kittiyakan 大楼。该裁定本身不改变计数。2026-12-09 商务核对修订：补 11/19 NU FORMULA 直播（Jimmy 个人 +1）；9/6 NEKKO Pick a Cat Card 核实窝窝上台同台游戏合影（GMMTV 官方行程表 + NEKKO 官方预告/回顾实锤），由双人升级一家三口。最终计数：合体 58（一家三口 20、纯双人 38）/ Jimmy 90 / Sea 108 / Avocean 78 天。</li>
+          <li>高光板块（2026-12-13 新增，与商务分开）：整剧节点与 10 项主要获奖按公开检索盘点（剧集与奖项条目多源交叉；MMP 大结局 X 数据为 GMMTV 官方帖 2025-09-30 口径；Vice Versa 收视为 Nielsen 转载）。收视全表、Music Box 口径、幕后奖是否收录等待核实项已在高光板块小字标注，提名不进获奖计数。</li>
           <li>STARLYMPICS 总冠军归属 GMMTV 官方尚未宣布，新闻站报道的 Shadow Eagle 3–1 未经官方确认，本站按“未确认”记载。</li>
           </ul>
         </details>
