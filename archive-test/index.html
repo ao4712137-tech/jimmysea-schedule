@@ -285,6 +285,22 @@
       .profile-head { margin: 28px 0 14px; }
       .profile-head h3 { font-size: 24px; font-weight: 900; margin: 0; }
       .profile-head p { color: var(--ink-2); font-size: 15px; margin: 2px 0 0; }
+      .avo-voice { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 12px; }
+      .avo-voice-btn {
+        display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+        padding: 8px 18px 8px 12px; border: 1px solid var(--avo); border-radius: 999px;
+        background: var(--avo-soft); color: var(--avo); font-family: inherit;
+        font-size: 15px; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent;
+      }
+      .avo-voice-btn .av-ico {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 28px; height: 28px; border-radius: 50%; background: var(--avo);
+        color: #fff; font-size: 12px; line-height: 1; flex: none;
+      }
+      .avo-voice-btn.playing { background: var(--avo); color: #fff; }
+      .avo-voice-btn.playing .av-ico { background: #fff; color: var(--avo); }
+      .avo-voice-src { font-size: 12.5px; color: var(--ink-2); }
+      .avo-voice-src a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; }
       .profile-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
       .profile-card {
         background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
@@ -2299,7 +2315,7 @@
           rgb(12 10 18 / .08) 0%, rgb(12 10 18 / 0) 34%,
           rgb(12 10 18 / .55) 68%, rgb(12 10 18 / .88) 100%);
       }
-      .overview-mag .stat.duo  { --slide-img: url("assets/mile-2026-06-21-singapore-dreamscape.jpg"); --slide-pos: 50% 26%; --slide-accent: #d9c8ff; }
+      .overview-mag .stat.duo  { --slide-img: url("assets/overview-duo-pink.jpg"); --slide-pos: 50% 30%; --slide-accent: #ffd3e8; }
       .overview-mag .stat.trio { --slide-img: url("assets/mile-2026-10-28-mexicocity-fanmeeting.jpg"); --slide-pos: 50% 40%; --slide-accent: #a7dcb5; }
       .overview-mag .stat.jim  { --slide-img: url("assets/profile-jimmy.jpg"); --slide-pos: 50% 16%; --slide-accent: #cdbcf5; }
       .overview-mag .stat.seap { --slide-img: url("assets/profile-sea.jpg"); --slide-pos: 50% 14%; --slide-accent: #a9cdf2; }
@@ -2346,7 +2362,7 @@
         .overview-mag { border-radius: 14px; }
         .overview-mag .sec-head { padding: 20px 18px 12px; }
         .overview-mag .stat { height: min(104vw, 430px); }
-        .overview-mag .stat.duo { --slide-pos: 50% 22%; }
+        .overview-mag .stat.duo { --slide-pos: 50% 28%; }
         .overview-mag .stat.trio { --slide-pos: 50% 34%; }
         .overview-mag .stat.jim { --slide-pos: 50% 10%; }
         .overview-mag .stat.seap { --slide-pos: 50% 8%; }
@@ -2612,6 +2628,13 @@
         <div class="profile-head">
           <h3>成员介绍</h3>
           <p>JimmySea 与他们的儿子 Avocean。</p>
+          <div class="avo-voice">
+            <button type="button" class="avo-voice-btn" id="avoVoiceBtn" aria-pressed="false" aria-label="播放：窝窝介绍一家三口">
+              <span class="av-ico" aria-hidden="true">▶</span><span>窝窝介绍一家三口</span>
+            </button>
+            <span class="avo-voice-src">来源：<a href="https://www.youtube.com/watch?v=Kp021RJzi70" target="_blank" rel="noopener">StarToday 采访</a></span>
+            <audio id="avoVoiceAudio" src="assets/avocean-fullname-clip.mp3" preload="none"></audio>
+          </div>
         </div>
         <div class="profile-grid">
           <article class="profile-card jim">
@@ -4821,7 +4844,7 @@
     var EVENT_PHOTO = [
       [/MOON SERUM MOMENT WITH SEA & AVOCEAN/, "assets/evt-20261111-moon-serum.jpg", "MOON SERUM MOMENT WITH SEA & AVOCEAN（欧莱雅）活动现场，Sea 与窝窝合照"],
       [/Maybelline Tanghulu Live Festival/, "assets/evt-20261120-maybelline.jpg", "Maybelline Tanghulu Live Festival 直播现场，Sea 红色皮马甲比心"],
-      [/NESCAFÉ 直播/, "assets/evt-20261204-nescafe.jpg", "NESCAFÉ 直播现场，Jimmy 与 Sea 贴脸合影"],
+      [/NESCAFÉ 直播/, "assets/evt-20261204-nescafe.jpg", "NESCAFÉ 直播当天三人自拍"],
       [/毕业典礼/, "assets/mile-2026-01-18-jimmy-graduation.jpg", "Jimmy 毕业典礼，学位服捧证书"],
       [/澳网决赛/, "assets/mile-2026-02-01-melbourne-ralph-lauren-ao.jpg", "Jimmy 墨尔本 Ralph Lauren × 澳网决赛"],
       [/FANDAY 30/, "assets/mile-2026-03-21-tokyo-fanday30.jpg", "东京 GMMTV FANDAY 30 双人舞台"],
@@ -6961,6 +6984,25 @@
       }
       sync();
     })();
+    </script>
+    <script>
+      (function () {
+        var btn = document.getElementById('avoVoiceBtn');
+        var audio = document.getElementById('avoVoiceAudio');
+        if (!btn || !audio) return;
+        var ico = btn.querySelector('.av-ico');
+        function sync() {
+          var playing = !audio.paused && !audio.ended;
+          btn.classList.toggle('playing', playing);
+          btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+          btn.setAttribute('aria-label', (playing ? '暂停' : '播放') + '：窝窝介绍一家三口');
+          ico.textContent = playing ? '❚❚' : '▶';
+        }
+        btn.addEventListener('click', function () {
+          if (audio.paused || audio.ended) { audio.play(); } else { audio.pause(); }
+        });
+        ['play', 'pause', 'ended'].forEach(function (ev) { audio.addEventListener(ev, sync); });
+      })();
     </script>
   </body>
 </html>
