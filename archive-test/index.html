@@ -8,7 +8,7 @@
     <!-- 字体尽早发现+连接；display=optional：字体没赶上首帧就整页用度量对齐的本地回退，不再加载后换字体跳动；缓存命中时直接用 Noto -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=optional" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=optional" rel="stylesheet" />
     <title>JSA宇宙 · JimmySea × Avocean 2026</title>
     <script>
     /* 主题：访客手动选择优先（存 localStorage），没选过则跟随系统深浅（浅色->纯白，深色->深色） */
@@ -2613,6 +2613,27 @@
         .hl-award-list { grid-template-columns: 1fr; }
         .hl-awards { padding: 20px 18px 14px; }
       }
+
+      /* ---------- 高光 · 重要商务海报风（fanclub 精修2 居中海报，2026-12-13） ---------- */
+      .hl-poster { position: relative; overflow: hidden; border-radius: 18px; padding: 34px 30px 26px; color: #f4efff; background: radial-gradient(120% 90% at 50% 0%, #5b3ea8 0%, #2a1656 45%, #150a33 100%); }
+      .hl-poster-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; opacity: .34; filter: saturate(.85); }
+      .hl-poster-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(21,10,51,.55), rgba(21,10,51,.82) 55%, rgba(21,10,51,.94)); }
+      .hl-poster > *:not(.hl-poster-bg):not(.hl-poster-shade) { position: relative; }
+      .hl-poster-head { text-align: center; margin-bottom: 8px; }
+      .hl-poster-eyebrow { display: flex; justify-content: space-between; letter-spacing: .34em; font-size: 12px; color: #cdbcf5; font-weight: 700; }
+      .hl-poster-eyebrow .yr { color: #e0b95e; letter-spacing: .3em; }
+      .hl-poster .hl-poster-title { font-family: "Times New Roman", Times, "Noto Serif SC", serif; font-size: clamp(38px, 7vw, 64px); letter-spacing: .06em; font-weight: 500; margin: 18px 0 0; color: #fff; line-height: 1.05; }
+      .hl-poster-script { font-family: "Pinyon Script", "Snell Roundhand", cursive; font-size: clamp(34px, 6vw, 54px); color: #c9a8ff; margin: -14px 0 6px; text-shadow: 0 0 22px rgba(160,110,255,.65); line-height: 1.2; }
+      .hl-poster .hl-poster-sub { letter-spacing: .42em; font-size: 13px; color: #d9cdf7; margin: 0 0 20px; max-width: none; }
+      .hl-poster > p { color: #e6defc; margin-left: auto; margin-right: auto; text-align: center; }
+      .hl-poster .ck-facts { border-top: 1px solid rgba(205,188,245,.45); }
+      .hl-poster .ck-fact { border-bottom: 1px solid rgba(205,188,245,.28); background: transparent; }
+      .hl-poster .f-label { color: #c9a8ff; letter-spacing: .24em; }
+      .hl-poster .f-value { color: #fff; font-family: "Times New Roman", Times, serif; }
+      .hl-poster .ck-fact div:last-child { color: #cfc2f2; }
+      .hl-poster .hl-src { color: #b7a6e6; text-align: center; }
+      .hl-poster-foot { text-align: center; letter-spacing: .5em; font-size: 12px; color: #a892dd; margin: 20px 0 2px; max-width: none; }
+      @media (max-width: 900px) { .hl-poster { padding: 26px 18px 20px; } }
     </style>
   </head>
   <body>
@@ -3544,9 +3565,6 @@
 
         <nav class="subnav" aria-label="商务板块导航">
           <button type="button" class="chip" data-chip-target="business">商务档案</button>
-          <button type="button" class="chip" data-chip-target="ck">CK 纽约</button>
-          <button type="button" class="chip" data-chip-target="mensuno">men's uno 封面</button>
-          <button type="button" class="chip" data-chip-target="huawei">华为高光</button>
         </nav>
       <!-- ============ 商务 ============ -->
       <section id="business">
@@ -3632,105 +3650,9 @@
         </dialog>
       </section>
 
-      <!-- ============ CK 高光 ============ -->
-      <section id="ck">
-        <div class="ck-band">
-          <p class="ck-kicker">时尚高光 · FASHION HIGHLIGHT</p>
-          <h3>Sea × Calvin Klein · 纽约</h3>
-          <p>2026 年 9 月，Sea 以模特身份亮相 Calvin Klein Collection 2027 春夏大秀。同行还有摄影师 Zoe Ghertner 掌镜的一组拍摄。</p>
-          <div class="ck-facts">
-            <div class="ck-fact">
-              <div class="f-label">大秀</div>
-              <div class="f-value">2026-09-11 · 纽约</div>
-              <div>Calvin Klein Collection 2027 春夏系列</div>
-            </div>
-            <div class="ck-fact">
-              <div class="f-label">拍摄（同行）</div>
-              <div class="f-value">2026-09-15</div>
-              <div>摄影师 Zoe Ghertner</div>
-            </div>
-            <div class="ck-fact">
-              <div class="f-label">参与人</div>
-              <div class="f-value">Sea 单人</div>
-              <div>Jimmy 同期在曼谷 / 吉隆坡行程</div>
-            </div>
-          </div>
-          <div class="uno-grid" aria-label="Calvin Klein 纽约照片">
-            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Sea Calvin Klein 黑白肖像"><img src="assets/ck-1.jpg" alt="Sea 的 Calvin Klein 黑白肖像" loading="lazy" /></button><figcaption>黑白肖像</figcaption></figure>
-            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Sea 在纽约出租车前全身照"><img src="assets/ck-2.jpg" alt="Sea 站在纽约黄色出租车前的全身照" loading="lazy" /></button><figcaption>纽约出租车前</figcaption></figure>
-            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Sea 侧脸近照"><img src="assets/ck-3.jpg" alt="Sea 在纽约街头的侧脸近照" loading="lazy" /></button><figcaption>侧脸近照</figcaption></figure>
-            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Sea 过街全身照"><img src="assets/ck-4.jpg" alt="Sea 在纽约过街的全身照" loading="lazy" /></button><figcaption>过街全身</figcaption></figure>
-          </div>
-          <p class="hl-src">Calvin Klein 纽约时装周 · 2026 年 9 月</p>
-        </div>
-      </section>
-
-      <!-- ============ men's uno 中国香港 封面 ============ -->
-      <section id="mensuno">
-        <div class="ck-band">
-          <p class="ck-kicker">杂志封面 · MAGAZINE COVER</p>
-          <h3>Sea × men's uno 中国香港 · 12 月号封面</h3>
-          <p>2026 年 12 月 7 日，Sea 登上 men's uno 中国香港 12 月号封面，全套 Balenciaga，摄影 Bert Sivakorn。采访里他说 2027 年初会带 Avocean 再去马来西亚。</p>
-          <div class="ck-facts">
-            <div class="ck-fact">
-              <div class="f-label">刊物</div>
-              <div class="f-value">men's uno 中国香港 · 12 月号</div>
-              <div>封面人物 Sea Tawinan · 2026-12-07 公开</div>
-            </div>
-            <div class="ck-fact">
-              <div class="f-label">服装</div>
-              <div class="f-value">Balenciaga</div>
-              <div>封面与内页全套服装</div>
-            </div>
-            <div class="ck-fact">
-              <div class="f-label">摄影</div>
-              <div class="f-value">Bert Sivakorn</div>
-              <div>官方图来源 @mensuno.asia（Instagram）</div>
-            </div>
-          </div>
-          <div class="uno-grid">
-            <a href="https://www.instagram.com/p/DgohhgUp3fi/" target="_blank" rel="noopener"><img src="assets/mensuno-1207-1.jpg" alt="men's uno 中国香港 12月号封面：Sea 身穿 Balenciaga 深色大衣造型" loading="lazy" /></a>
-            <a href="https://www.instagram.com/p/Dgom3zKJKgq/" target="_blank" rel="noopener"><img src="assets/mensuno-1207-2.jpg" alt="men's uno 中国香港 12月号内页：Sea 蓝色衬衫造型，旁置 Balenciaga 手袋" loading="lazy" /></a>
-            <a href="https://www.instagram.com/p/DgooCHEJ4ft/" target="_blank" rel="noopener"><img src="assets/mensuno-1207-3.jpg" alt="men's uno 中国香港 12月号内页：Sea 粉色外套近景" loading="lazy" /></a>
-            <a href="https://www.instagram.com/p/DgoqHA_GCuD/" target="_blank" rel="noopener"><img src="assets/mensuno-1207-4.jpg" alt="men's uno 中国香港 12月号内页：Sea 坐在圆窗前，橄榄绿外套造型" loading="lazy" /></a>
-          </div>
-        </div>
-      </section>
 
 
-      <!-- ============ 华为高光 ============ -->
-      <section id="huawei">
-        <div class="ck-band">
-          <p class="ck-kicker">品牌高光 · BRAND HIGHLIGHT</p>
-          <h3>JimmySea × HUAWEI 华为</h3>
-          <p>华为是两人共同的代言：WATCH FIT 5 双人代言，5 月 FANFIT DAY、9 月 WATCH GT 7 发布会，两次双人出席。</p>
-          <div class="ck-facts">
-            <div class="ck-fact">
-              <div class="f-label">双人活动</div>
-              <div class="f-value">2026-05-16 · FANFIT DAY</div>
-              <div>HUAWEI FANFIT DAY WITH JIMMYSEA · ICONSIAM River Park · 🤍 双人</div>
-            </div>
-            <div class="ck-fact">
-              <div class="f-label">双人活动</div>
-              <div class="f-value">2026-09-24 · WATCH GT 7 发布会</div>
-              <div>华为 WATCH GT 7 发布会 · Jimmy 与 Sea 双人出席 🤍</div>
-            </div>
-            <div class="ck-fact">
-              <div class="f-label">代言说明</div>
-              <div class="f-value">WATCH FIT 5 双人代言</div>
-              <div>5 月 11 日官宣双人代言；GT 7 发布会两人均出席</div>
-            </div>
-          </div>
-          <div class="uno-grid hl-6" aria-label="华为活动照片">
-            <figure class="hl-fig hl-wide"><button type="button" data-hl aria-label="查看大图：FANFIT DAY 舞台全景双人"><img src="assets/huawei-fanfit-1.jpg" alt="HUAWEI FANFIT DAY 舞台全景，Jimmy 与 Sea 双人同台" loading="lazy" /></button><figcaption>FANFIT DAY · 舞台双人</figcaption></figure>
-            <figure class="hl-fig hl-wide"><button type="button" data-hl aria-label="查看大图：FANFIT DAY 双人持麦近景"><img src="assets/huawei-fanfit-3.jpg" alt="HUAWEI FANFIT DAY 上 Jimmy 与 Sea 双人持麦近景" loading="lazy" /></button><figcaption>FANFIT DAY · 双人持麦</figcaption></figure>
-            <figure class="hl-fig hl-wide"><button type="button" data-hl aria-label="查看大图：FANFIT DAY 现场全景"><img src="assets/huawei-fanfit-2.jpg" alt="HUAWEI FANFIT DAY 现场全景，含台下观众" loading="lazy" /></button><figcaption>FANFIT DAY · 现场全景</figcaption></figure>
-            <figure class="hl-fig hl-wide"><button type="button" data-hl aria-label="查看大图：GT7 发布会 JimmySea 双人背板合影"><img src="assets/huawei-gt7-2.jpg" alt="WATCH GT 7 发布会背板前 Jimmy 与 Sea 双人合影" loading="lazy" /></button><figcaption>GT7 发布会 · JimmySea 双人</figcaption></figure>
-            <figure class="hl-fig hl-wide"><button type="button" data-hl aria-label="查看大图：GT7 发布会 JimmySea 双人圆形展板合影"><img src="assets/huawei-gt7-3.jpg" alt="Jimmy 与 Sea 在 GT7 圆形展板前双人合影" loading="lazy" /></button><figcaption>GT7 发布会 · JimmySea 双人</figcaption></figure>
-          </div>
-          <p class="hl-src">HUAWEI FANFIT DAY（2026-05-16）/ WATCH GT 7 发布会（2026-09-24）</p>
-        </div>
-      </section>
+
 
       </div>
 
@@ -3763,6 +3685,9 @@
         <nav class="subnav" aria-label="高光板块导航">
           <button type="button" class="chip" data-chip-target="hl-timeline">整剧时间轴</button>
           <button type="button" class="chip" data-chip-target="hl-awards">奖项带</button>
+          <button type="button" class="chip" data-chip-target="ck">CK 纽约</button>
+          <button type="button" class="chip" data-chip-target="mensuno">men's uno 封面</button>
+          <button type="button" class="chip" data-chip-target="huawei">华为高光</button>
           <button type="button" class="chip" data-chip-target="hl-notes">待核实</button>
         </nav>
 
@@ -3869,6 +3794,129 @@
             <li class="hl-award"><i class="hl-bar duo" aria-hidden="true"></i><span class="hl-award-year">2026</span><span class="hl-award-main"><strong>Y Universe Awards 2025</strong> · The Best BL Series<br /><span class="hl-award-sub">My Magic Prophecy · 2026-01-12 公布</span></span></li>
             <li class="hl-award"><i class="hl-bar jim" aria-hidden="true"></i><span class="hl-award-year">2026</span><span class="hl-award-main"><strong>The Viral Hits Awards 2025</strong> · Best BL Actor of the Year<br /><span class="hl-award-sub">Jimmy 🥑 · 获奖作品栏待核实</span></span></li>
           </ul>
+        </div>
+      </section>
+
+
+      <!-- ============ 高光 · 重要商务（2026-12-13 自商务移入） ============ -->
+
+      <!-- ============ CK 高光 ============ -->
+      <section id="ck">
+        <div class="ck-band hl-poster">
+          <img class="hl-poster-bg" src="assets/hl-ck-bg.jpg" alt="Calvin Klein 官方图：Sea 黑白西装肖像，摄影 Zoe Ghertner" loading="lazy" decoding="async" />
+          <div class="hl-poster-shade" aria-hidden="true"></div>
+          <div class="hl-poster-head">
+            <div class="hl-poster-eyebrow"><span>SEA · FASHION</span><span class="yr">2026</span></div>
+            <h3 class="hl-poster-title">CALVIN KLEIN</h3>
+            <p class="hl-poster-script">New York</p>
+            <p class="hl-poster-sub">时 尚 高 光 · 🌊 SEA</p>
+          </div>
+          <p>2026 年 9 月，Sea 以模特身份亮相 Calvin Klein Collection 2027 春夏大秀。同行还有摄影师 Zoe Ghertner 掌镜的一组拍摄。</p>
+          <div class="ck-facts">
+            <div class="ck-fact">
+              <div class="f-label">大秀</div>
+              <div class="f-value">2026-09-11 · 纽约</div>
+              <div>Calvin Klein Collection 2027 春夏系列</div>
+            </div>
+            <div class="ck-fact">
+              <div class="f-label">拍摄（同行）</div>
+              <div class="f-value">2026-09-15</div>
+              <div>摄影师 Zoe Ghertner</div>
+            </div>
+            <div class="ck-fact">
+              <div class="f-label">参与人</div>
+              <div class="f-value">Sea 单人</div>
+              <div>Jimmy 同期在曼谷 / 吉隆坡行程</div>
+            </div>
+          </div>
+          <div class="uno-grid" aria-label="Calvin Klein 纽约照片">
+            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Sea Calvin Klein 黑白肖像"><img src="assets/ck-1.jpg" alt="Sea 的 Calvin Klein 黑白肖像" loading="lazy" /></button><figcaption>黑白肖像</figcaption></figure>
+            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Sea 在纽约出租车前全身照"><img src="assets/ck-2.jpg" alt="Sea 站在纽约黄色出租车前的全身照" loading="lazy" /></button><figcaption>纽约出租车前</figcaption></figure>
+            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Sea 侧脸近照"><img src="assets/ck-3.jpg" alt="Sea 在纽约街头的侧脸近照" loading="lazy" /></button><figcaption>侧脸近照</figcaption></figure>
+            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Sea 过街全身照"><img src="assets/ck-4.jpg" alt="Sea 在纽约过街的全身照" loading="lazy" /></button><figcaption>过街全身</figcaption></figure>
+          </div>
+          <p class="hl-src">Calvin Klein 纽约时装周 · 2026 年 9 月</p>
+        <p class="hl-poster-foot">JSA 宇 宙 · 高 光 档 案</p>
+        </div>
+      </section>
+
+      <!-- ============ men's uno 中国香港 封面 ============ -->
+      <section id="mensuno">
+        <div class="ck-band hl-poster">
+          <img class="hl-poster-bg" src="assets/hl-mensuno-bg.jpg" alt="men's uno 中国香港 12 月号封面官方图：Sea 蓝衬衫 Balenciaga 造型" loading="lazy" decoding="async" />
+          <div class="hl-poster-shade" aria-hidden="true"></div>
+          <div class="hl-poster-head">
+            <div class="hl-poster-eyebrow"><span>SEA · MAGAZINE</span><span class="yr">2026</span></div>
+            <h3 class="hl-poster-title">MEN'S UNO</h3>
+            <p class="hl-poster-script">cover star</p>
+            <p class="hl-poster-sub">杂 志 封 面 · 🌊 SEA</p>
+          </div>
+          <p>2026 年 12 月 7 日，Sea 登上 men's uno 中国香港 12 月号封面，全套 Balenciaga，摄影 Bert Sivakorn。采访里他说 2027 年初会带 Avocean 再去马来西亚。</p>
+          <div class="ck-facts">
+            <div class="ck-fact">
+              <div class="f-label">刊物</div>
+              <div class="f-value">men's uno 中国香港 · 12 月号</div>
+              <div>封面人物 Sea Tawinan · 2026-12-07 公开</div>
+            </div>
+            <div class="ck-fact">
+              <div class="f-label">服装</div>
+              <div class="f-value">Balenciaga</div>
+              <div>封面与内页全套服装</div>
+            </div>
+            <div class="ck-fact">
+              <div class="f-label">摄影</div>
+              <div class="f-value">Bert Sivakorn</div>
+              <div>官方图来源 @mensuno.asia（Instagram）</div>
+            </div>
+          </div>
+          <div class="uno-grid">
+            <a href="https://www.instagram.com/p/DgohhgUp3fi/" target="_blank" rel="noopener"><img src="assets/mensuno-1207-1.jpg" alt="men's uno 中国香港 12月号封面：Sea 身穿 Balenciaga 深色大衣造型" loading="lazy" /></a>
+            <a href="https://www.instagram.com/p/Dgom3zKJKgq/" target="_blank" rel="noopener"><img src="assets/mensuno-1207-2.jpg" alt="men's uno 中国香港 12月号内页：Sea 蓝色衬衫造型，旁置 Balenciaga 手袋" loading="lazy" /></a>
+            <a href="https://www.instagram.com/p/DgooCHEJ4ft/" target="_blank" rel="noopener"><img src="assets/mensuno-1207-3.jpg" alt="men's uno 中国香港 12月号内页：Sea 粉色外套近景" loading="lazy" /></a>
+            <a href="https://www.instagram.com/p/DgoqHA_GCuD/" target="_blank" rel="noopener"><img src="assets/mensuno-1207-4.jpg" alt="men's uno 中国香港 12月号内页：Sea 坐在圆窗前，橄榄绿外套造型" loading="lazy" /></a>
+          </div>
+        <p class="hl-poster-foot">JSA 宇 宙 · 高 光 档 案</p>
+        </div>
+      </section>
+
+      <!-- ============ 华为高光 ============ -->
+      <section id="huawei">
+        <div class="ck-band hl-poster">
+          <img class="hl-poster-bg" src="assets/hl-huawei-bg.jpg" alt="HUAWEI 官方图：Jimmy 与 Sea 背靠背展示 WATCH FIT 5 Pro" loading="lazy" decoding="async" />
+          <div class="hl-poster-shade" aria-hidden="true"></div>
+          <div class="hl-poster-head">
+            <div class="hl-poster-eyebrow"><span>JIMMYSEA · BRAND</span><span class="yr">2026</span></div>
+            <h3 class="hl-poster-title">HUAWEI</h3>
+            <p class="hl-poster-script">ambassadors</p>
+            <p class="hl-poster-sub">双 人 代 言 · 🤍 JIMMYSEA</p>
+          </div>
+          <p>华为是两人共同的代言：WATCH FIT 5 双人代言，5 月 FANFIT DAY、9 月 WATCH GT 7 发布会，两次双人出席。</p>
+          <div class="ck-facts">
+            <div class="ck-fact">
+              <div class="f-label">双人活动</div>
+              <div class="f-value">2026-05-16 · FANFIT DAY</div>
+              <div>HUAWEI FANFIT DAY WITH JIMMYSEA · ICONSIAM River Park · 🤍 双人</div>
+            </div>
+            <div class="ck-fact">
+              <div class="f-label">双人活动</div>
+              <div class="f-value">2026-09-24 · WATCH GT 7 发布会</div>
+              <div>华为 WATCH GT 7 发布会 · Jimmy 与 Sea 双人出席 🤍</div>
+            </div>
+            <div class="ck-fact">
+              <div class="f-label">代言说明</div>
+              <div class="f-value">WATCH FIT 5 双人代言</div>
+              <div>5 月 11 日官宣双人代言；GT 7 发布会两人均出席</div>
+            </div>
+          </div>
+          <div class="uno-grid hl-6" aria-label="华为活动照片">
+            <figure class="hl-fig hl-wide"><button type="button" data-hl aria-label="查看大图：FANFIT DAY 舞台全景双人"><img src="assets/huawei-fanfit-1.jpg" alt="HUAWEI FANFIT DAY 舞台全景，Jimmy 与 Sea 双人同台" loading="lazy" /></button><figcaption>FANFIT DAY · 舞台双人</figcaption></figure>
+            <figure class="hl-fig hl-wide"><button type="button" data-hl aria-label="查看大图：FANFIT DAY 双人持麦近景"><img src="assets/huawei-fanfit-3.jpg" alt="HUAWEI FANFIT DAY 上 Jimmy 与 Sea 双人持麦近景" loading="lazy" /></button><figcaption>FANFIT DAY · 双人持麦</figcaption></figure>
+            <figure class="hl-fig hl-wide"><button type="button" data-hl aria-label="查看大图：FANFIT DAY 现场全景"><img src="assets/huawei-fanfit-2.jpg" alt="HUAWEI FANFIT DAY 现场全景，含台下观众" loading="lazy" /></button><figcaption>FANFIT DAY · 现场全景</figcaption></figure>
+            <figure class="hl-fig hl-wide"><button type="button" data-hl aria-label="查看大图：GT7 发布会 JimmySea 双人背板合影"><img src="assets/huawei-gt7-2.jpg" alt="WATCH GT 7 发布会背板前 Jimmy 与 Sea 双人合影" loading="lazy" /></button><figcaption>GT7 发布会 · JimmySea 双人</figcaption></figure>
+            <figure class="hl-fig hl-wide"><button type="button" data-hl aria-label="查看大图：GT7 发布会 JimmySea 双人圆形展板合影"><img src="assets/huawei-gt7-3.jpg" alt="Jimmy 与 Sea 在 GT7 圆形展板前双人合影" loading="lazy" /></button><figcaption>GT7 发布会 · JimmySea 双人</figcaption></figure>
+          </div>
+          <p class="hl-src">HUAWEI FANFIT DAY（2026-05-16）/ WATCH GT 7 发布会（2026-09-24）</p>
+        <p class="hl-poster-foot">JSA 宇 宙 · 高 光 档 案</p>
         </div>
       </section>
 

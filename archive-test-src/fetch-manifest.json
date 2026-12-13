@@ -1977,6 +1977,21 @@
    "size": 12381026
   },
   {
+   "path": "assets/hl-ck-bg.jpg",
+   "sha256": "52ec2a49e7c91458fd9e5e866f667281fffd233136af61468c5e670e74b8b2cb",
+   "size": 113567
+  },
+  {
+   "path": "assets/hl-huawei-bg.jpg",
+   "sha256": "2ce5510e2f4a49c5d72560f10dd08e86aae368708f5d350ce0607df1161f084a",
+   "size": 196570
+  },
+  {
+   "path": "assets/hl-mensuno-bg.jpg",
+   "sha256": "f6b2822590b25ec3f64636d0058a37f3a05cb079b03e1b716ae59a03b1f8f9e8",
+   "size": 150729
+  },
+  {
    "path": "assets/huawei-fanfit-1.jpg",
    "sha256": "1c6dda4a7073e5ab42983ca18b4b9f272b76ed7676c2e3ef60e78159f72d003b",
    "size": 224815
