@@ -2634,6 +2634,19 @@
       .hl-poster .hl-src { color: #b7a6e6; text-align: center; }
       .hl-poster-foot { text-align: center; letter-spacing: .5em; font-size: 12px; color: #a892dd; margin: 20px 0 2px; max-width: none; }
       @media (max-width: 900px) { .hl-poster { padding: 26px 18px 20px; } }
+
+      .hl-poster.tint-ck { background: radial-gradient(120% 90% at 50% 0%, #4a4458 0%, #241f33 48%, #100d1a 100%); }
+      .hl-poster.tint-ck .hl-poster-bg { filter: grayscale(1) contrast(1.05); opacity: .38; }
+      .hl-poster.tint-ck .hl-poster-shade { background: linear-gradient(180deg, rgba(16,13,26,.5), rgba(16,13,26,.84) 55%, rgba(16,13,26,.95)); }
+      .hl-poster.tint-ck .hl-poster-script { color: #d8d2e8; text-shadow: 0 0 22px rgba(200,190,230,.55); }
+      .hl-poster.tint-uno { background: radial-gradient(120% 90% at 50% 0%, #3d5fb8 0%, #1d2c66 48%, #0d1433 100%); }
+      .hl-poster.tint-uno .hl-poster-shade { background: linear-gradient(180deg, rgba(13,20,51,.48), rgba(13,20,51,.82) 55%, rgba(13,20,51,.94)); }
+      .hl-poster.tint-uno .hl-poster-script { color: #a9c2ff; text-shadow: 0 0 22px rgba(110,150,255,.65); }
+      .hl-poster.tint-uno .hl-poster-eyebrow, .hl-poster.tint-uno .hl-poster-sub { color: #c3d2f7; }
+      .hl-poster.tint-hw { background: radial-gradient(120% 90% at 50% 0%, #8a5a3a 0%, #4a2a3d 48%, #1d0f24 100%); }
+      .hl-poster.tint-hw .hl-poster-shade { background: linear-gradient(180deg, rgba(29,15,36,.46), rgba(29,15,36,.82) 55%, rgba(29,15,36,.94)); }
+      .hl-poster.tint-hw .hl-poster-script { color: #ffb37a; text-shadow: 0 0 22px rgba(255,150,70,.6); }
+      .hl-poster.tint-hw .hl-poster-eyebrow, .hl-poster.tint-hw .hl-poster-sub { color: #f0d3b8; }
     </style>
   </head>
   <body>
@@ -3802,7 +3815,7 @@
 
       <!-- ============ CK 高光 ============ -->
       <section id="ck">
-        <div class="ck-band hl-poster">
+        <div class="ck-band hl-poster tint-ck">
           <img class="hl-poster-bg" src="assets/hl-ck-bg.jpg" alt="Calvin Klein 官方图：Sea 黑白西装肖像，摄影 Zoe Ghertner" loading="lazy" decoding="async" />
           <div class="hl-poster-shade" aria-hidden="true"></div>
           <div class="hl-poster-head">
@@ -3842,7 +3855,7 @@
 
       <!-- ============ men's uno 中国香港 封面 ============ -->
       <section id="mensuno">
-        <div class="ck-band hl-poster">
+        <div class="ck-band hl-poster tint-uno">
           <img class="hl-poster-bg" src="assets/hl-mensuno-bg.jpg" alt="men's uno 中国香港 12 月号封面官方图：Sea 蓝衬衫 Balenciaga 造型" loading="lazy" decoding="async" />
           <div class="hl-poster-shade" aria-hidden="true"></div>
           <div class="hl-poster-head">
@@ -3881,7 +3894,7 @@
 
       <!-- ============ 华为高光 ============ -->
       <section id="huawei">
-        <div class="ck-band hl-poster">
+        <div class="ck-band hl-poster tint-hw">
           <img class="hl-poster-bg" src="assets/hl-huawei-bg.jpg" alt="HUAWEI 官方图：Jimmy 与 Sea 背靠背展示 WATCH FIT 5 Pro" loading="lazy" decoding="async" />
           <div class="hl-poster-shade" aria-hidden="true"></div>
           <div class="hl-poster-head">
