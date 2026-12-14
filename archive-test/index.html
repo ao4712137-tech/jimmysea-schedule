@@ -2609,7 +2609,45 @@
       .hl-poster.tint-dream { background: radial-gradient(120% 90% at 50% 0%, #b85a9e 0%, #5b2a6e 48%, #241033 100%); }
       .hl-poster.tint-dream .hl-poster-script { color: #ffc7e8; }
       .hl-poster.tint-concert { background: radial-gradient(120% 90% at 50% 0%, #5b3ea8 0%, #2a1656 48%, #12082e 100%); }
-</style>
+
+      /* ---------- 四大板块统一（2026-12-14）紫蓝绿同一套语言 ---------- */
+      section { padding-top: 48px; }
+      .sec-head h2, h2.ph-title {
+        font-size: var(--fs-xl); font-weight: 900; letter-spacing: .01em;
+        display: flex; align-items: center; gap: 12px;
+      }
+      .sec-head h2::before, h2.ph-title::before {
+        content: ""; width: 8px; height: 28px; border-radius: 999px; flex: none;
+        background: linear-gradient(180deg, var(--jim), var(--sea) 55%, var(--avo));
+      }
+      .sec-lede { font-size: var(--fs-md); line-height: 1.6; margin: 8px 0 16px; max-width: 40em; }
+      .chip { border-radius: var(--radius-chip); min-height: 44px; padding: 8px 16px; }
+      .chip.on { background: var(--violet); border-color: var(--violet); }
+      /* 商务品牌墙恢复原版：深紫横滑墙 */
+      .brand-band {
+        background: linear-gradient(135deg, #241243, #3b1d6e 55%, #1d2a5e);
+        border: 0; color: #fff; border-radius: var(--radius-card); padding: 24px;
+      }
+      .brand-band-head h3 { color: #fff; }
+      .brand-band .bb-count, .brand-band .bb-lede { color: rgb(255 255 255 / .75); }
+      .brand-band .chip { background: rgb(255 255 255 / .1); border-color: rgb(255 255 255 / .3); color: #fff; }
+      .brand-band .chip.on { background: #fff; color: #241243; border-color: #fff; }
+      .brand-rows {
+        display: flex; overflow-x: auto; gap: 12px; padding-bottom: 12px;
+        scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+      }
+      .brand-tile {
+        flex: 0 0 168px; scroll-snap-align: start;
+        background: rgb(255 255 255 / .08); border-color: rgb(255 255 255 / .18); color: #fff;
+      }
+      .brand-tile .bt-name { color: #fff; }
+      .brand-tile .bt-who { color: rgb(255 255 255 / .75); }
+      @media (max-width: 720px) {
+        section { padding-top: 32px; }
+        .brand-band { padding: 16px; }
+        .brand-tile { flex-basis: 148px; }
+      }
+    </style>
   </head>
   <body>
     <nav class="topnav" aria-label="大类导航">
@@ -2752,7 +2790,7 @@
           <h2>2026 全年时间线</h2>
           <span class="sec-sub">2026 年 1–12 月</span>
         </div>
-        <p class="sec-lede">2026 年全部公开工作都在这里。可以按人筛选、搜品牌或城市，也能切到日历视图按月看。</p>
+        <p class="sec-lede">2026 全部公开工作。可按人筛选、搜品牌或城市。</p>
         <div class="tl-tools">
           <div class="filterbar" id="tlFilters" role="group" aria-label="时间线筛选" style="margin:0"></div>
           <input class="tl-search" id="tlSearch" type="search" placeholder="搜品牌 / 活动 / 城市，如 CIBIO、首尔、直播…" aria-label="搜索时间线" />
@@ -2794,7 +2832,7 @@
           <h2>活动地图</h2>
           <span class="sec-sub">32 座城市 · 2023–2026</span>
         </div>
-        <p class="sec-lede">曼谷出发，弧线连到每一座活动城市，落点数字是 2023–2026 合计项数。点落点或下方票根，高亮对应城市。已落点 <span id="mapLedeTotal">162</span> 项，其中曼谷 <span id="mapLedeBangkok">106</span> 项。</p>
+        <p class="sec-lede">曼谷出发。点落点或票根高亮城市。已落点 <span id="mapLedeTotal">162</span> 项，其中曼谷 <span id="mapLedeBangkok">106</span> 项。</p>
         <div class="map-legend" aria-label="地图图例">
           <span>🤍 双人</span>
           <span><img src="assets/emoji-avocado.png" alt="" /><img src="assets/emoji-wave.png" alt="" />🐶 一家三口</span>
@@ -2967,7 +3005,7 @@
           <h2>🎬 影视作品</h2>
           <span class="sec-sub">双人剧 6 部 · Jimmy 单人 6 部 · Sea 单人 3 部 · 客串 7 部</span>
         </div>
-        <p class="sec-lede">Jimmy 与 Sea 的剧集年表，从新到旧，双人、单人、客串分开标。</p>
+        <p class="sec-lede">剧集年表，从新到旧。</p>
         <div class="film-filters" role="group" aria-label="影视作品筛选">
           <button type="button" class="film-filter on" data-film-filter="all" aria-pressed="true">全部 <span>21</span></button>
           <button type="button" class="film-filter" data-film-filter="duo" aria-pressed="false">🤍 双人剧 <span>6</span></button>
@@ -3390,7 +3428,7 @@
           <h2>片场照片墙</h2>
           <span class="sec-sub">《小保护》官方片场照</span>
         </div>
-        <p class="sec-lede">《小保护》片场照共 59 张，按 Q 场次排：Q1–Q23 共 53 张，另有沙发戏幕后 BTS 与录歌、打戏排练 6 张。点开看大图。</p>
+        <p class="sec-lede">片场照 59 张，按 Q 场次排。点开看大图。</p>
         <div class="filterbar" id="galFilters" role="group" aria-label="照片筛选"></div>
         <div id="galGroups"></div>
         <p class="src-note">照片来自剧方官方账号 @alwayssaveyou 与导演 Jo。</p>
@@ -3523,7 +3561,7 @@
           <h2>代言与大使</h2>
           <span class="sec-sub">4 项</span>
         </div>
-        <p class="sec-lede">四项代言与大使在上，其余品牌活动按品牌列在下方品牌墙。</p>
+        <p class="sec-lede">代言与大使在上，其余见品牌墙。</p>
 
         <div class="endorse-grid">
           <div class="endorse gold grp-duo">
@@ -3984,7 +4022,7 @@
           <h2>🔮 INTHU占卜摊</h2>
           <span class="sec-sub">INTHU 的牌组 · My Magic Prophecy</span>
         </div>
-        <p class="sec-lede">《My Magic Prophecy》里 Inthu 的牌组搬进档案了：每天抽一张今日牌，或者摆一个过去 / 现在 / 未来三张牌阵。抽到的牌会收进下面的图鉴，看看能不能集齐 78 张。</p>
+        <p class="sec-lede">每天抽一张，或摆三张牌阵。集齐 78 张。</p>
 
         <div class="tarot-card">
           <h3>每日一抽<span class="tarot-h3sub" id="tarotDailyDate"></span></h3>
@@ -4023,7 +4061,7 @@
           <strong>先说一句：量力而行，理性消费。</strong>
           <span>周边不是必需品，不买也不影响喜欢他们。先照顾好自己的生活，图鉴看看就好。</span>
         </div>
-        <p class="sec-lede">小卡按合集、周边按分类，只看图鉴，不用集齐也不用买。周边标价格（泰铢为主），小卡不标价；点图看大图详情。</p>
+        <p class="sec-lede">只看图鉴。点图看详情。</p>
         <div class="collect-tabs" role="tablist" aria-label="小卡与周边分栏">
           <button type="button" class="collect-tab on" role="tab" id="collectTabCards" data-collect-tab="cards" aria-selected="true" aria-controls="collectPanelCards">🃏 小卡 <span>336 张</span></button>
           <button type="button" class="collect-tab" role="tab" id="collectTabMerch" data-collect-tab="merch" aria-selected="false" aria-controls="collectPanelMerch">🎁 周边 <span>306 件</span></button>
