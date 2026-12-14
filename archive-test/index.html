@@ -2647,6 +2647,53 @@
         .brand-band { padding: 16px; }
         .brand-tile { flex-basis: 148px; }
       }
+    
+      /* ---------- 版式前四条（2026-12-14 khun yai 批准） ---------- */
+      /* 1. 行程首屏：成员条并入数字行，不再单独占一行 */
+      .ph-stats-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; }
+      .ph-stats-row .ph-stats { gap: 8px 24px; }
+      .artist-row--inline {
+        gap: 8px; padding: 4px 12px; margin: 0; border: 1px solid var(--line);
+        border-radius: var(--radius-chip);
+        background: color-mix(in srgb, var(--surface) 88%, transparent);
+      }
+      .artist-row--inline .artist-chip { gap: 4px; font-size: var(--fs-sm); }
+      .artist-row--inline .artist-chip img { width: 24px; height: 24px; }
+      .artist-row--inline .artist-chip small { font-size: var(--fs-xs); }
+      @media (max-width: 720px) {
+        .artist-row--inline .artist-chip small { display: none; }
+        .artist-row--inline .artist-chip img { width: 24px; height: 24px; }
+      }
+
+      /* 2. 作品年份带背景字淡化：海报墙是主视觉，背景几乎不见、不压标题 */
+      .film-bg-row img { opacity: .28; }
+      .film-bg::after {
+        background: linear-gradient(180deg,
+          color-mix(in srgb, var(--bg) 93%, transparent),
+          color-mix(in srgb, var(--bg) 95%, transparent) 55%,
+          color-mix(in srgb, var(--bg) 94%, transparent));
+      }
+
+      /* 3. 商务代言卡四卡等高；logo 衬底统一一档（88px 衬底 / 52px logo，含手机端） */
+      .endorse-grid { grid-auto-rows: 1fr; }
+      .endorse .b-tl { margin-top: auto; }
+      .endorse .b-plate, .brand-tile .bt-logo { height: 88px; min-height: 88px; padding: 16px; }
+      .endorse .b-plate img, .brand-tile .bt-logo img { height: 52px; }
+      @media (max-width: 720px) {
+        .endorse-grid { grid-auto-rows: auto; }
+        .brand-tile .bt-logo { height: 88px; padding: 16px; }
+        .brand-tile .bt-logo img { height: 52px; }
+      }
+
+      /* 4. 高光奖项获奖/提名文字标签（不只靠颜色）；斜体只留高光海报 eyebrow */
+      .hl-status {
+        flex: none; margin-left: auto; padding: 0 8px; border-radius: var(--radius-chip);
+        font-size: var(--fs-xs); font-weight: 700; line-height: 1.9; white-space: nowrap;
+      }
+      .hl-status.is-won { background: #e0b95e; border: 1px solid #e0b95e; color: #241a05; }
+      .hl-status.is-nominated { background: transparent; border: 1px dashed #e0b95e; color: #e0b95e; }
+      .hl-legend .hl-status { margin-left: 0; }
+      em, i, cite, address { font-style: normal; }
     </style>
   </head>
   <body>
@@ -2703,14 +2750,15 @@
             <h1 class="ph-title">JSA宇宙</h1>
             <p class="ph-sub">欢迎大家来到JSA宇宙，请大家多多支持小保护！！！</p>
             <div class="ph-pills"><span class="ph-pill">JSA宇宙总览</span><span class="ph-pill">JimmySea + Avocean</span><span class="ph-pill">2026 工作情况</span></div>
-            <div class="ph-stats"><span class="ph-stat duo"><span class="n" id="hsDuo">58</span><span class="l">合体</span></span><span class="ph-stat jim"><span class="n" id="hsJim">90</span><span class="l">Jimmy</span></span><span class="ph-stat sea"><span class="n" id="hsSea">108</span><span class="l">Sea</span></span><span class="ph-stat avo"><span class="n" id="hsAvo">78</span><span class="l">窝窝（天）</span></span></div>
+            <div class="ph-stats-row"><div class="ph-stats"><span class="ph-stat duo"><span class="n" id="hsDuo">58</span><span class="l">合体</span></span><span class="ph-stat jim"><span class="n" id="hsJim">90</span><span class="l">Jimmy</span></span><span class="ph-stat sea"><span class="n" id="hsSea">108</span><span class="l">Sea</span></span><span class="ph-stat avo"><span class="n" id="hsAvo">78</span><span class="l">窝窝（天）</span></span></div>
+              <div class="artist-row artist-row--inline" aria-label="成员">
+                <span class="ar-label">3 位成员</span>
+                <span class="artist-chip jim"><img src="assets/profile-jimmy.jpg" alt="Jimmy 头像" loading="lazy" />Jimmy<small>🥑 papa Jimmu</small></span>
+                <span class="artist-chip sea"><img src="assets/profile-sea.jpg" alt="Sea 头像" loading="lazy" />Sea<small>🌊 papa Nong Sea</small></span>
+                <span class="artist-chip avo"><img src="assets/profile-avocean.jpg" alt="Avocean 窝窝头像" loading="lazy" />Avocean<small>🛟 窝窝</small></span>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="artist-row" aria-label="成员">
-          <span class="ar-label">3 位成员</span>
-          <span class="artist-chip jim"><img src="assets/profile-jimmy.jpg" alt="Jimmy 头像" loading="lazy" />Jimmy<small>🥑 papa Jimmu</small></span>
-          <span class="artist-chip sea"><img src="assets/profile-sea.jpg" alt="Sea 头像" loading="lazy" />Sea<small>🌊 papa Nong Sea</small></span>
-          <span class="artist-chip avo"><img src="assets/profile-avocean.jpg" alt="Avocean 窝窝头像" loading="lazy" />Avocean<small>🛟 窝窝</small></span>
         </div>
 
         <nav class="subnav" aria-label="行程板块导航">
@@ -3759,25 +3807,26 @@
             <span><i class="hl-bar jim" aria-hidden="true"></i>Jimmy 🥑</span>
             <span><i class="hl-bar sea" aria-hidden="true"></i>Sea 🌊</span>
             <span><i class="hl-bar avo" aria-hidden="true"></i>Avocean 窝窝 🛟</span>
+            <span><span class="hl-status is-won">获奖</span>已获奖</span><span><span class="hl-status is-nominated">提名</span>仅提名 · 未单列</span>
           </div>
           <ul class="hl-award-list">
-            <li class="hl-award"><i class="hl-bar duo" aria-hidden="true"></i><span class="hl-award-year">2024</span><span class="hl-award-main"><strong>Kom Chad Luek Awards</strong> · Clear Face Couple<br /><span class="hl-award-sub">Jimmy + Sea</span></span></li>
-            <li class="hl-award"><i class="hl-bar duo" aria-hidden="true"></i><span class="hl-award-year">2024</span><span class="hl-award-main"><strong>ContentAsia Awards</strong> · Best Asian LGBTQ+ Programme — Gold<br /><span class="hl-award-sub">Last Twilight</span></span></li>
-            <li class="hl-award"><i class="hl-bar duo" aria-hidden="true"></i><span class="hl-award-year">2024</span><span class="hl-award-main"><strong>Maya TV Awards</strong> · Series of the Year<br /><span class="hl-award-sub">Last Twilight</span></span></li>
-            <li class="hl-award"><i class="hl-bar duo" aria-hidden="true"></i><span class="hl-award-year">2024</span><span class="hl-award-main"><strong>HOWE Awards</strong> · Hottest Series<br /><span class="hl-award-sub">Last Twilight</span></span></li>
-            <li class="hl-award"><i class="hl-bar duo" aria-hidden="true"></i><span class="hl-award-year">2024</span><span class="hl-award-main"><strong>Y Entertain Awards</strong> · Best BL Series of the Year<br /><span class="hl-award-sub">Last Twilight</span></span></li>
-            <li class="hl-award"><i class="hl-bar duo" aria-hidden="true"></i><span class="hl-award-year">2024</span><span class="hl-award-main"><strong>Y Universe Awards</strong> · Best Series of the Year<br /><span class="hl-award-sub">Last Twilight</span></span></li>
-            <li class="hl-award"><i class="hl-bar sea" aria-hidden="true"></i><span class="hl-award-year">2024</span><span class="hl-award-main"><strong>Y Universe Awards</strong> · Best Leading Actor<br /><span class="hl-award-sub">Sea 🌊 · Last Twilight</span></span></li>
-            <li class="hl-award"><i class="hl-bar duo" aria-hidden="true"></i><span class="hl-award-year">2025</span><span class="hl-award-main"><strong>Thailand Headlines Person of the Year</strong> · Culture and Entertainment<br /><span class="hl-award-sub">Jimmy + Sea · 2025-12-16</span></span></li>
-            <li class="hl-award"><i class="hl-bar duo" aria-hidden="true"></i><span class="hl-award-year">2026</span><span class="hl-award-main"><strong>Y Universe Awards 2025</strong> · The Best BL Series<br /><span class="hl-award-sub">My Magic Prophecy · 2026-01-12 公布</span></span></li>
-            <li class="hl-award"><i class="hl-bar jim" aria-hidden="true"></i><span class="hl-award-year">2026</span><span class="hl-award-main"><strong>The Viral Hits Awards 2025</strong> · Best BL Actor of the Year<br /><span class="hl-award-sub">Jimmy 🥑 · My Magic Prophecy · 2026-01-28 颁奖</span></span></li>
-            <li class="hl-award"><i class="hl-bar avo" aria-hidden="true"></i><span class="hl-award-year">2026</span><span class="hl-award-main"><strong>世界ご当地キャラグランプリ2026</strong> · 海外キャラ部門 第 1 位（タイ）<br /><span class="hl-award-sub">Avocean 窝窝 🛟 · 2026-12-13 大阪泉佐野 ご当地キャラEXPO in りんくう</span></span></li>
+            <li class="hl-award"><i class="hl-bar duo" aria-hidden="true"></i><span class="hl-award-year">2024</span><span class="hl-award-main"><strong>Kom Chad Luek Awards</strong> · Clear Face Couple<br /><span class="hl-award-sub">Jimmy + Sea</span></span><span class="hl-status is-won">获奖</span></li>
+            <li class="hl-award"><i class="hl-bar duo" aria-hidden="true"></i><span class="hl-award-year">2024</span><span class="hl-award-main"><strong>ContentAsia Awards</strong> · Best Asian LGBTQ+ Programme — Gold<br /><span class="hl-award-sub">Last Twilight</span></span><span class="hl-status is-won">获奖</span></li>
+            <li class="hl-award"><i class="hl-bar duo" aria-hidden="true"></i><span class="hl-award-year">2024</span><span class="hl-award-main"><strong>Maya TV Awards</strong> · Series of the Year<br /><span class="hl-award-sub">Last Twilight</span></span><span class="hl-status is-won">获奖</span></li>
+            <li class="hl-award"><i class="hl-bar duo" aria-hidden="true"></i><span class="hl-award-year">2024</span><span class="hl-award-main"><strong>HOWE Awards</strong> · Hottest Series<br /><span class="hl-award-sub">Last Twilight</span></span><span class="hl-status is-won">获奖</span></li>
+            <li class="hl-award"><i class="hl-bar duo" aria-hidden="true"></i><span class="hl-award-year">2024</span><span class="hl-award-main"><strong>Y Entertain Awards</strong> · Best BL Series of the Year<br /><span class="hl-award-sub">Last Twilight</span></span><span class="hl-status is-won">获奖</span></li>
+            <li class="hl-award"><i class="hl-bar duo" aria-hidden="true"></i><span class="hl-award-year">2024</span><span class="hl-award-main"><strong>Y Universe Awards</strong> · Best Series of the Year<br /><span class="hl-award-sub">Last Twilight</span></span><span class="hl-status is-won">获奖</span></li>
+            <li class="hl-award"><i class="hl-bar sea" aria-hidden="true"></i><span class="hl-award-year">2024</span><span class="hl-award-main"><strong>Y Universe Awards</strong> · Best Leading Actor<br /><span class="hl-award-sub">Sea 🌊 · Last Twilight</span></span><span class="hl-status is-won">获奖</span></li>
+            <li class="hl-award"><i class="hl-bar duo" aria-hidden="true"></i><span class="hl-award-year">2025</span><span class="hl-award-main"><strong>Thailand Headlines Person of the Year</strong> · Culture and Entertainment<br /><span class="hl-award-sub">Jimmy + Sea · 2025-12-16</span></span><span class="hl-status is-won">获奖</span></li>
+            <li class="hl-award"><i class="hl-bar duo" aria-hidden="true"></i><span class="hl-award-year">2026</span><span class="hl-award-main"><strong>Y Universe Awards 2025</strong> · The Best BL Series<br /><span class="hl-award-sub">My Magic Prophecy · 2026-01-12 公布</span></span><span class="hl-status is-won">获奖</span></li>
+            <li class="hl-award"><i class="hl-bar jim" aria-hidden="true"></i><span class="hl-award-year">2026</span><span class="hl-award-main"><strong>The Viral Hits Awards 2025</strong> · Best BL Actor of the Year<br /><span class="hl-award-sub">Jimmy 🥑 · My Magic Prophecy · 2026-01-28 颁奖</span></span><span class="hl-status is-won">获奖</span></li>
+            <li class="hl-award"><i class="hl-bar avo" aria-hidden="true"></i><span class="hl-award-year">2026</span><span class="hl-award-main"><strong>世界ご当地キャラグランプリ2026</strong> · 海外キャラ部門 第 1 位（タイ）<br /><span class="hl-award-sub">Avocean 窝窝 🛟 · 2026-12-13 大阪泉佐野 ご当地キャラEXPO in りんくう</span></span><span class="hl-status is-won">获奖</span></li>
           </ul>
           <h4 class="hl-awards-subhead">窝窝团体奖 · 代表领奖<span class="hl-awards-sub">GMMTV Fandom Characters 团体获奖，Avocean 为代表之一</span></h4>
           <ul class="hl-award-list">
-            <li class="hl-award"><i class="hl-bar avo" aria-hidden="true"></i><span class="hl-award-year">2025</span><span class="hl-award-main"><strong>Thailand Headlines Person of the Year</strong> · มาสคอตขวัญใจแห่งปี<br /><span class="hl-award-sub">GMMTV Fandom Characters · Avocean 代表之一领奖</span></span></li>
-            <li class="hl-award"><i class="hl-bar avo" aria-hidden="true"></i><span class="hl-award-year">2026</span><span class="hl-award-main"><strong>Praew Awards</strong> · Character of the Year<br /><span class="hl-award-sub">2026-09-04 · GMMTV Fandom Characters · Avocean 代表之一领奖</span></span></li>
-            <li class="hl-award"><i class="hl-bar avo" aria-hidden="true"></i><span class="hl-award-year">2026</span><span class="hl-award-main"><strong>HOWE AWARDS</strong> · Character Icon of the Year<br /><span class="hl-award-sub">2026-10-20 · GMMTV Fandom Characters · Avocean 代表之一领奖</span></span></li>
+            <li class="hl-award"><i class="hl-bar avo" aria-hidden="true"></i><span class="hl-award-year">2025</span><span class="hl-award-main"><strong>Thailand Headlines Person of the Year</strong> · มาสคอตขวัญใจแห่งปี<br /><span class="hl-award-sub">GMMTV Fandom Characters · Avocean 代表之一领奖</span></span><span class="hl-status is-won">获奖</span></li>
+            <li class="hl-award"><i class="hl-bar avo" aria-hidden="true"></i><span class="hl-award-year">2026</span><span class="hl-award-main"><strong>Praew Awards</strong> · Character of the Year<br /><span class="hl-award-sub">2026-09-04 · GMMTV Fandom Characters · Avocean 代表之一领奖</span></span><span class="hl-status is-won">获奖</span></li>
+            <li class="hl-award"><i class="hl-bar avo" aria-hidden="true"></i><span class="hl-award-year">2026</span><span class="hl-award-main"><strong>HOWE AWARDS</strong> · Character Icon of the Year<br /><span class="hl-award-sub">2026-10-20 · GMMTV Fandom Characters · Avocean 代表之一领奖</span></span><span class="hl-status is-won">获奖</span></li>
           </ul>
 
         </div>
