@@ -2376,12 +2376,8 @@
 
       /* ---------- 行程列表：里程碑式横向卡（左图右文），每月一排横向滑动 ---------- */
       .month-entries {
-        display: flex; gap: 12px; padding: 14px 2px 10px;
-        overflow-x: auto; overflow-y: hidden;
-        scroll-snap-type: x proximity; scroll-padding-left: 2px;
-        overscroll-behavior-x: contain;
-        scrollbar-width: none; -webkit-overflow-scrolling: touch;
-        cursor: grab;
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(min(440px, 100%), 1fr));
+        gap: 12px; padding: 14px 2px 10px;
       }
       .month-entries::-webkit-scrollbar { display: none; }
       .month-entries.dragging { cursor: grabbing; scroll-snap-type: none; }
@@ -2391,8 +2387,6 @@
       .entry-card {
         --mc: var(--violet); --mc-soft: var(--violet-soft);
         display: grid; grid-template-columns: 200px 1fr; min-height: 164px; min-width: 0;
-        flex: 0 0 min(540px, 88%);
-        scroll-snap-align: start;
         background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
       }
       .entry-card.jim { --mc: var(--jim); --mc-soft: var(--jim-soft); }
@@ -2413,7 +2407,7 @@
       .ec-tags { margin-top: auto; padding-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
       @media (max-width: 720px) {
         .month-entries { gap: 10px; padding-top: 12px; }
-        .entry-card { grid-template-columns: 128px 1fr; min-height: 150px; flex-basis: 88%; }
+        .entry-card { grid-template-columns: 128px 1fr; min-height: 150px; }
         .ec-photo.logo img { padding: 16px; }
         .ec-body { padding: 11px 13px 11px; }
         .ec-title { font-size: 16px; }
@@ -2736,12 +2730,12 @@
           <div class="sec-head">
             <h2>2026 全年总览</h2>
             <span class="sec-sub">schedule · 2026</span>
-            <span class="ov-swipe-hint" aria-hidden="true">左右滑动 ›</span>
+            <span class="ov-swipe-hint" aria-hidden="true">动 ›</span>
             <p class="ov-note">这是 2026 年工作情况汇总。</p>
           </div>
 
           <div class="ov-stage">
-            <div class="stat-grid" id="statGrid" tabindex="0" role="region" aria-label="2026 全年总览数字，左右滑动切换"></div>
+            <div class="stat-grid" id="statGrid" tabindex="0" role="region" aria-label="2026 全年总览数字，动切换"></div>
             <span class="ov-count" id="ovCount" aria-hidden="true">1 / 5</span>
             <div class="ov-dots" id="ovDots" role="group" aria-label="总览切换"></div>
           </div>
@@ -3635,7 +3629,7 @@
         <div class="brand-band">
           <div class="brand-band-head">
             <h3>商务品牌墙<span class="bb-en">BRAND WALL · <span id="brandWallCount">73</span></span></h3>
-            <span class="bb-hint" aria-hidden="true">← 左右滑动 →</span>
+            <span class="bb-hint" aria-hidden="true">← 动 →</span>
           </div>
           <p class="bb-lede">两行横滑带，点任意品牌展开它的场次。</p>
           <div class="filterbar" id="bizFilters" role="group" aria-label="商务筛选"></div>
@@ -5318,7 +5312,7 @@
             '" aria-expanded="' + (open ? "true" : "false") + '">' +
             (y !== 2026 ? y + " 年 " : "") + MONTHNAME[e.m] +
             '<span class="m-count">' + mc + ' 项</span>' +
-            (mc > 1 ? '<span class="m-swipe" aria-hidden="true">左右滑动 ›</span>' : "") +
+            (mc > 1 ? '<span class="m-swipe" aria-hidden="true">动 ›</span>' : "") +
             '<span class="m-chev" aria-hidden="true">' + (open ? "▾" : "▸") + "</span></button></h3>" +
             '<div class="month-entries"' + (open ? "" : " hidden") + ">";
         }
