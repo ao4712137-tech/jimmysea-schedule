@@ -2718,6 +2718,35 @@
         /* 高光奖项行：主文可收缩换行，不被右侧获奖/提名标签挤出 */
         .hl-award-main { min-width: 0; }
       }
+    
+      /* 商务 B 海报版（2026-12-14）：代言大海报卡，品牌墙保留下方深紫横滑墙 */
+      .poster-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; grid-auto-rows: auto; }
+      .endorse.poster-card { position: relative; isolation: isolate; min-height: 400px; color: #fff; border: 0; background: #241243; }
+      .endorse.poster-huawei { grid-column: 1 / -1; min-height: 440px; }
+      .endorse.poster-card .e-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; z-index: -2; }
+      .endorse.poster-card .e-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(20 10 45 / .42), rgb(20 10 45 / .72) 52%, rgb(15 7 36 / .96)); }
+      .endorse.poster-cibio .e-shade { background: linear-gradient(180deg, rgb(58 18 52 / .38), rgb(58 18 52 / .7) 52%, rgb(32 8 38 / .96)); }
+      .endorse.poster-nu .e-shade { background: linear-gradient(180deg, rgb(24 42 92 / .38), rgb(24 42 92 / .7) 52%, rgb(10 18 48 / .96)); }
+      .endorse.poster-anker .e-shade { background: linear-gradient(180deg, rgb(8 52 72 / .38), rgb(8 52 72 / .7) 52%, rgb(4 30 48 / .96)); }
+      .endorse.poster-card .b-rule { display: none; }
+      .endorse.poster-card .b-plate { align-self: flex-start; height: 64px; min-height: 64px; margin: 16px 16px 0; padding: 12px 16px; background: rgb(255 255 255 / .94); border: 0; border-radius: var(--radius-card); }
+      .endorse.poster-card .b-plate img { height: 36px; max-width: 160px; }
+      .endorse.poster-card .e-body { margin-top: auto; padding: 24px; }
+      .endorse.poster-card .e-eyebrow { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 12px; font-size: var(--fs-xs); font-weight: 700; font-style: italic; letter-spacing: .28em; color: #e6defc; }
+      .endorse.poster-card .e-eyebrow .yr { color: #e0b95e; }
+      .endorse.poster-card .e-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+      .endorse.poster-card .e-tag, .endorse.poster-card .tag { background: rgb(255 255 255 / .14); border: 1px solid rgb(255 255 255 / .42); color: #fff; }
+      .endorse.poster-card h3 { margin: 12px 0 16px; font-family: "Times New Roman", Times, "Noto Serif SC", serif; font-size: clamp(34px, 5vw, 54px); font-weight: 600; line-height: 1.05; letter-spacing: .02em; overflow-wrap: anywhere; }
+      .endorse.poster-huawei h3 { font-size: clamp(44px, 7vw, 72px); }
+      .endorse.poster-card .b-tl { margin-top: 0; }
+      .endorse.poster-card .b-tl li { grid-template-columns: 82px minmax(0,1fr); gap: 12px; padding: 8px 0; border-top: 1px solid rgb(255 255 255 / .28); color: #fff; }
+      .endorse.poster-card .b-tl .d { color: #f0d3b8; font-variant-numeric: tabular-nums; }
+      @media (max-width: 720px) {
+        .poster-grid { grid-template-columns: minmax(0,1fr); }
+        .endorse.poster-card, .endorse.poster-huawei { grid-column: auto; min-height: 420px; }
+        .endorse.poster-card .e-body { padding: 16px; }
+        .endorse.poster-card .b-tl li { grid-template-columns: 76px minmax(0,1fr); }
+      }
     </style>
   </head>
   <body>
@@ -3632,11 +3661,13 @@
         </div>
         <p class="sec-lede">代言与大使在上，其余见品牌墙。</p>
 
-        <div class="endorse-grid">
-          <div class="endorse gold grp-duo">
+        <div class="endorse-grid poster-grid">
+          <div class="endorse gold grp-duo poster-card poster-huawei">
+            <img class="e-bg" src="assets/hl-huawei-bg.jpg" alt="Jimmy 与 Sea 华为双人代言图" loading="lazy" decoding="async" /><div class="e-shade" aria-hidden="true"></div>
             <div class="b-rule" aria-hidden="true"></div>
             <div class="b-plate"><img src="assets/brand-huawei.png" alt="HUAWEI 华为 logo" width="512" height="512" loading="lazy" decoding="async" /></div>
             <div class="e-body">
+              <div class="e-eyebrow"><span>JIMMYSEA · BRAND</span><span class="yr">2026</span></div>
               <div class="e-tags"><span class="e-tag">代言</span><span class="tag duo">🤍 双人</span></div>
               <h3>HUAWEI 华为</h3>
               <ul class="b-tl">
@@ -3646,10 +3677,12 @@
               </ul>
             </div>
           </div>
-          <div class="endorse gold grp-jim">
+          <div class="endorse gold grp-jim poster-card poster-cibio">
+            <img class="e-bg" src="assets/evt-20261016-cibio2-jimmy.jpg" alt="Jimmy 出席 CIBIO'2 活动" loading="lazy" decoding="async" /><div class="e-shade" aria-hidden="true"></div>
             <div class="b-rule" aria-hidden="true"></div>
             <div class="b-plate"><img src="assets/brand-cibio2.png" alt="CIBIO'2 logo" width="512" height="512" loading="lazy" decoding="async" /></div>
             <div class="e-body">
+              <div class="e-eyebrow"><span>JIMMY · BRAND</span><span class="yr">2026</span></div>
               <div class="e-tags"><span class="e-tag">代言</span><span class="tag jim">🥑 Jimmy</span></div>
               <h3>CIBIO'2</h3>
               <ul class="b-tl">
@@ -3658,10 +3691,12 @@
               </ul>
             </div>
           </div>
-          <div class="endorse gold grp-jim">
+          <div class="endorse gold grp-jim poster-card poster-nu">
+            <img class="e-bg" src="assets/evt-20261205-nu-formula.jpg" alt="Jimmy 出席 NU FORMULA 品牌活动" loading="lazy" decoding="async" /><div class="e-shade" aria-hidden="true"></div>
             <div class="b-rule" aria-hidden="true"></div>
             <div class="b-plate"><img src="assets/brand-nu-formula.png" alt="NU FORMULA logo" width="512" height="512" loading="lazy" decoding="async" /></div>
             <div class="e-body">
+              <div class="e-eyebrow"><span>JIMMY · BRAND</span><span class="yr">2026</span></div>
               <div class="e-tags"><span class="e-tag">代言</span><span class="tag jim">🥑 Jimmy</span></div>
               <h3>NU FORMULA</h3>
               <ul class="b-tl">
@@ -3673,10 +3708,12 @@
               </ul>
             </div>
           </div>
-          <div class="endorse grp-sea">
+          <div class="endorse grp-sea poster-card poster-anker">
+            <img class="e-bg" src="assets/evt-20261104-anker-day-sea.jpg" alt="Sea 出席 Thailand Anker Day 活动" loading="lazy" decoding="async" /><div class="e-shade" aria-hidden="true"></div>
             <div class="b-rule" aria-hidden="true"></div>
             <div class="b-plate"><img src="assets/brand-anker-soundcore.png" alt="Anker soundcore logo" width="512" height="512" loading="lazy" decoding="async" /></div>
             <div class="e-body">
+              <div class="e-eyebrow"><span>SEA · BRAND</span><span class="yr">2026</span></div>
               <div class="e-tags"><span class="e-tag">品牌大使</span><span class="tag seap">🌊 Sea</span></div>
               <h3>Anker soundcore</h3>
               <ul class="b-tl">
