@@ -632,7 +632,10 @@
       .trailer-card h3 { margin: 0 0 4px; font-size: var(--fs-lg); }
       .trailer-card .t-sub { color: var(--ink-2); font-size: var(--fs-sm); margin: 0 0 12px; }
       .trailer-video { width: 100%; max-width: 860px; display: block; border-radius: var(--radius-card); background: #000; aspect-ratio: 16 / 9; }
-      .trailer-video::cue { font-size: var(--fs-lg); line-height: 1.4; }
+      video::cue { font-size: clamp(12px, 3.2vw, 15px); line-height: 1.35; background: rgb(0 0 0 / .55); }
+      .video-fs-btn { margin-top: 8px; min-height: 44px; cursor: pointer; font-family: inherit; }
+      video.video-rotated { position: fixed; top: 50%; left: 50%; width: 100dvh; height: 100dvw; max-width: none; aspect-ratio: auto; object-fit: contain; transform: translate(-50%, -50%) rotate(90deg); z-index: 9998; border-radius: 0; }
+      .video-rotated-exit { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 12px); right: 12px; z-index: 9999; min-height: 44px; padding: 4px 16px; border: 1px solid rgb(255 255 255 / .5); border-radius: 999px; background: rgb(0 0 0 / .65); color: #fff; font: inherit; font-size: var(--fs-sm); cursor: pointer; }
       .track-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 12px 0 4px; }
       .track-bar .tb-label { color: var(--ink-2); font-size: var(--fs-sm); }
       .video-fallback { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
@@ -2694,6 +2697,27 @@
       .hl-status.is-nominated { background: transparent; border: 1px dashed #e0b95e; color: #e0b95e; }
       .hl-legend .hl-status { margin-left: 0; }
       em, i, cite, address { font-style: normal; }
+
+      /* ---------- 320px 窄屏修补（2026-12-14 静态审计） ----------
+         只用现有 720 断点；320 时 main 内宽 288px，卡内约 254px。
+         不改数据文案、不改商务版式结构、不动高光海报。 */
+      @media (max-width: 720px) {
+        /* hero 统计行：原 nowrap + overflow visible，320 下四项合计超宽被 overflow-x:clip 裁掉，改可换行 */
+        .ph-stats { flex-wrap: wrap; }
+        /* 工作量小图：minmax(280px) 大于卡内宽 254px，右沿被裁；飞行明细同理兜底 */
+        .mini-grid { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+        .flight-card ul { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }
+        /* 月度表格：13 列在 254px 内挤压，收窄单元格左右内边距（仍不够时在 .lc-table-wrap 内横滑） */
+        .lc-table th, .lc-table td { padding: 4px 1px; }
+        /* 日历格：320 下每格约 38px，日期+场次同行放不下，场次换到下一行 */
+        .cal-cell .cd-row { flex-wrap: wrap; }
+        /* 里程碑横卡：正文列太窄且固定高 113px 会裁掉底部标签，图列收窄、高度改自适应 */
+        .mile-card { grid-template-columns: 120px 1fr; height: auto; min-height: 113px; }
+        /* 深色横幅（非海报）：左右内边距 24→16，给内容多留 16px；高光海报 .hl-poster 不动 */
+        .ck-band:not(.hl-poster) { padding: 24px 16px; }
+        /* 高光奖项行：主文可收缩换行，不被右侧获奖/提名标签挤出 */
+        .hl-award-main { min-width: 0; }
+      }
     </style>
   </head>
   <body>
@@ -7093,18 +7117,52 @@
     </script>
 
     <script>
-    /* ================= 窝窝说话（首次开口单支） ================= */
+    /* ================= 视频横屏全屏（全部播放器） ================= */
     (function(){
-      /* 全屏横屏：Android 锁横屏，退出解锁；iOS 走系统全屏 */
-      document.addEventListener("fullscreenchange", function(){
+      function lockLandscape(){
         try {
-          if (document.fullscreenElement && screen.orientation && screen.orientation.lock){
+          if (screen.orientation && screen.orientation.lock){
             var p = screen.orientation.lock("landscape");
             if (p && p.catch) p.catch(function(){});
-          } else if (!document.fullscreenElement && screen.orientation && screen.orientation.unlock){
-            screen.orientation.unlock();
           }
         } catch (e) {}
+      }
+      document.addEventListener("fullscreenchange", function(){
+        if (document.fullscreenElement) lockLandscape();
+        else { try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {} }
+      });
+      /* 原生全屏横不过来时（方向锁 / WebView）：把画面转 90° 铺满 */
+      function rotateFallback(v){
+        if (v.classList.contains("video-rotated")) return;
+        v.classList.add("video-rotated");
+        var exit = document.createElement("button");
+        exit.type = "button"; exit.className = "video-rotated-exit"; exit.textContent = "退出横屏";
+        exit.addEventListener("click", function(){ v.classList.remove("video-rotated"); exit.remove(); });
+        document.body.appendChild(exit);
+      }
+      function goFullscreen(v){
+        if (!v) return;
+        var played = v.play(); if (played && played.catch) played.catch(function(){});
+        /* iOS：系统播放器全屏，可随手机横过来 */
+        if (v.webkitEnterFullscreen){ try { v.webkitEnterFullscreen(); return; } catch (e) {} }
+        if (v.requestFullscreen){
+          var p = v.requestFullscreen();
+          if (p && p.then) p.then(lockLandscape).catch(function(){ rotateFallback(v); });
+          else lockLandscape();
+          /* 进了全屏却还是竖屏（方向锁）就转画面 */
+          setTimeout(function(){
+            if (document.fullscreenElement === v && window.innerHeight > window.innerWidth) rotateFallback(v);
+          }, 700);
+          return;
+        }
+        rotateFallback(v);
+      }
+      Array.prototype.forEach.call(document.querySelectorAll("video"), function(v){
+        var btn = document.createElement("button");
+        btn.type = "button"; btn.className = "vf-btn video-fs-btn"; btn.textContent = "⛶ 横屏全屏";
+        btn.setAttribute("aria-label", "横屏全屏播放");
+        btn.addEventListener("click", function(){ goFullscreen(v); });
+        (v.closest(".spk-player-wrap") || v).insertAdjacentElement("afterend", btn);
       });
     })();
     </script>
