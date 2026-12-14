@@ -832,7 +832,7 @@
       .tarot-success .r-pos { color: var(--gold); font-weight: 900; }
       .tarot-sparkle {
         position: absolute; color: var(--gold); pointer-events: none; font-size: var(--fs-lg);
-        animation: tarot-twinkle 1.4s ease-in-out infinite;
+        animation: tarot-twinkle 1.4s ease-in-out 3;
       }
       @keyframes tarot-twinkle { 0%, 100% { opacity: .15; transform: scale(.7) rotate(0deg); } 50% { opacity: 1; transform: scale(1.25) rotate(40deg); } }
       /* 图鉴 */
@@ -1203,7 +1203,7 @@
       .mv-thumb { position: relative; display: block; aspect-ratio: 16 / 9; background: #000; }
       .mv-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
       .mv-play {
-        position: absolute; left: 10px; bottom: 10px; width: 38px; height: 38px; border-radius: 50%;
+        position: absolute; left: 8px; bottom: 8px; width: 44px; height: 44px; border-radius: 50%;
         background: rgb(16 18 40 / .72); color: var(--white);
         display: flex; align-items: center; justify-content: center; font-size: var(--fs-md); padding-left: 4px;
       }
@@ -2652,7 +2652,14 @@
         display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 999px;
         border: 1px dashed #e0b95e; color: #e0b95e; font-size: var(--fs-xs); font-weight: 700; white-space: nowrap;
       }
-    </style>
+    
+      /* 2026-12-14 P1: 横滑提示 / 名称截断 / 图比 */
+      .ticket-rail { mask-image: linear-gradient(to right, #000 92%, transparent); }
+      .collect-caption, .merch-caption { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .hl-poster.tint-dream { background: radial-gradient(120% 90% at 50% 0%, #b85a9e 0%, #5b2a6e 48%, #241033 100%); }
+      .hl-poster.tint-dream .hl-poster-script { color: #ffc7e8; }
+      .hl-poster.tint-concert { background: radial-gradient(120% 90% at 50% 0%, #5b3ea8 0%, #2a1656 48%, #12082e 100%); }
+</style>
   </head>
   <body>
     <nav class="topnav" aria-label="大类导航">
@@ -3921,22 +3928,42 @@
 
       <!-- ============ 舞台高光：2025 Fancon + 2027 演唱会 ============ -->
       <section id="hl-stage">
-        <div class="ck-band">
-          <p class="ck-kicker">2025 · FANCON</p>
-          <h3>Jimmy Sea Dreamscape Fancon · 曼谷</h3>
-          <p>2025 年 11 月 29–30 日连开两场，地点曼谷 Union Hall, Union Mall。</p>
+        <div class="hl-poster tint-dream">
+          <img class="hl-poster-bg" src="assets/evt-20260113-dreamscape.jpg" alt="DREAMSCAPE 写真书官方封面，Jimmy 与 Sea" loading="lazy" />
+          <div class="hl-poster-shade" aria-hidden="true"></div>
+          <div class="hl-poster-head">
+            <div class="hl-poster-eyebrow"><span>JIMMYSEA · FANCON</span><span class="yr">2025</span></div>
+            <h3 class="hl-poster-title">DREAMSCAPE</h3>
+            <p class="hl-poster-script">fancon</p>
+            <p class="hl-poster-sub">舞 台 高 光 · 🤍 JIMMYSEA</p>
+          </div>
+          <p>2025 年 11 月 29–30 日连开两场，地点曼谷 Union Hall, Union Mall，两场售罄。</p>
           <div class="ck-facts">
             <div class="ck-fact"><div class="f-label">日期</div><div class="f-value">2025-11-29 – 30</div><div>两场</div></div>
             <div class="ck-fact"><div class="f-label">场馆</div><div class="f-value">Union Hall, Union Mall · 曼谷</div><div>曼谷</div></div>
           </div>
+          <div class="uno-grid hl-6" aria-label="Dreamscape Fancon 官方图">
+            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Dreamscape 官方写真书"><img src="assets/merch-dreamscape-official-photobook.jpg" alt="Jimmy Sea Dreamscape Fancon 官方写真书，官方图" loading="lazy" /></button><figcaption>官方写真书</figcaption></figure>
+            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Dreamscape DVD BOXSET"><img src="assets/merch-dvd-boxset-jimmy-sea-dreamscape-fancon.jpg" alt="Jimmy Sea Dreamscape Fancon DVD BOXSET，官方图" loading="lazy" /></button><figcaption>DVD BOXSET</figcaption></figure>
+            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Dreamscape Mini Photo Set"><img src="assets/merch-dreamscape-fancon-mini-photo-set.jpg" alt="Jimmy Sea Dreamscape Fancon Mini Photo Set，官方图" loading="lazy" /></button><figcaption>Mini Photo Set</figcaption></figure>
+            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Dreamscape 官方 T 恤"><img src="assets/merch-dreamscape-fancon-official-tshirt.jpg" alt="Jimmy Sea Dreamscape Fancon 官方 T 恤，官方图" loading="lazy" /></button><figcaption>官方 T 恤</figcaption></figure>
+            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Dreamscape 随机小卡包"><img src="assets/merch-dreamscape-fancon-collectible-random-card.jpg" alt="Jimmy Sea Dreamscape Fancon 随机小卡包，官方图" loading="lazy" /></button><figcaption>随机小卡包</figcaption></figure>
+            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Dreamscape 写真书签售会海报"><img src="assets/evt-20260121-dreamscape-fansign.jpg" alt="Jimmy Sea Dreamscape Fancon 写真书签售会海报，官方图" loading="lazy" /></button><figcaption>写真书签售会海报</figcaption></figure>
+          </div>
+          <p class="hl-src">GMMTV 官方海报与周边图</p>
+          <p class="hl-poster-foot">JSA 宇 宙 · 高 光 档 案</p>
         </div>
       </section>
 
       <!-- ============ 2027 演唱会 ============ -->
       <section id="concert">
-        <div class="ck-band">
-          <p class="ck-kicker">2027 · CONCERT</p>
-          <h3>JimmySea Concert 2027 · 曼谷</h3>
+        <div class="hl-poster tint-concert">
+          <div class="hl-poster-head">
+            <div class="hl-poster-eyebrow"><span>JIMMYSEA · CONCERT</span><span class="yr">2027</span></div>
+            <h3 class="hl-poster-title">JIMMYSEA CONCERT</h3>
+            <p class="hl-poster-script">2027</p>
+            <p class="hl-poster-sub">曼 谷 · 🤍 JIMMYSEA</p>
+          </div>
           <p>2026 年 12 月 1 日，GMMTV 官宣 JimmySea 举办演唱会：2027 年 3 月 20–21 日（周六、周日）连开两场，地点曼谷 Paragon Hall。售票时间与票价尚未公布，等官方后续消息。</p>
           <div class="ck-facts">
             <div class="ck-fact">
