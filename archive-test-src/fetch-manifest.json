@@ -6155,6 +6155,31 @@
    "path": "assets/tarot-wands-two.jpg",
    "sha256": "7c19237a78ec0e88d64930338a358eb8a49618c73fcf1f46814a1fa5cf07a927",
    "size": 3922
+  },
+  {
+   "path": "assets/hl-fancon-stage1.jpg",
+   "sha256": "8d765c46f06fa6cc01c7615e530120bc012c97d29d4b41f6ae3a7cd47e8ee372",
+   "size": 119735
+  },
+  {
+   "path": "assets/hl-fancon-stage2.jpg",
+   "sha256": "b09c783a9cbd39cd8ebd819a90ec5ad03199bc039d983e50ce1f95c44d714d7f",
+   "size": 106496
+  },
+  {
+   "path": "assets/hl-fancon-stage3.jpg",
+   "sha256": "8f03f38dbc4a4086b918df2d17d559464e926455aa605f829d6ecaf25a60b8a4",
+   "size": 294973
+  },
+  {
+   "path": "assets/hl-fancon-stage4.jpg",
+   "sha256": "3879fea508193e7de24d640b6820dbba97d0ccc49eb18130a4f3f1c9af964621",
+   "size": 279412
+  },
+  {
+   "path": "assets/hl-fancon-stage5.jpg",
+   "sha256": "2335b5184219b628f2e9822f270064554e6def47b103f7e7840c0f6bf3f99034",
+   "size": 123352
   }
  ]
 }
