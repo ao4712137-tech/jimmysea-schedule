@@ -6466,7 +6466,7 @@
           var playing = v.slug === playingSlug;
           return '<button type="button" class="mv-card' + (playing ? " playing" : "") + '" data-mv-slug="' + esc(v.slug) +
             '" aria-label="播放《' + esc(v.zh) + '》">' +
-            '<span class="mv-thumb"><img src="assets/poster-' + esc(v.slug) + '.jpg" alt="《' + esc(v.zh) + '》MV 封面" loading="lazy" decoding="async" />' +
+            '<span class="mv-thumb"><img src="assets/poster-' + esc(v.slug) + '-v2.jpg" alt="《' + esc(v.zh) + '》MV 封面" loading="lazy" decoding="async" />' +
             '<span class="mv-play" aria-hidden="true">' + (playing ? "♪" : "▶") + "</span>" +
             '<span class="mv-dur">' + fmtDur(v.dur) + "</span></span>" +
             '<span class="mv-body">' +
@@ -6495,7 +6495,7 @@
         });
         playingSlug = slug;
         video.pause();
-        video.poster = "assets/poster-" + v.slug + ".jpg";
+        video.poster = "assets/poster-" + v.slug + "-v2.jpg";
         /* MV 视频走 GitHub Pages 外链（支持 Range 流式加载），失败时切回本地资产 */
         video.src = "https://ao4712137-tech.github.io/jimmysea-schedule/archive-test/assets/mv-" + v.slug + ".mp4";
         video.onerror = function(){
