@@ -574,7 +574,7 @@
       .flight-panel { margin-top: 28px; }
       .flight-panel h3 { font-size: 24px; font-weight: 900; margin: 0 0 4px; }
       .flight-panel .f-lede { color: var(--ink-2); font-size: 15px; margin: 0 0 16px; max-width: 46em; }
-      .flight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .flight-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
       .flight-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
       .flight-card .fc-who { font-weight: 700; font-size: 17px; }
       .flight-card .fc-big { font-family: "Times New Roman", Times, "Noto Serif SC", serif; font-size: 34px; font-weight: 900; line-height: 1.15; margin-top: 6px; font-variant-numeric: tabular-nums; }
@@ -587,7 +587,7 @@
       .flight-card.sea .fc-big { color: var(--sea); }
       .flight-grid.solo-grid { grid-template-columns: repeat(2, 1fr); margin-top: 12px; }
       .flight-card li .km { margin-left: auto; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
-      .flight-card ul { margin: 12px 0 0; padding: 0; list-style: none; }
+      .flight-card ul { margin: 12px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); column-gap: 28px; }
       .flight-card li { padding: 6px 0; border-top: 1px dashed var(--line); font-size: 15px; display: flex; gap: 10px; }
       .flight-card li .d { color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 700; }
       .flight-card .fc-note { margin: 12px 0 0; font-size: 14.5px; color: var(--ink-2); }
