@@ -2747,6 +2747,87 @@
         .endorse.poster-card .e-body { padding: 16px; }
         .endorse.poster-card .b-tl li { grid-template-columns: 76px minmax(0,1fr); }
       }
+
+      /* ===== 2026-12-15 内测截图 5 点修复：筛选宽松 / 商务时间线 / 成员行 ===== */
+      /* 1) 筛选标签 Jimmy/Sea/双人等：加大 gap/padding/min-height，手机不挤 */
+      .ph-pills { gap: 12px; margin: 0 0 18px; }
+      .ph-pill {
+        display: inline-flex; align-items: center; min-height: 38px;
+        padding: 8px 16px; line-height: 1.35; white-space: normal;
+      }
+      .film-filters, .collect-toolbar { gap: 10px 20px; padding: 6px 0 10px; margin-bottom: 18px; }
+      .film-filter, .pc-filter, .fbtn, .collect-tab {
+        min-height: 48px; padding: 10px 16px; line-height: 1.3;
+      }
+      .subnav { gap: 10px 20px; padding: 10px 0 6px; }
+      .subnav .chip { min-height: 48px; padding: 10px 16px; line-height: 1.3; }
+      @media (max-width: 720px) {
+        .ph-pills { gap: 10px; }
+        .ph-pill { min-height: 40px; padding: 9px 15px; }
+        .film-filters, .collect-toolbar { gap: 8px 16px; }
+        .film-filter, .pc-filter, .fbtn, .collect-tab, .subnav .chip {
+          min-height: 48px; padding: 11px 16px;
+        }
+      }
+      /* 4) 华为/NU 等商务海报卡时间线：日期列固定、竖线过圆点中心、文字留白 */
+      .endorse.poster-card .b-tl { position: relative; margin-top: 4px; }
+      .endorse.poster-card .b-tl::before {
+        content: ""; position: absolute; top: 14px; bottom: 14px;
+        left: calc(84px + 20px + 7px); width: 1px;
+        transform: translateX(-0.5px);
+        background: rgb(255 255 255 / .38);
+      }
+      .endorse.poster-card .b-tl:has(> li:only-child)::before { display: none; }
+      .endorse.poster-card .b-tl li {
+        display: grid; grid-template-columns: 84px minmax(0, 1fr);
+        column-gap: 20px; align-items: start; padding: 10px 0;
+      }
+      .endorse.poster-card .b-tl .d {
+        width: 84px; white-space: nowrap; text-align: right;
+        font-size: var(--fs-sm); line-height: 1.55; padding-top: 1px;
+      }
+      .endorse.poster-card .b-tl .x {
+        position: relative; padding-left: 22px; line-height: 1.6; min-width: 0;
+      }
+      .endorse.poster-card .b-tl .x::before {
+        content: ""; position: absolute; left: 1px; top: 7px;
+        width: 7px; height: 7px; border-radius: 50%;
+        background: #1b1038; border: 2px solid rgb(255 255 255 / .85);
+        box-sizing: content-box; z-index: 1;
+      }
+      @media (max-width: 720px) {
+        .endorse.poster-card .b-tl::before { left: calc(78px + 14px + 6px); }
+        .endorse.poster-card .b-tl li {
+          grid-template-columns: 78px minmax(0, 1fr); column-gap: 14px; padding: 10px 0;
+        }
+        .endorse.poster-card .b-tl .d { width: 78px; font-size: 12px; letter-spacing: -0.02em; }
+        .endorse.poster-card .b-tl .x { padding-left: 20px; }
+        .endorse.poster-card .b-tl .x::before { left: 0; top: 7px; }
+      }
+      /* 5) 成员行：桌面一排，手机 320–390px 一排不换行、头像/字号适配 */
+      .artist-row { flex-wrap: nowrap; gap: 18px; }
+      .artist-row .ar-label, .artist-chip { flex: none; white-space: nowrap; }
+      @media (max-width: 720px) {
+        .artist-row { flex-wrap: nowrap; gap: 10px; padding: 14px 0 8px; overflow: visible; }
+        .artist-row .ar-label { font-size: 12px; }
+        .artist-chip { gap: 5px; font-size: 13px; }
+        .artist-chip img { width: 28px; height: 28px; }
+        .artist-chip small { display: none; }
+        .artist-row--inline { gap: 8px; padding: 8px 10px; }
+        .artist-row--inline .artist-chip { font-size: 12.5px; }
+        .artist-row--inline .artist-chip img { width: 24px; height: 24px; }
+      }
+      @media (max-width: 390px) {
+        .artist-row { gap: 7px; }
+        .artist-row .ar-label { font-size: 11.5px; }
+        .artist-chip { gap: 4px; font-size: 12.5px; }
+        .artist-chip img { width: 25px; height: 25px; }
+      }
+      @media (max-width: 340px) {
+        .artist-row { gap: 5px; }
+        .artist-chip { font-size: 12px; }
+        .artist-chip img { width: 22px; height: 22px; }
+      }
     </style>
   </head>
   <body>
@@ -3090,7 +3171,6 @@
           <button type="button" class="chip" data-chip-target="gallery">片场照片墙</button>
           <button type="button" class="chip" data-chip-target="mv">MV 曲库</button>
           <button type="button" class="chip" data-chip-target="avocean-speak">窝窝说话</button>
-          <button type="button" class="chip" data-chip-target="lol">LOL 舞台</button>
           <button type="button" class="chip" data-chip-target="milestones">里程碑</button>
         </nav>
       <!-- ============ 影视作品年表 ============ -->
@@ -3577,41 +3657,6 @@
         
       </section>
 
-      <!-- ============ LOL 空中星星高光 ============ -->
-      <section id="lol">
-        <div class="ck-band">
-          <p class="ck-kicker">舞台高光 · STAGE HIGHLIGHT</p>
-          <h3>LOL Fan Fest 2026 · 空中星星</h3>
-          <p>LOVE OUT LOUD FAN FEST 2026: HEART RACE 上，papa 们在发光的星星架子上完成空中表演《เจิดจรัส》——这一年最值得单列的舞台高光。</p>
-          <div class="ck-facts">
-            <div class="ck-fact">
-              <div class="f-label">演出</div>
-              <div class="f-value">2026-05-22 – 24 · IMPACT Arena</div>
-              <div>LOVE OUT LOUD FAN FEST 2026: HEART RACE</div>
-            </div>
-            <div class="ck-fact">
-              <div class="f-label">表演</div>
-              <div class="f-value">《เจิดจรัส》空中星星架表演</div>
-              <div>🤍 双人空中表演</div>
-            </div>
-            <div class="ck-fact">
-              <div class="f-label">幕后</div>
-              <div class="f-value">Bangkok Aerial Space 训练</div>
-              <div>教练 Ploy；训练中 Sea 手指受伤</div>
-            </div>
-          </div>
-          <div class="uno-grid hl-6" aria-label="LOL 空中星星照片">
-            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：双人在发光星星装置上表演"><img src="assets/lol-1.jpg" alt="Jimmy 与 Sea 在发光的星星装置上完成空中表演" loading="lazy" /></button><figcaption>空中星星表演</figcaption></figure>
-            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：星星表演六格拼图"><img src="assets/lol-2.jpg" alt="空中星星表演六格拼图" loading="lazy" /></button><figcaption>星星表演拼图</figcaption></figure>
-            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：双人走向悬空星星装置"><img src="assets/lol-4.jpg" alt="Jimmy 与 Sea 双人走向悬空的星星装置" loading="lazy" /></button><figcaption>走向悬空星星</figcaption></figure>
-            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：训练室里的星星装置与 Sea"><img src="assets/lol-3.jpg" alt="训练室里 Sea 与星星装置" loading="lazy" /></button><figcaption>训练室 · Sea 与星星装置</figcaption></figure>
-            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Jimmy 后台热身"><img src="assets/lol-5.jpg" alt="Jimmy 身穿红色演出服在后台热身" loading="lazy" /></button><figcaption>Jimmy 后台热身</figcaption></figure>
-            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Sea 后台热身"><img src="assets/lol-6.jpg" alt="Sea 在后台热身" loading="lazy" /></button><figcaption>Sea 后台热身</figcaption></figure>
-          </div>
-          <p class="hl-src">LOVE OUT LOUD FAN FEST 2026 · 2026-05-22–24 · IMPACT Arena</p>
-        </div>
-      </section>
-
       <!-- ============ 里程碑 ============ -->
       <section id="milestones">
         <div class="sec-head">
@@ -3692,7 +3737,7 @@
             </div>
           </div>
           <div class="endorse gold grp-jim poster-card poster-nu">
-            <img class="e-bg" src="assets/evt-20261205-nu-formula.jpg" alt="Jimmy 出席 NU FORMULA 品牌活动" loading="lazy" decoding="async" /><div class="e-shade" aria-hidden="true"></div>
+            <img class="e-bg" src="assets/evt-20260128-nuformula-grand-opening.jpg" alt="Jimmy 白色西装出席 NU FORMULA Grand Opening" style="object-position:50% 16%" loading="lazy" decoding="async" /><div class="e-shade" aria-hidden="true"></div>
             <div class="b-rule" aria-hidden="true"></div>
             <div class="b-plate"><img src="assets/brand-nu-formula.png" alt="NU FORMULA logo" width="512" height="512" loading="lazy" decoding="async" /></div>
             <div class="e-body">
@@ -3704,7 +3749,7 @@
                 <li data-who="jimavo"><span class="d">2026-05-27</span><span class="x">参加 BEAUTRIUM Midyear Sale（窝窝同台）</span></li>
                 <li data-who="jim"><span class="d">2026-07-11</span><span class="x">限 50 人的 “Jimmy's Secret” 专属活动</span></li>
                 <li data-who="jim"><span class="d">2026-11-19</span><span class="x">KONVY App 直播</span></li>
-                <li data-who="jim"><span class="d">2026-12-05</span><span class="x">再有品牌活动</span></li>
+                <li data-who="jim"><span class="d">2026-12-05</span><span class="x">NU FORMULA Bounce with Jimmy · 泰时 17:00</span></li>
               </ul>
             </div>
           </div>
@@ -3773,6 +3818,7 @@
           <button type="button" class="chip" data-chip-target="ck">CK 纽约</button>
           <button type="button" class="chip" data-chip-target="mensuno">men's uno 封面</button>
           <button type="button" class="chip" data-chip-target="huawei">华为高光</button>
+          <button type="button" class="chip" data-chip-target="lol">LOL 空中星星</button>
           <button type="button" class="chip" data-chip-target="hl-notes">待核实</button>
         </nav>
 
@@ -4016,6 +4062,41 @@
       </section>
 
 
+            <!-- ============ LOL 空中星星高光 ============ -->
+      <section id="lol">
+        <div class="ck-band">
+          <p class="ck-kicker">舞台高光 · STAGE HIGHLIGHT</p>
+          <h3>LOL Fan Fest 2026 · 空中星星</h3>
+          <p>LOVE OUT LOUD FAN FEST 2026: HEART RACE 上，papa 们在发光的星星架子上完成空中表演《เจิดจรัส》——这一年最值得单列的舞台高光。</p>
+          <div class="ck-facts">
+            <div class="ck-fact">
+              <div class="f-label">演出</div>
+              <div class="f-value">2026-05-22 – 24 · IMPACT Arena</div>
+              <div>LOVE OUT LOUD FAN FEST 2026: HEART RACE</div>
+            </div>
+            <div class="ck-fact">
+              <div class="f-label">表演</div>
+              <div class="f-value">《เจิดจรัส》空中星星架表演</div>
+              <div>🤍 双人空中表演</div>
+            </div>
+            <div class="ck-fact">
+              <div class="f-label">幕后</div>
+              <div class="f-value">Bangkok Aerial Space 训练</div>
+              <div>教练 Ploy；训练中 Sea 手指受伤</div>
+            </div>
+          </div>
+          <div class="uno-grid hl-6" aria-label="LOL 空中星星照片">
+            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：双人在发光星星装置上表演"><img src="assets/lol-1.jpg" alt="Jimmy 与 Sea 在发光的星星装置上完成空中表演" loading="lazy" /></button><figcaption>空中星星表演</figcaption></figure>
+            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：星星表演六格拼图"><img src="assets/lol-2.jpg" alt="空中星星表演六格拼图" loading="lazy" /></button><figcaption>星星表演拼图</figcaption></figure>
+            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：双人走向悬空星星装置"><img src="assets/lol-4.jpg" alt="Jimmy 与 Sea 双人走向悬空的星星装置" loading="lazy" /></button><figcaption>走向悬空星星</figcaption></figure>
+            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：训练室里的星星装置与 Sea"><img src="assets/lol-3.jpg" alt="训练室里 Sea 与星星装置" loading="lazy" /></button><figcaption>训练室 · Sea 与星星装置</figcaption></figure>
+            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Jimmy 后台热身"><img src="assets/lol-5.jpg" alt="Jimmy 身穿红色演出服在后台热身" loading="lazy" /></button><figcaption>Jimmy 后台热身</figcaption></figure>
+            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Sea 后台热身"><img src="assets/lol-6.jpg" alt="Sea 在后台热身" loading="lazy" /></button><figcaption>Sea 后台热身</figcaption></figure>
+          </div>
+          <p class="hl-src">LOVE OUT LOUD FAN FEST 2026 · 2026-05-22–24 · IMPACT Arena</p>
+        </div>
+      </section>
+
       <!-- ============ 舞台高光：2025 Fancon + 2027 演唱会 ============ -->
       <section id="hl-stage">
         <div class="hl-poster tint-dream">
@@ -4036,7 +4117,6 @@
             <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Dreamscape 舞台现场 · 红色礼服"><img src="assets/hl-fancon-stage1.jpg" alt="Jimmy Sea Dreamscape Fancon 舞台现场 · 红色礼服，官方现场图" loading="lazy" /></button><figcaption>舞台现场 · 红色礼服</figcaption></figure>
             <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Dreamscape 舞台现场 · 全场合影"><img src="assets/hl-fancon-stage2.jpg" alt="Jimmy Sea Dreamscape Fancon 舞台现场 · 全场合影，官方现场图" loading="lazy" /></button><figcaption>舞台现场 · 全场合影</figcaption></figure>
             <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Dreamscape 舞台现场 · 牵手举手"><img src="assets/hl-fancon-stage3.jpg" alt="Jimmy Sea Dreamscape Fancon 舞台现场 · 牵手举手，官方现场图" loading="lazy" /></button><figcaption>舞台现场 · 牵手举手</figcaption></figure>
-            <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Dreamscape 舞台现场 · 红色礼服"><img src="assets/hl-fancon-stage4.jpg" alt="Jimmy Sea Dreamscape Fancon 舞台现场 · 红色礼服，官方现场图" loading="lazy" /></button><figcaption>舞台现场 · 红色礼服</figcaption></figure>
             <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Dreamscape 舞台现场 · 群舞"><img src="assets/hl-fancon-stage5.jpg" alt="Jimmy Sea Dreamscape Fancon 舞台现场 · 群舞，官方现场图" loading="lazy" /></button><figcaption>舞台现场 · 群舞</figcaption></figure>
             <figure class="hl-fig"><button type="button" data-hl aria-label="查看大图：Dreamscape 官方写真书"><img src="assets/merch-dreamscape-official-photobook.jpg" alt="Jimmy Sea Dreamscape Fancon 官方写真书，官方图" loading="lazy" /></button><figcaption>官方写真书</figcaption></figure>
           </div>
@@ -4506,7 +4586,7 @@
       {d:"12-02", m:12, t:"与 Babii 跳舞 Reel", x:"@avocean.gmmtv Reel · 窝窝与吉祥物 Babii 合拍", cat:"avo"},
       {d:"12-03", m:12, t:"SmartHeart 直播", x:"TikTok SmartHeart Gold Thailand · 泰时 19:30–21:30（北京 20:30–22:30）· Jimmy + Lunar 段 20:00–21:00", cat:"jim"},
       {d:"12-04", m:12, t:"NESCAFÉ 直播", x:"TikTok @NESCAFE.TH · 泰时 18:30（北京 19:30）· Jimmy + Sea + Leo", cat:"duo"},
-      {d:"12-05", m:12, t:"NU FORMULA", x:"Jimmy 品牌活动", cat:"jim"},
+      {d:"12-05", m:12, t:"NU FORMULA Bounce with Jimmy", x:"泰时 17:00（北京 18:00）· Jimmy", cat:"jim"},
       {d:"12-06", m:12, t:"MEDIHEAL", x:"Siam Square Block I · 舞台泰时 19:35–20:35（北京 20:35–21:35）· 一家三口", cat:"duo", trio:true},
       {d:"12-07", m:12, t:"THE MALL LIFESTORE POP CUTIES", x:"The Mall Lifestore Ngamwongwan Dining Garden 5楼 · 泰时 18:00（北京 19:00）· 窝窝出场", cat:"avo"},
       {d:"12-07", m:12, t:"men's uno 中国香港 12 月号封面", x:"Sea 登封面 · Balenciaga 服装 · 摄影 Bert Sivakorn", cat:"sea"},
@@ -4536,7 +4616,7 @@
       {name:"CIBIO'2", kind:"endorse", items:[["10-16","新唇部产品代言人官宣 + 联名礼盒上市","jim"],["11-12","Sweet Glow Sweet Kiss · Union Mall","jim"]]},
       {name:"Anker soundcore", kind:"endorse", countLabel:"1 场 + 官宣", items:[["10-21","泰国首位品牌大使官宣 · 主推 AeroClip 2（官宣 · 不计数）","sea"],["11-04","Thailand Anker Day · Eden Zone, centralwOrld 1F · 代言人出席","sea"]]},
       {name:"HUAWEI 华为", kind:"endorse", countLabel:"2 场 + 官宣", items:[["05-11","双人代言官宣（官宣 · 不计数）","duo"],["05-16","🤍 双人 · FANFIT DAY · WATCH FIT 5 · ICONSIAM","duo"],["09-24","🤍 双人 · WATCH GT 7 发布会 · EMSPHERE","duo"]]},
-      {name:"NU FORMULA", kind:"endorse", items:[["01-28","Grand Opening · Siam Center","jim"],["05-27","BEAUTRIUM Midyear Sale（Jimmy + Avocean）","jimavo"],["07-11","“Jimmy's Secret” 专属活动","jim"],["11-19","KONVY App 直播 · 泰时 19:00–20:00","jim"],["12-05","品牌活动（12 月行程）","jim"]]},
+      {name:"NU FORMULA", kind:"endorse", items:[["01-28","Grand Opening · Siam Center","jim"],["05-27","BEAUTRIUM Midyear Sale（Jimmy + Avocean）","jimavo"],["07-11","“Jimmy's Secret” 专属活动","jim"],["11-19","KONVY App 直播 · 泰时 19:00–20:00","jim"],["12-05","NU FORMULA Bounce with Jimmy · 泰时 17:00","jim"]]},
       {name:"Ralph Lauren", kind:"event", items:[["02-01","澳网决赛 · 墨尔本","jim"],["09-23","吉隆坡 Suria KLCC 开业","jim"]]},
       {name:"L'Oréal Paris 欧莱雅", kind:"event", items:[["02-02","直播","sea"],["02-27","Glycolic Universe · Central Ladprao","sea"],["04-27","Glycolic-Bright 活动 · 窝窝 solo 出席","avo"],["07-07","Shopee 直播","sea"],["11-11","MOON SERUM MOMENT WITH SEA & AVOCEAN · TikTok Shop 线上直播 · 泰时 18:00–19:00","seaavo"]]},
       {name:"La Roche-Posay 理肤泉", kind:"event", items:[["03-14","🤍 双人 · 网球会","duo"],["05-05","Sea 单人 · Bright Unlocked","sea"],["07-05","Sea + Avocean 同台 · Effaclar Supramolecular · One Bangkok","seaavo"]]},
@@ -5236,7 +5316,7 @@
       "2026-11-28|GMMTV STARLYMPIC 2026": ["assets/evt-20261128-starlympic.jpg", "GMMTV STARLYMPIC 2026 吉祥物赛跑，Avocean 拖着彩带在 IMPACT Arena 赛道上奔跑"],
       "2026-12-02|DNA 新年礼盒推广 Reel": ["assets/evt-20261202-dna-newyear.jpg", "DNA 新年礼盒推广 Reel，Avocean 站在圣诞装饰的客厅里"],
       "2026-12-02|与 Babii 跳舞 Reel": ["assets/evt-20261202-avocean-babii-dance.jpg", "与 Babii 跳舞 Reel，Avocean 与 Babii 并排摆跳舞造型"],
-      "2026-12-05|NU FORMULA": ["assets/evt-20261205-nu-formula.jpg", "NU FORMULA 活动，Jimmy 白色 polo 站在蓝色品牌背景前手持产品"],
+      "2026-12-05|NU FORMULA Bounce with Jimmy": ["assets/evt-20261205-nu-formula.jpg", "NU FORMULA Bounce with Jimmy，Jimmy 白色 polo 站在蓝色品牌背景前手持产品"],
       "2026-12-06|MEDIHEAL": ["assets/evt-20261206-mediheal.jpg", "MEDIHEAL 现场，Jimmy、Sea 粉色上衣与 Avocean 一起比心合照"],
       "2026-12-07|THE MALL LIFESTORE POP CUTIES": ["assets/evt-20261207-the-mall-pop-cuties.jpg", "THE MALL LIFESTORE POP CUTIES 现场，Avocean 站在彩色花朵与彩虹布景的红色舞台上"],
       "2026-12-09|SEA LIFE Bangkok「Ocean of Wonders」": ["assets/evt-20261209-sealife.jpg", "SEA LIFE Bangkok「Ocean of Wonders」现场，窝窝站在雪球布景旁"],
