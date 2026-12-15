@@ -2935,6 +2935,33 @@
       }
     
       h1,h2,h3,h4,.serif,.sec-head h2,.ph-title,.hl-poster-title,.film-title,.spk-title{font-family:var(--font-serif) !important;}
+
+      /* ===== 2026-12-15 制作历程方案C：中轴交错（khun yai 已选C） =====
+         只覆盖布局：中轴居中、奇左偶右；日期/标题/描述/照片/来源/跳转全保留。 */
+      .prod-tl::before{left:50%;width:3px;margin-left:-1.5px;background:linear-gradient(var(--jim),var(--sea),var(--avo));opacity:.55;z-index:0}
+      .prod-node{width:50%;min-width:0}
+      .prod-node:nth-child(odd){margin-left:0;padding:0 36px 20px 0}
+      .prod-node:nth-child(even){margin-left:50%;padding:0 0 20px 36px}
+      .prod-node::before{top:22px;width:16px;height:16px;border:3px solid var(--bg);z-index:2}
+      .prod-node:nth-child(odd)::before{right:-8px;left:auto}
+      .prod-node:nth-child(even)::before{left:-8px;right:auto}
+      .prod-card{min-width:0;overflow-wrap:break-word}
+      .prod-src{flex-wrap:wrap;overflow-wrap:anywhere}
+      @media(max-width:720px){
+        .prod-node{width:50%}
+        .prod-node:nth-child(odd){padding:0 20px 16px 0}
+        .prod-node:nth-child(even){margin-left:50%;padding:0 0 16px 20px}
+        .prod-card{padding:10px}
+        .prod-top{gap:6px}
+        .prod-date{white-space:normal;font-size:12px;line-height:1.35;padding:1px 7px}
+        .prod-card h4{font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+        .prod-card .p-desc{font-size:13.5px;line-height:1.6;overflow-wrap:anywhere}
+        .prod-photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
+        .prod-fig{min-width:0}
+        .prod-fig figcaption{padding:4px 6px;font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+        .prod-src{font-size:12px;line-height:1.55;gap:2px 8px;flex-wrap:wrap;overflow-wrap:anywhere}
+        .prod-jump{padding:4px 12px;font-size:14px;white-space:normal}
+      }
 </style>
   </head>
   <body>
