@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <!-- 字体尽早发现+连接；display=optional：字体没赶上首帧就整页用度量对齐的本地回退，不再加载后换字体跳动；缓存命中时直接用 Noto -->
+    <!-- 字体尽早发现+连接；display=swap：字体没赶上首帧就整页用度量对齐的本地回退，不再加载后换字体跳动；缓存命中时直接用 Noto -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=optional" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
     <title>JSA宇宙 · JimmySea × Avocean 2026</title>
     <script>
     /* 主题：访客手动选择优先（存 localStorage），没选过则跟随系统深浅（浅色->纯白，深色->深色） */
@@ -1990,8 +1990,8 @@
          标题思源宋体 / 正文思源黑体 / 数字日期编号等宽
          ============================================================ */
       :root {
-        --font-serif: "Times New Roman", Times, "Noto Serif SC", "Noto Serif SC Fallback", "Songti SC", "STSong", serif;
-        --font-sans: "Times New Roman", Times, "Noto Sans SC", "Noto Sans SC Fallback", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        --font-serif: "Noto Serif SC", "Noto Serif SC Fallback", "Songti SC", "STSong", "Times New Roman", Times, serif;
+        --font-sans: "Noto Sans SC", "Noto Sans SC Fallback", -apple-system, "PingFang SC", "Microsoft YaHei", "Times New Roman", Times, sans-serif;
         --font-mono: "Times New Roman", Times, "Noto Sans SC", "Noto Sans SC Fallback", -apple-system, "PingFang SC", "Microsoft YaHei", serif;
       }
       body { font-family: var(--font-sans); font-weight: 400; }
@@ -2933,7 +2933,9 @@
         .avo-award { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; }
         .avo-award-fig img { aspect-ratio: 4 / 3; object-position: 50% 38%; }
       }
-    </style>
+    
+      h1,h2,h3,h4,.serif,.sec-head h2,.ph-title,.hl-poster-title,.film-title,.spk-title{font-family:var(--font-serif) !important;}
+</style>
   </head>
   <body>
     <nav class="topnav" aria-label="大类导航">
