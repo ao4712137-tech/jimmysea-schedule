@@ -1962,6 +1962,11 @@
    "size": 38906
   },
   {
+   "path": "assets/first-voice-20260502-h264.mp4",
+   "sha256": "3acbcd622ba30f832c90a2a0a437cb6cd5c6035bbb2dfc5d49453dacff4e7499",
+   "size": 5259547
+  },
+  {
    "path": "assets/first-voice-20260502.mp4",
    "sha256": "10f964d5ea8f1b616a674c3f9833335fbfa05a5dce6698e1b5c35c9c3db830bc",
    "size": 7253763
@@ -1980,6 +1985,11 @@
    "path": "assets/hl-ck-bg.jpg",
    "sha256": "52ec2a49e7c91458fd9e5e866f667281fffd233136af61468c5e670e74b8b2cb",
    "size": 113567
+  },
+  {
+   "path": "assets/hl-fancon-stage-blue.jpg",
+   "sha256": "1d379e0407aa77e0efec3396e49078d47d0a2cefb23560a09ef5a2a8cf7aeebc",
+   "size": 133470
   },
   {
    "path": "assets/hl-fancon-stage1.jpg",
