@@ -307,6 +307,11 @@
    "size": 66173
   },
   {
+   "path": "assets/agnes-signature-white.png",
+   "sha256": "9f9615f97143d55a1e7befc76dddcc7426dc625015f6b76edf71a208f4423f14",
+   "size": 64104
+  },
+  {
    "path": "assets/agnes-signature.png",
    "sha256": "45407660552f40960c37bf514da9486ad2fb3a050021f0cb407d1f985162f7fa",
    "size": 17972
@@ -355,6 +360,11 @@
    "path": "assets/brand-allergan.png",
    "sha256": "77d9e23c95d73b50ea14978e6bcdb7ab47ae844c43bcb0419dce5df6f1b791d6",
    "size": 16196
+  },
+  {
+   "path": "assets/brand-anello.png",
+   "sha256": "a301f59ac4251c2088558ee933feaf33b0d27f04632b4de49b993c4bd3517372",
+   "size": 26031
   },
   {
    "path": "assets/brand-anker-soundcore.png",
@@ -565,6 +575,11 @@
    "path": "assets/brand-mens-uno-hk.png",
    "sha256": "cbe129e773bef129b3ea0d56692706c488a8e1f47a5a811defdacd6c9ce63b38",
    "size": 20026
+  },
+  {
+   "path": "assets/brand-minor-plus.png",
+   "sha256": "15bbc59b98fad3c644f7506f0749d2ddd2020a6545037bbf86d971a57e29faf8",
+   "size": 24829
   },
   {
    "path": "assets/brand-moo-bangkok.png",
@@ -830,6 +845,11 @@
    "path": "assets/dep-20261120-seoul.jpg",
    "sha256": "e7de077443187e9c9e29632969f6ef20a840c28d027cfe8947d7d71b358835eb",
    "size": 179393
+  },
+  {
+   "path": "assets/dep-20261210-madrid-duo.jpg",
+   "sha256": "33df55f2c6bfcf6e33436d3a0593c6e7370fbd391d628b01e565aa5d0ff5cb15",
+   "size": 167889
   },
   {
    "path": "assets/dep-20261210-madrid.jpg",
@@ -1982,6 +2002,11 @@
    "size": 12381026
   },
   {
+   "path": "assets/hl-avocean-award-osaka-20261213.jpg",
+   "sha256": "6b42287a0603a414deee48f7b2d0aa31ffb2fc87844d80664beb7ca4be5cb5b9",
+   "size": 172439
+  },
+  {
    "path": "assets/hl-ck-bg.jpg",
    "sha256": "52ec2a49e7c91458fd9e5e866f667281fffd233136af61468c5e670e74b8b2cb",
    "size": 113567
@@ -2065,6 +2090,101 @@
    "path": "assets/jimmysea-js-logo.png",
    "sha256": "7f8ed9f9875fe5c27092fec5019bc818642d4abecf9ae621e681b2319e1be3e3",
    "size": 17275
+  },
+  {
+   "path": "assets/jsa-20261216-15914942c36b.jpg",
+   "sha256": "15914942c36b2b14c7ea679d48d4167acd2793515e421a35263dcdf9a986dcd8",
+   "size": 200452
+  },
+  {
+   "path": "assets/jsa-20261216-1fdb459d1238.jpg",
+   "sha256": "1fdb459d1238dca60554248a2fa138c192d9b95e500825226750bd262cef954e",
+   "size": 41004
+  },
+  {
+   "path": "assets/jsa-20261216-21161cb603d3.jpg",
+   "sha256": "21161cb603d3a179ca33efb93a0cc45095293ea9a7036c1e1ec41a23ab977116",
+   "size": 528085
+  },
+  {
+   "path": "assets/jsa-20261216-219a0fb0ec32.jpg",
+   "sha256": "219a0fb0ec3250c4dde1ce3033c9b3b1e4ab42aa5ede19d2d20ce71fd8dff44b",
+   "size": 172039
+  },
+  {
+   "path": "assets/jsa-20261216-48c16d8cc950.jpg",
+   "sha256": "48c16d8cc9508a4c98c72136782b8c83a2b2d8ce9d77ce926492e241fde047d6",
+   "size": 218552
+  },
+  {
+   "path": "assets/jsa-20261216-671e6524d67b.jpg",
+   "sha256": "671e6524d67bc53ba59a0753a07a9b8ff0fa9875bbca4de6793f208e3484406f",
+   "size": 76518
+  },
+  {
+   "path": "assets/jsa-20261216-6798cffa3bb7.jpg",
+   "sha256": "6798cffa3bb76ca1f1b882387e690145bab37a0ec9148546bb06390f91a72099",
+   "size": 296477
+  },
+  {
+   "path": "assets/jsa-20261216-8c6b83c250e0.jpg",
+   "sha256": "8c6b83c250e010173ea6ad2123d86d0aa955188c61ee2c3b344639dbc1a4a3ff",
+   "size": 273993
+  },
+  {
+   "path": "assets/jsa-20261216-8c98acad9985.jpg",
+   "sha256": "8c98acad9985e20940b13cfc897eda65d1310f6f722ff75eb37d94d880f37ab4",
+   "size": 106231
+  },
+  {
+   "path": "assets/jsa-20261216-af7541e5607f.jpg",
+   "sha256": "af7541e5607f0d7e5e28255c3247b844c2c1ec7abd5f5633ccb6cf4a7779e3ce",
+   "size": 62147
+  },
+  {
+   "path": "assets/jsa-20261216-ba8873d8c3ea.jpg",
+   "sha256": "ba8873d8c3eafdcbc7e7f5019a5f137febf41673323ed69c5cb51cdc1008def8",
+   "size": 133403
+  },
+  {
+   "path": "assets/jsa-20261216-d0a5d7de5aa2.jpg",
+   "sha256": "d0a5d7de5aa2eefd3826019f11d5c7c759c74ba83a97714082e932c8098202b3",
+   "size": 119877
+  },
+  {
+   "path": "assets/jsa-20261216-dcd6ed41dda9.jpg",
+   "sha256": "dcd6ed41dda98fbdc31e39bedb7ab68a746bee3bb00f067e93eeace05a7570b6",
+   "size": 167337
+  },
+  {
+   "path": "assets/jsa-20261216-dfd534e95a56.jpg",
+   "sha256": "dfd534e95a5659abec4537d8cc6c21a5e590bc80c62c89c6c3986ad17e1af10a",
+   "size": 91383
+  },
+  {
+   "path": "assets/jsa-20261216-e5a0da6b749d.jpg",
+   "sha256": "e5a0da6b749d7b9ae426c20075679e3d5b559dc997210f1b9cf0a0e0ab65a6d2",
+   "size": 84608
+  },
+  {
+   "path": "assets/jsa-20261216-ea74d5bb6f0f.jpg",
+   "sha256": "ea74d5bb6f0f938c85cd4e0f44f444d3f9f3da3e54a2d600eeaf835b81df3b52",
+   "size": 276996
+  },
+  {
+   "path": "assets/jsa-20261216-f35eb73a4933.jpg",
+   "sha256": "f35eb73a493393ec7e20d665f9345d0b793ae92cc1e43156ed19c8e08d0b9ecd",
+   "size": 136771
+  },
+  {
+   "path": "assets/jsa-20261216-f8428a184058.jpg",
+   "sha256": "f8428a184058d497b7f670ff62283d85876e324a9e2fc6937b4b273a70822a2a",
+   "size": 84243
+  },
+  {
+   "path": "assets/jsa-20261216-f98d04cc9c19.jpg",
+   "sha256": "f98d04cc9c19b14e268f975a2dfb50a3b7eaade3c28ad45bd477353565c07bc7",
+   "size": 99546
   },
   {
    "path": "assets/lol-1.jpg",
@@ -6192,99 +6312,84 @@
    "size": 3922
   },
   {
-   "path": "assets/jsa-20261216-21161cb603d3.jpg",
-   "sha256": "21161cb603d3a179ca33efb93a0cc45095293ea9a7036c1e1ec41a23ab977116",
-   "size": 528085
+   "path": "assets/yt-better-days.jpg",
+   "sha256": "90857e66b4ef3ae08ec3176b888dcac448fa18312c9ab938f5f53da7fea17ade",
+   "size": 25208
   },
   {
-   "path": "assets/jsa-20261216-af7541e5607f.jpg",
-   "sha256": "af7541e5607f0d7e5e28255c3247b844c2c1ec7abd5f5633ccb6cf4a7779e3ce",
-   "size": 62147
+   "path": "assets/yt-by-my-side.jpg",
+   "sha256": "8c499dc8c44f5e8bce6fdbfc758b2e96ea79e72a7d806fb75610c2fc398df3fb",
+   "size": 28936
   },
   {
-   "path": "assets/jsa-20261216-ea74d5bb6f0f.jpg",
-   "sha256": "ea74d5bb6f0f938c85cd4e0f44f444d3f9f3da3e54a2d600eeaf835b81df3b52",
-   "size": 276996
+   "path": "assets/yt-drunk-sea-cover.jpg",
+   "sha256": "82de1449c8d076a880b42c86da8bd32dbafa2e3e22d43ada2234853dcdf92e26",
+   "size": 29325
   },
   {
-   "path": "assets/jsa-20261216-ba8873d8c3ea.jpg",
-   "sha256": "ba8873d8c3eafdcbc7e7f5019a5f137febf41673323ed69c5cb51cdc1008def8",
-   "size": 133403
+   "path": "assets/yt-flirting-syndrome.jpg",
+   "sha256": "cac855bac65c81ce29c158c445b571cc5a18b9554dff5c54606f2c677dc5830d",
+   "size": 25143
   },
   {
-   "path": "assets/jsa-20261216-d0a5d7de5aa2.jpg",
-   "sha256": "d0a5d7de5aa2eefd3826019f11d5c7c759c74ba83a97714082e932c8098202b3",
-   "size": 119877
+   "path": "assets/yt-happy-family.jpg",
+   "sha256": "0272d74284cdb8b2d07af41f51b276f3f28b03ad0809d04c9fe1ab9b6129ac8f",
+   "size": 73871
   },
   {
-   "path": "assets/jsa-20261216-219a0fb0ec32.jpg",
-   "sha256": "219a0fb0ec3250c4dde1ce3033c9b3b1e4ab42aa5ede19d2d20ce71fd8dff44b",
-   "size": 172039
+   "path": "assets/yt-have-i-found.jpg",
+   "sha256": "511f2c89865354272c8e9b4343d2a0f9accc55a4b482b0776d0d512fc27da7f8",
+   "size": 14909
   },
   {
-   "path": "assets/jsa-20261216-dfd534e95a56.jpg",
-   "sha256": "dfd534e95a5659abec4537d8cc6c21a5e590bc80c62c89c6c3986ad17e1af10a",
-   "size": 91383
+   "path": "assets/yt-love-is-you.jpg",
+   "sha256": "e77b64991de57ee35084356ac9ec8f990c4dbfa0421f0532f3b312839f032ed6",
+   "size": 67402
   },
   {
-   "path": "assets/jsa-20261216-e5a0da6b749d.jpg",
-   "sha256": "e5a0da6b749d7b9ae426c20075679e3d5b559dc997210f1b9cf0a0e0ab65a6d2",
-   "size": 84608
+   "path": "assets/yt-madly-in-love.jpg",
+   "sha256": "077117891ed6409debdc58a7f0f20160717a8be804e4ef65a087435f07572e4b",
+   "size": 39900
   },
   {
-   "path": "assets/jsa-20261216-671e6524d67b.jpg",
-   "sha256": "671e6524d67bc53ba59a0753a07a9b8ff0fa9875bbca4de6793f208e3484406f",
-   "size": 76518
+   "path": "assets/yt-meant-to-be-yours.jpg",
+   "sha256": "89f6187f6c51b511f5ff30847fad7db1f9ee243564d44eabd24a81088a4f02b0",
+   "size": 17233
   },
   {
-   "path": "assets/jsa-20261216-48c16d8cc950.jpg",
-   "sha256": "48c16d8cc9508a4c98c72136782b8c83a2b2d8ce9d77ce926492e241fde047d6",
-   "size": 218552
+   "path": "assets/yt-moonlight.jpg",
+   "sha256": "c77f4e589a089a7a01482565ff62738a8c2118cc3a4784882eab81de466dc7e4",
+   "size": 35688
   },
   {
-   "path": "assets/jsa-20261216-f98d04cc9c19.jpg",
-   "sha256": "f98d04cc9c19b14e268f975a2dfb50a3b7eaade3c28ad45bd477353565c07bc7",
-   "size": 99546
+   "path": "assets/yt-no-need-to-say.jpg",
+   "sha256": "4e3c0edeb1283a745e7743223e557087abac283c6c92a6d153a4c64325eee502",
+   "size": 26510
   },
   {
-   "path": "assets/jsa-20261216-f35eb73a4933.jpg",
-   "sha256": "f35eb73a493393ec7e20d665f9345d0b793ae92cc1e43156ed19c8e08d0b9ecd",
-   "size": 136771
-  },
-  {
-   "path": "assets/jsa-20261216-8c6b83c250e0.jpg",
+   "path": "assets/yt-say-merry-christmas-happy-new-year.jpg",
    "sha256": "8c6b83c250e010173ea6ad2123d86d0aa955188c61ee2c3b344639dbc1a4a3ff",
    "size": 273993
   },
   {
-   "path": "assets/jsa-20261216-1fdb459d1238.jpg",
-   "sha256": "1fdb459d1238dca60554248a2fa138c192d9b95e500825226750bd262cef954e",
-   "size": 41004
+   "path": "assets/yt-the-key.jpg",
+   "sha256": "0135ee4ed8b66bfc6b5b2a144f1e15da59630c2e9379a75893cfde9799a1526d",
+   "size": 43562
   },
   {
-   "path": "assets/jsa-20261216-f8428a184058.jpg",
-   "sha256": "f8428a184058d497b7f670ff62283d85876e324a9e2fc6937b4b273a70822a2a",
-   "size": 84243
+   "path": "assets/yt-theres-only-you.jpg",
+   "sha256": "acd429b7def682f632b8c0da86d4d6fc651515b426e4060cb3b6be0d573fefa7",
+   "size": 36393
   },
   {
-   "path": "assets/jsa-20261216-dcd6ed41dda9.jpg",
-   "sha256": "dcd6ed41dda98fbdc31e39bedb7ab68a746bee3bb00f067e93eeace05a7570b6",
-   "size": 167337
+   "path": "assets/yt-tong-tod-dao-day-version.jpg",
+   "sha256": "5c186180764ed78ec08044d9ebcb1fdd1d0217b9524a0b14b29244e6af77f822",
+   "size": 25151
   },
   {
-   "path": "assets/jsa-20261216-15914942c36b.jpg",
-   "sha256": "15914942c36b2b14c7ea679d48d4167acd2793515e421a35263dcdf9a986dcd8",
-   "size": 200452
-  },
-  {
-   "path": "assets/jsa-20261216-6798cffa3bb7.jpg",
-   "sha256": "6798cffa3bb76ca1f1b882387e690145bab37a0ec9148546bb06390f91a72099",
-   "size": 296477
-  },
-  {
-   "path": "assets/jsa-20261216-8c98acad9985.jpg",
-   "sha256": "8c98acad9985e20940b13cfc897eda65d1310f6f722ff75eb37d94d880f37ab4",
-   "size": 106231
+   "path": "assets/yt-tong-tod-dao-mhok-version.jpg",
+   "sha256": "1701cce6ebd21717b541bed4faedd9ca004768d17b551d8b8a1bf79011a1a95e",
+   "size": 21913
   }
  ]
 }
