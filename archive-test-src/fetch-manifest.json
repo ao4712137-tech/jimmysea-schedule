@@ -6190,6 +6190,101 @@
    "path": "assets/tarot-wands-two.jpg",
    "sha256": "7c19237a78ec0e88d64930338a358eb8a49618c73fcf1f46814a1fa5cf07a927",
    "size": 3922
+  },
+  {
+   "path": "assets/jsa-20261216-21161cb603d3.jpg",
+   "sha256": "21161cb603d3a179ca33efb93a0cc45095293ea9a7036c1e1ec41a23ab977116",
+   "size": 528085
+  },
+  {
+   "path": "assets/jsa-20261216-af7541e5607f.jpg",
+   "sha256": "af7541e5607f0d7e5e28255c3247b844c2c1ec7abd5f5633ccb6cf4a7779e3ce",
+   "size": 62147
+  },
+  {
+   "path": "assets/jsa-20261216-ea74d5bb6f0f.jpg",
+   "sha256": "ea74d5bb6f0f938c85cd4e0f44f444d3f9f3da3e54a2d600eeaf835b81df3b52",
+   "size": 276996
+  },
+  {
+   "path": "assets/jsa-20261216-ba8873d8c3ea.jpg",
+   "sha256": "ba8873d8c3eafdcbc7e7f5019a5f137febf41673323ed69c5cb51cdc1008def8",
+   "size": 133403
+  },
+  {
+   "path": "assets/jsa-20261216-d0a5d7de5aa2.jpg",
+   "sha256": "d0a5d7de5aa2eefd3826019f11d5c7c759c74ba83a97714082e932c8098202b3",
+   "size": 119877
+  },
+  {
+   "path": "assets/jsa-20261216-219a0fb0ec32.jpg",
+   "sha256": "219a0fb0ec3250c4dde1ce3033c9b3b1e4ab42aa5ede19d2d20ce71fd8dff44b",
+   "size": 172039
+  },
+  {
+   "path": "assets/jsa-20261216-dfd534e95a56.jpg",
+   "sha256": "dfd534e95a5659abec4537d8cc6c21a5e590bc80c62c89c6c3986ad17e1af10a",
+   "size": 91383
+  },
+  {
+   "path": "assets/jsa-20261216-e5a0da6b749d.jpg",
+   "sha256": "e5a0da6b749d7b9ae426c20075679e3d5b559dc997210f1b9cf0a0e0ab65a6d2",
+   "size": 84608
+  },
+  {
+   "path": "assets/jsa-20261216-671e6524d67b.jpg",
+   "sha256": "671e6524d67bc53ba59a0753a07a9b8ff0fa9875bbca4de6793f208e3484406f",
+   "size": 76518
+  },
+  {
+   "path": "assets/jsa-20261216-48c16d8cc950.jpg",
+   "sha256": "48c16d8cc9508a4c98c72136782b8c83a2b2d8ce9d77ce926492e241fde047d6",
+   "size": 218552
+  },
+  {
+   "path": "assets/jsa-20261216-f98d04cc9c19.jpg",
+   "sha256": "f98d04cc9c19b14e268f975a2dfb50a3b7eaade3c28ad45bd477353565c07bc7",
+   "size": 99546
+  },
+  {
+   "path": "assets/jsa-20261216-f35eb73a4933.jpg",
+   "sha256": "f35eb73a493393ec7e20d665f9345d0b793ae92cc1e43156ed19c8e08d0b9ecd",
+   "size": 136771
+  },
+  {
+   "path": "assets/jsa-20261216-8c6b83c250e0.jpg",
+   "sha256": "8c6b83c250e010173ea6ad2123d86d0aa955188c61ee2c3b344639dbc1a4a3ff",
+   "size": 273993
+  },
+  {
+   "path": "assets/jsa-20261216-1fdb459d1238.jpg",
+   "sha256": "1fdb459d1238dca60554248a2fa138c192d9b95e500825226750bd262cef954e",
+   "size": 41004
+  },
+  {
+   "path": "assets/jsa-20261216-f8428a184058.jpg",
+   "sha256": "f8428a184058d497b7f670ff62283d85876e324a9e2fc6937b4b273a70822a2a",
+   "size": 84243
+  },
+  {
+   "path": "assets/jsa-20261216-dcd6ed41dda9.jpg",
+   "sha256": "dcd6ed41dda98fbdc31e39bedb7ab68a746bee3bb00f067e93eeace05a7570b6",
+   "size": 167337
+  },
+  {
+   "path": "assets/jsa-20261216-15914942c36b.jpg",
+   "sha256": "15914942c36b2b14c7ea679d48d4167acd2793515e421a35263dcdf9a986dcd8",
+   "size": 200452
+  },
+  {
+   "path": "assets/jsa-20261216-6798cffa3bb7.jpg",
+   "sha256": "6798cffa3bb76ca1f1b882387e690145bab37a0ec9148546bb06390f91a72099",
+   "size": 296477
+  },
+  {
+   "path": "assets/jsa-20261216-8c98acad9985.jpg",
+   "sha256": "8c98acad9985e20940b13cfc897eda65d1310f6f722ff75eb37d94d880f37ab4",
+   "size": 106231
   }
  ]
 }
