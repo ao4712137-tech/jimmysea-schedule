@@ -2052,9 +2052,24 @@
    "size": 113567
   },
   {
+   "path": "assets/hl-fancon-poster.jpg",
+   "sha256": "9cd23b37e7fe53e7903b0b49d3878749180f76cf48dca9bac875aa118387f7e7",
+   "size": 174702
+  },
+  {
    "path": "assets/hl-fancon-stage-blue.jpg",
    "sha256": "1d379e0407aa77e0efec3396e49078d47d0a2cefb23560a09ef5a2a8cf7aeebc",
    "size": 133470
+  },
+  {
+   "path": "assets/hl-fancon-stage-gold.jpg",
+   "sha256": "dc6202badd16d709be7d35155d517ec44dd7f44569815e15a84810cdf0f3509a",
+   "size": 83923
+  },
+  {
+   "path": "assets/hl-fancon-stage-table.jpg",
+   "sha256": "b0d63f8b01b505490765c98563e8a9098d87e37199d8be581df905d82584cbb7",
+   "size": 347690
   },
   {
    "path": "assets/hl-fancon-stage1.jpg",

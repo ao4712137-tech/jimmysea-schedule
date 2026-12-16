@@ -417,6 +417,16 @@
       .hl-fig button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
       .hl-fig img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
       .hl-fig.hl-wide img { aspect-ratio: 4 / 3; }
+      @media (min-width: 721px) {
+        .hl-fig img[src$="hl-fancon-stage1.jpg"] { object-position: 85% 50%; }
+        .hl-fig img[src$="hl-fancon-stage-gold.jpg"] { object-position: 0% 50%; }
+        .hl-fig img[src$="hl-fancon-stage-table.jpg"] { object-position: 50% 72%; }
+        .hl-fig img[src$="hl-fancon-stage-blue.jpg"] { object-position: 80% 50%; }
+        .hl-fig img[src$="hl-fancon-stage2.jpg"] { object-position: 58% 50%; }
+      }
+      @media (max-width: 720px) {
+        .hl-fig img[src$="hl-fancon-stage-table.jpg"] { object-position: 50% 72%; }
+      }
       .hl-fig figcaption { padding: var(--sp-2) var(--sp-3); font-size: var(--fs-sm); line-height: 1.45; color: var(--band-ink-2); }
       .hl-src { font-size: var(--fs-sm); color: var(--band-accent); margin: var(--sp-2) 0 0; }
 
@@ -2419,8 +2429,8 @@
           rgb(12 10 18 / .08) 0%, rgb(12 10 18 / 0) 34%,
           rgb(12 10 18 / .55) 68%, rgb(12 10 18 / .88) 100%);
       }
-      .overview-mag .stat.duo  { --slide-img: url("assets/overview-duo-pink.jpg"); --slide-pos: 50% 30%; --slide-accent: #ffd3e8; }
-      .overview-mag .stat.trio { --slide-img: url("assets/overview-trio.jpg"); --slide-pos: 50% 45%; --slide-accent: #a7dcb5; }
+      .overview-mag .stat.duo  { --slide-img: url("assets/overview-duo-pink.jpg"); --slide-pos: 50% 38%; --slide-accent: #ffd3e8; }
+      .overview-mag .stat.trio { --slide-img: url("assets/overview-trio.jpg"); --slide-pos: 50% 57%; --slide-accent: #a7dcb5; }
       .overview-mag .stat.jim  { --slide-img: url("assets/profile-jimmy.jpg"); --slide-pos: 50% 16%; --slide-accent: #cdbcf5; }
       .overview-mag .stat.seap { --slide-img: url("assets/profile-sea.jpg"); --slide-pos: 50% 14%; --slide-accent: #a9cdf2; }
       .overview-mag .stat.avo  { --slide-img: url("assets/profile-avocean.jpg"); --slide-pos: 50% 20%; --slide-accent: #a7dcb5; }
@@ -4721,7 +4731,7 @@
           <span class="sec-sub">2025 → 2027 · 曼谷</span>
         </div>
         <div class="ck-band hl-poster tint-dream">
-          <img class="hl-poster-bg" src="assets/evt-20260113-dreamscape.jpg" alt="封面" loading="lazy" decoding="async" />
+          <img class="hl-poster-bg" src="assets/hl-fancon-poster.jpg" alt="DREAMSCAPE Fancon 官方海报" loading="lazy" decoding="async" />
           <div class="hl-poster-shade" aria-hidden="true"></div>
           <div class="hl-poster-head">
             <div class="hl-poster-eyebrow"><span>JIMMYSEA · FANCON</span><span class="yr">2025</span></div>
@@ -4749,8 +4759,8 @@
           </div>
           <div class="uno-grid hl-6" aria-label="舞台现场">
             <figure class="hl-fig hl-wide"><button type="button" data-hl aria-label="查看大图：舞台现场"><img src="assets/hl-fancon-stage1.jpg" alt="舞台现场" loading="lazy" /></button><figcaption>舞台现场</figcaption></figure>
-            <figure class="hl-fig hl-wide"><button type="button" data-hl aria-label="查看大图：舞台现场"><img src="assets/hl-fancon-stage5.jpg" alt="舞台现场" loading="lazy" /></button><figcaption>舞台现场</figcaption></figure>
-            <figure class="hl-fig hl-wide"><button type="button" data-hl aria-label="查看大图：舞台现场"><img src="assets/hl-fancon-stage3.jpg" alt="舞台现场" loading="lazy" /></button><figcaption>舞台现场</figcaption></figure>
+            <figure class="hl-fig hl-wide"><button type="button" data-hl aria-label="查看大图：舞台现场"><img src="assets/hl-fancon-stage-gold.jpg" alt="舞台现场" loading="lazy" /></button><figcaption>舞台现场</figcaption></figure>
+            <figure class="hl-fig hl-wide"><button type="button" data-hl aria-label="查看大图：舞台现场"><img src="assets/hl-fancon-stage-table.jpg" alt="舞台现场" loading="lazy" /></button><figcaption>舞台现场</figcaption></figure>
             <figure class="hl-fig hl-wide"><button type="button" data-hl aria-label="查看大图：舞台现场"><img src="assets/hl-fancon-stage-blue.jpg" alt="舞台现场" loading="lazy" /></button><figcaption>舞台现场</figcaption></figure>
             <figure class="hl-fig hl-wide"><button type="button" data-hl aria-label="查看大图：舞台现场"><img src="assets/hl-fancon-stage2.jpg" alt="舞台现场" loading="lazy" /></button><figcaption>舞台现场</figcaption></figure>
             <figure class="hl-fig hl-wide"><button type="button" data-hl aria-label="查看大图：写真书"><img src="assets/merch-dreamscape-official-photobook.jpg" alt="写真书" loading="lazy" /></button><figcaption>写真书</figcaption></figure>
