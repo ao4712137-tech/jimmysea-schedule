@@ -1118,12 +1118,18 @@
       .collect-panel .collect-subhead { margin-top: var(--sp-5); }
 
       /* ---------- 小卡与周边全收录 ---------- */
-      .collect-notice {
-        display: flex; gap: var(--sp-2) var(--sp-3); flex-wrap: wrap; align-items: baseline;
-        background: var(--gold-soft); border: 1px solid var(--gold); border-radius: var(--radius-card);
-        padding: var(--sp-4) var(--sp-4); margin: var(--sp-4) 0 var(--sp-3); color: var(--ink);
+      .collect-notice, .warm-notice {
+        text-align: center; background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius-card); padding: var(--sp-4); margin: var(--sp-4) 0 var(--sp-3); color: var(--ink);
+        line-height: 1.7;
       }
-      .collect-notice strong { color: var(--gold); font-size: var(--fs-lg); }
+      .collect-notice .wn-dots, .warm-notice .wn-dots { display: flex; justify-content: center; gap: 6px; margin-bottom: var(--sp-2); }
+      .wn-dots i { width: 9px; height: 9px; border-radius: 50%; display: block; }
+      .wn-dots i:nth-child(1) { background: var(--dot-purple); }
+      .wn-dots i:nth-child(2) { background: var(--dot-blue); }
+      .wn-dots i:nth-child(3) { background: var(--dot-green); }
+      .collect-notice strong, .warm-notice strong { display: block; font-size: var(--fs-lg); }
+      .collect-notice span, .warm-notice span { display: block; }
       .collect-stats {
         display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: var(--sp-2); margin: var(--sp-4) 0 var(--sp-2);
       }
@@ -3886,7 +3892,7 @@
               </span>
             </div>
             <h2 class="ph-title">影视作品</h2>
-            <p class="ph-sub">双人剧、单人、客串分开标，附《小保护》专区。</p>
+            <p class="ph-sub">Jimmysea赋予了每一位角色灵魂，每一个角色也在成就着他们~~</p>
             <div class="ph-pills"><span class="ph-pill">🎬 《小保护》首映 Save the First Date · 12.19 BHIRAJ HALL</span></div>
             <div class="ph-stats"><span class="ph-stat "><span class="n">21</span><span class="l">部收录</span></span><span class="ph-stat duo"><span class="n">6</span><span class="l">双人剧</span></span><span class="ph-stat gold"><span class="n">12.19</span><span class="l">《小保护》开播</span></span></div>
           </div>
@@ -4963,6 +4969,11 @@
           <h2>🔮 Inthu占卜摊</h2>
           <span class="sec-sub">Inthu 的牌组 · My Magic Prophecy</span>
         </div>
+        <div class="warm-notice" role="note">
+          <div class="wn-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <strong>温馨提示：命运掌握在自己的手中，大家娱乐就好~~</strong>
+          <span>nu sea说过在他了解了这个职业后也明白不可轻信占卜，努力做好当下的事，努力完成每一份工作~~</span>
+        </div>
 
         <div class="tarot-card">
           <h3>每日一抽<span class="tarot-h3sub" id="tarotDailyDate"></span></h3>
@@ -4997,8 +5008,9 @@
           <span class="sec-sub">52 场 · 339 张小卡 · 306 件周边</span>
         </div>
         <div class="collect-notice" role="note">
-          <strong>先说一句：量力而行，理性消费。</strong>
-          <span>周边不是必需品，不买也不影响喜欢他们。先照顾好自己的生活，图鉴看看就好。</span>
+          <div class="wn-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <strong>温馨提示：爱自己，再爱他们</strong>
+          <span>一定要在自己能力范围内去选择购买周边以及见他们</span>
         </div>
         <div class="collect-tabs" role="tablist" aria-label="小卡与周边分栏">
           <button type="button" class="collect-tab on" role="tab" id="collectTabCards" data-collect-tab="cards" aria-selected="true" aria-controls="collectPanelCards">🃏 小卡 <span>336 张</span></button>
