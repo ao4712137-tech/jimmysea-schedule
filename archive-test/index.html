@@ -8,7 +8,7 @@
     <!-- 字体尽早发现+连接；display=swap：子集字形迟到也换上 Noto，避免 optional 下部分字形未加载、逐字回退宋体造成标题字形不一致（字体会串） -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Baloo+2:wght@700&family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
     <title>JSA宇宙 · JimmySea × Avocean 2026</title>
     <script>
     /* 主题：访客手动选择优先（存 localStorage），没选过默认奶油（系统深色->深色）；橙色只是主题选项之一，选了才启用 */
@@ -2040,8 +2040,37 @@
       }
 
       /* ---------- Avocean说话：左简介 / 右视频 ---------- */
-      #avocean-speak { --spk-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 67px); }
-      .spk-layout { display: grid; grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); gap: calc(var(--sp-5) + var(--sp-4)); align-items: start; }
+      /* 大字底图（学官方站页脚风格）：超大圆润字横贯板块、底部自然裁切，
+         淡薰衣草紫半透明，前层文字与按钮压其上仍清晰；纯装饰层不拦截点击。
+         裁剪收在 .spk-bg 自身内，不给 section 加 overflow，免得弄坏左右栏 sticky。 */
+      #avocean-speak {
+        --spk-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 67px);
+        position: relative; isolation: isolate;
+        padding-bottom: clamp(56px, 10vw, 104px);
+      }
+      .spk-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+      .spk-bg::before {
+        content: "Avocean";
+        position: absolute; left: 50%; bottom: -.24em; transform: translateX(-50%);
+        font-family: "Baloo 2", ui-rounded, "Arial Rounded MT Bold", "Comic Sans MS", cursive;
+        font-size: min(242px, 22.5vw); font-weight: 700; line-height: .82; letter-spacing: -.01em;
+        white-space: nowrap; user-select: none;
+        color: var(--violet-soft);
+        color: color-mix(in srgb, var(--purple) 30%, transparent);
+      }
+      /* 深色主题：同一淡紫字在深底上略提一点可见度，仍低调，不垫浅色块 */
+      html[data-theme="dark"] .spk-bg::before {
+        color: color-mix(in srgb, var(--purple) 36%, transparent);
+      }
+      /* 少量淡蓝小圆点，呼应参考图 */
+      .spk-bg::after {
+        content: ""; position: absolute; inset: 0;
+        background:
+          radial-gradient(circle, color-mix(in srgb, var(--blue) 38%, transparent) 0 4px, transparent 5px) 6% calc(100% - 118px) / 10px 10px no-repeat,
+          radial-gradient(circle, color-mix(in srgb, var(--blue) 32%, transparent) 0 3px, transparent 4px) 92% calc(100% - 152px) / 8px 8px no-repeat,
+          radial-gradient(circle, color-mix(in srgb, var(--blue) 34%, transparent) 0 4px, transparent 5px) 68% calc(100% - 30px) / 9px 9px no-repeat;
+      }
+      .spk-layout { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); gap: calc(var(--sp-5) + var(--sp-4)); align-items: start; }
       .spk-left {
         position: sticky; top: var(--spk-top);
         max-height: calc(100dvh - var(--spk-top) - 24px);
@@ -2412,16 +2441,19 @@
       .overview-mag .stat-grid::-webkit-scrollbar { display: none; }
       .overview-mag .stat-grid.dragging { cursor: grabbing; scroll-snap-type: none; }
       .overview-mag .stat {
-        --slide-img: none; --slide-pos: 50% 30%; --slide-accent: var(--white);
+        --slide-pos: 50% 30%; --slide-accent: var(--white);
         position: relative; isolation: isolate; overflow: hidden;
         flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always;
         height: clamp(340px, 44vw, 460px);
         background: var(--slide-bg); border: 0; border-radius: 0; padding: 0;
         display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
       }
-      .overview-mag .stat::before {
-        content: ""; position: absolute; inset: 0; z-index: -2;
-        background: var(--slide-img) var(--slide-pos) / cover no-repeat;
+      /* 底图用真 <img> 不用 CSS 背景：背景图加载失败没有站内重试兜底，会整卡变黑；
+         <img> 走全站图片重试逻辑，失败自动重拉。 */
+      .overview-mag .stat-bg {
+        position: absolute; inset: 0; z-index: -2;
+        width: 100%; height: 100%; display: block;
+        object-fit: cover; object-position: var(--slide-pos);
       }
       .overview-mag .stat::after {
         content: ""; position: absolute; inset: 0; z-index: -1;
@@ -2429,11 +2461,11 @@
           rgb(12 10 18 / .08) 0%, rgb(12 10 18 / 0) 34%,
           rgb(12 10 18 / .55) 68%, rgb(12 10 18 / .88) 100%);
       }
-      .overview-mag .stat.duo  { --slide-img: url("assets/overview-duo-pink.jpg"); --slide-pos: 50% 38%; --slide-accent: #ffd3e8; }
-      .overview-mag .stat.trio { --slide-img: url("assets/overview-trio.jpg"); --slide-pos: 50% 57%; --slide-accent: #a7dcb5; }
-      .overview-mag .stat.jim  { --slide-img: url("assets/profile-jimmy.jpg"); --slide-pos: 50% 16%; --slide-accent: #cdbcf5; }
-      .overview-mag .stat.seap { --slide-img: url("assets/profile-sea.jpg"); --slide-pos: 50% 14%; --slide-accent: #a9cdf2; }
-      .overview-mag .stat.avo  { --slide-img: url("assets/profile-avocean.jpg"); --slide-pos: 50% 20%; --slide-accent: #a7dcb5; }
+      .overview-mag .stat.duo  { --slide-pos: 50% 38%; --slide-accent: #ffd3e8; }
+      .overview-mag .stat.trio { --slide-pos: 50% 57%; --slide-accent: #a7dcb5; }
+      .overview-mag .stat.jim  { --slide-pos: 50% 16%; --slide-accent: #cdbcf5; }
+      .overview-mag .stat.seap { --slide-pos: 50% 14%; --slide-accent: #a9cdf2; }
+      .overview-mag .stat.avo  { --slide-pos: 50% 20%; --slide-accent: #a7dcb5; }
       .overview-mag .stat .body {
         padding: 0 clamp(var(--sp-4), 4vw, calc(var(--sp-5) + var(--sp-4))) clamp(calc(var(--sp-5) + var(--sp-4)), 5vw, calc(var(--sp-5) + var(--sp-5) + var(--sp-1)));
         color: var(--white); max-width: 640px;
@@ -4333,6 +4365,7 @@
 
       <!-- ============ Avocean说话 ============ -->
       <section id="avocean-speak">
+        <div class="spk-bg" aria-hidden="true"></div>
         <div class="spk-layout">
           <div class="spk-left">
             <div class="spk-head">
@@ -4386,7 +4419,7 @@
               </span>
             </div>
             <h2 class="ph-title">商务档案</h2>
-            <p class="ph-sub">代言、大使、单次活动，按人分开列。</p>
+            <p class="ph-sub">谢谢每一位品牌方对于两个孩子以及窝窝的青睐</p>
             <div class="ph-pills"><span class="ph-pill">CIBIO'2</span><span class="ph-pill">NU FORMULA</span><span class="ph-pill">Anker soundcore</span><span class="ph-pill">HUAWEI</span></div>
             <div class="ph-stats"><span class="ph-stat "><span class="n">76</span><span class="l">个品牌条目</span></span><span class="ph-stat gold"><span class="n">4</span><span class="l">代言与大使</span></span><span class="ph-stat duo"><span class="n">1</span><span class="l">双人代言</span></span></div>
           </div>
@@ -4872,7 +4905,6 @@
               </span>
             </div>
             <h2 class="ph-title">互动</h2>
-            <p class="ph-sub">Avocean的 Inthu占卜摊，加上小卡与周边图鉴：抽牌集卡，小卡和周边只看图鉴。</p>
             <div class="ph-pills"><span class="ph-pill">Inthu 塔罗</span><span class="ph-pill">小卡</span><span class="ph-pill">周边</span><span class="ph-pill">收集码同步</span></div>
             <div class="ph-stats"><span class="ph-stat "><span class="n">336</span><span class="l">张小卡</span></span><span class="ph-stat "><span class="n">306</span><span class="l">件周边</span></span><span class="ph-stat "><span class="n">52</span><span class="l">场</span></span><span class="ph-stat gold"><span class="n">78</span><span class="l">张塔罗牌</span></span></div>
           </div>
@@ -4947,7 +4979,6 @@
             <span id="tarotResetArea"></span>
           </div>
         </div>
-        <p class="src-note">牌面来自 GMMTV 官方 Inthu TAROT CARDS · 娱乐向占卜，别当真哦。</p>
       </section>
 
       <!-- ============ 小卡与周边全收录 ============ -->
@@ -5673,11 +5704,11 @@
       var avoTotal = trio + avoWithPapa + avoSolo;
       var trioIco = '<img src="assets/emoji-avocado.png" alt="" /><img src="assets/emoji-wave.png" alt="" />🐶';
       var cards = [
-        {cls:"duo", num:duoTotal, label:"合体活动", who:"🤍 合体活动", detail:""},
-        {cls:"trio", num:trio, label:"一家三口", who:trioIco + " 一家三口", detail:""},
-        {cls:"jim", num:jimTotal, label:"Jimmy 全年总数", who:"Jimmy 全年总数", detail:"一家三口 " + trio + " · 双人 " + duoOnly + " · 单人 " + jimSingle},
-        {cls:"seap", num:seaTotal, label:"Sea 全年总数", who:"Sea 全年总数", detail:"一家三口 " + trio + " · 双人 " + duoOnly + " · 单人 " + seaSingle},
-        {cls:"avo", num:avoTotal, label:"Avocean 全年总数", who:"Avocean 全年总数", detail:"一家三口 " + trio + " · 与 papa 同台 " + avoWithPapa + " · solo " + avoSolo + "（按天计）"}
+        {cls:"duo", img:"assets/overview-duo-pink.jpg", num:duoTotal, label:"合体活动", who:"🤍 合体活动", detail:""},
+        {cls:"trio", img:"assets/overview-trio.jpg", num:trio, label:"一家三口", who:trioIco + " 一家三口", detail:""},
+        {cls:"jim", img:"assets/profile-jimmy.jpg", num:jimTotal, label:"Jimmy 全年总数", who:"Jimmy 全年总数", detail:"一家三口 " + trio + " · 双人 " + duoOnly + " · 单人 " + jimSingle},
+        {cls:"seap", img:"assets/profile-sea.jpg", num:seaTotal, label:"Sea 全年总数", who:"Sea 全年总数", detail:"一家三口 " + trio + " · 双人 " + duoOnly + " · 单人 " + seaSingle},
+        {cls:"avo", img:"assets/profile-avocean.jpg", num:avoTotal, label:"Avocean 全年总数", who:"Avocean 全年总数", detail:"一家三口 " + trio + " · 与 papa 同台 " + avoWithPapa + " · solo " + avoSolo + "（按天计）"}
       ];
       [["hsDuo", duoTotal], ["hsJim", jimTotal], ["hsSea", seaTotal], ["hsAvo", avoTotal]].forEach(function(p){
         var n = el(p[0]); if (n) n.textContent = p[1];
@@ -5686,6 +5717,7 @@
       track.innerHTML = cards.map(function(c, i){
         return '<div class="stat ' + c.cls + '" role="group" aria-label="' + (i + 1) + ' / ' + cards.length + '：' +
           esc(c.label) + ' ' + c.num + (c.detail ? '（' + esc(c.detail) + '）' : '') + '">' +
+          '<img class="stat-bg" src="' + c.img + '" alt="" loading="eager" decoding="async" />' +
           '<div class="body"><div class="num">' + c.num + '</div>' +
           '<div class="who">' + c.who + '</div>' +
           (c.detail ? '<div class="detail">' + c.detail + '</div>' : '') + '</div></div>';
