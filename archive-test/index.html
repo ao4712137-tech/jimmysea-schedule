@@ -2221,7 +2221,7 @@
       }
       .mile-card {
         --mc: var(--violet); --mc-soft: var(--violet-soft);
-        flex: 0 0 380px; height: 150px; scroll-snap-align: start;
+        flex: 0 0 380px; height: auto; min-height: 176px; scroll-snap-align: start;
         background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card);
         overflow: hidden; display: grid; grid-template-columns: 200px 1fr; min-width: 0;
       }
@@ -2252,7 +2252,7 @@
       }
       @media (max-width: 720px) {
         .mile-track { margin: 0 calc(var(--sp-4) * -1); padding: var(--sp-1) var(--sp-4) var(--sp-3); scroll-padding-left: var(--sp-4); }
-        .mile-card { flex-basis: 82vw; height: 113px; grid-template-columns: 150px 1fr; }
+        .mile-card { flex-basis: 82vw; height: auto; min-height: 144px; grid-template-columns: 150px 1fr; }
         .mile-title { font-size: var(--fs-md); }
         .mile-detail { -webkit-line-clamp: 1; }
         .mile-band-nav { display: none; }
@@ -2969,14 +2969,14 @@
       .ph-stat.sea .ph-ava { border-color: var(--sea); object-position: 50% 18%; }
       .ph-stat.avo .ph-ava { border-color: var(--avo); object-position: 50% 16%; }
 
-      /* 2 · 作品年份带背景淡化：底图降透明+去饱和，顶部标题区近实底渐隐 */
-      #filmography .film-bg-row img { opacity: .34; filter: saturate(.5); }
+      /* 2 · 作品年份带背景：底图调清晰（2026-12-16 用户要求不要太淡），轻遮罩保前层文字可读 */
+      #filmography .film-bg-row img { opacity: .85; filter: saturate(1); }
       #filmography .film-bg::after {
         background: linear-gradient(180deg,
-          var(--bg) 0,
-          color-mix(in srgb, var(--bg) 97%, transparent) 150px,
-          color-mix(in srgb, var(--bg) 93%, transparent) 340px,
-          color-mix(in srgb, var(--bg) 91%, transparent) 100%);
+          color-mix(in srgb, var(--bg) 58%, transparent) 0,
+          color-mix(in srgb, var(--bg) 64%, transparent) 150px,
+          color-mix(in srgb, var(--bg) 60%, transparent) 340px,
+          color-mix(in srgb, var(--bg) 58%, transparent) 100%);
       }
 
       /* 3 · 商务代言卡等高、logo 衬底统一一档（与品牌墙 bt-plate 同高同图高） */
@@ -3454,7 +3454,12 @@
         margin: 0 0 20px; overflow-wrap: anywhere;
       }
       .avo-award-desc { color: #e3efe4; line-height: 1.8; margin: 0 0 14px; max-width: 34em; }
-      .avo-award-src { color: #a9cbb2; font-size: 13.5px; margin: 0; }
+      .avo-award-quote {
+        font-family: var(--font-serif); font-size: 16px; line-height: 1.9;
+        color: #ffffff; margin: 18px 0 0; padding-top: 16px; max-width: 32em;
+        border-top: 1px solid rgba(191, 227, 200, .28); overflow-wrap: anywhere;
+      }
+      .avo-award-src { color: #a9cbb2; font-size: 13.5px; margin: 12px 0 0; }
       .avo-award-fig { margin: 0; min-width: 0; }
       .avo-award-fig button {
         display: block; width: 100%; padding: 0; border: 0; background: none;
@@ -3616,8 +3621,13 @@
             </div>
             <h1 class="ph-title">JSA宇宙</h1>
             <p class="ph-sub">欢迎大家来到JSA宇宙，请大家多多支持小保护！！！</p>
-            <div class="ph-pills"><span class="ph-pill">JSA宇宙总览</span><span class="ph-pill">JimmySea + Avocean</span><span class="ph-pill">2026 工作情况</span></div>
-            <div class="ph-stats" aria-label="成员与 2026 数字"><span class="ph-stat duo"><span class="n" id="hsDuo">58</span><span class="l">合体</span></span><span class="ph-stat jim"><img class="ph-ava" src="assets/profile-jimmy.jpg" alt="Jimmy 头像" loading="lazy" /><span class="n" id="hsJim">91</span><span class="l">Jimmy</span></span><span class="ph-stat sea"><img class="ph-ava" src="assets/profile-sea.jpg" alt="Sea 头像" loading="lazy" /><span class="n" id="hsSea">109</span><span class="l">Sea</span></span><span class="ph-stat avo"><img class="ph-ava" src="assets/profile-avocean.jpg" alt="Avocean头像" loading="lazy" /><span class="n" id="hsAvo">79</span><span class="l">Avocean（天）</span></span></div>
+            <div class="ph-pills"><span class="ph-pill">JimmySea + Avocean</span><span class="ph-pill">2026 工作情况</span></div>
+            <div class="artist-row" aria-label="成员" style="border-bottom:0;margin-bottom:0">
+              <span class="ar-label">三位成员</span>
+              <span class="artist-chip jim"><img src="assets/profile-jimmy.jpg" alt="Jimmy 头像" loading="lazy" />Jimmy<small>🥑 papa Jimmu</small></span>
+              <span class="artist-chip sea"><img src="assets/profile-sea.jpg" alt="Sea 头像" loading="lazy" />Sea<small>🌊 papa Nong Sea</small></span>
+              <span class="artist-chip avo"><img src="assets/profile-avocean.jpg" alt="Avocean头像" loading="lazy" />Avocean<small>🛟 吉祥物</small></span>
+            </div>
           </div>
         </div>
         <nav class="subnav" aria-label="行程板块导航">
@@ -3891,7 +3901,6 @@
         <nav class="subnav" aria-label="作品板块导航">
           <button type="button" class="chip" data-chip-target="filmography">剧集年表</button>
           <button type="button" class="chip" data-chip-target="saveyou">小保护专区</button>
-          <button type="button" class="chip" data-chip-target="gallery">片场照片墙</button>
           <button type="button" class="chip" data-chip-target="mv">MV 曲库</button>
           <button type="button" class="chip" data-chip-target="avocean-speak">Avocean说话</button>
           <button type="button" class="chip" data-chip-target="milestones">里程碑</button>
@@ -4421,7 +4430,7 @@
             <h2 class="ph-title">商务档案</h2>
             <p class="ph-sub">谢谢每一位品牌方对于两个孩子以及窝窝的青睐</p>
             <div class="ph-pills"><span class="ph-pill">CIBIO'2</span><span class="ph-pill">NU FORMULA</span><span class="ph-pill">Anker soundcore</span><span class="ph-pill">HUAWEI</span></div>
-            <div class="ph-stats"><span class="ph-stat "><span class="n">76</span><span class="l">个品牌条目</span></span><span class="ph-stat gold"><span class="n">4</span><span class="l">代言与大使</span></span><span class="ph-stat duo"><span class="n">1</span><span class="l">双人代言</span></span></div>
+            <div class="ph-stats"><span class="ph-stat "><span class="n">75</span><span class="l">个品牌条目</span></span><span class="ph-stat gold"><span class="n">4</span><span class="l">代言与大使</span></span><span class="ph-stat duo"><span class="n">1</span><span class="l">双人代言</span></span></div>
           </div>
         </div>
         <div class="artist-row" aria-label="成员">
@@ -4526,7 +4535,7 @@
       <section class="brand-band" id="brand-wall">
           <div class="brand-band-head">
             <h3>品牌墙</h3>
-            <span class="bb-count"><span id="brandWallCount">76</span> 个品牌</span>
+            <span class="bb-count"><span id="brandWallCount">75</span> 个品牌</span>
           </div>
           <p class="bb-lede">点任意品牌展开它的场次。</p>
           <div class="filterbar" id="bizFilters" role="group" aria-label="商务筛选"></div>
@@ -4553,7 +4562,7 @@
               </span>
             </div>
             <h2 class="ph-title">✨ 高光</h2>
-            <p class="ph-sub">2022 → 2026，双人整剧与主要获奖。</p>
+            <p class="ph-sub">JimmySea and Avocean 一家三口的高光时刻，愿陪他们一起迎接更多高光时刻~~</p>
             <div class="ph-pills"><span class="ph-pill">《小保护》12.19 首播</span></div>
             <div class="ph-stats"><span class="ph-stat duo"><span class="n">3</span><span class="l">部已播整剧</span></span><span class="ph-stat gold"><span class="n">14</span><span class="l">项主要获奖</span></span><span class="ph-stat"><span class="n">2.3M+</span><span class="l">MMP 大结局 X 帖</span></span></div>
           </div>
@@ -4628,6 +4637,7 @@
             <p class="avo-award-script">Osaka</p>
             <p class="avo-award-sub">世界ご当地キャラグランプリ2026</p>
             <p class="avo-award-desc">2026 年 12 月 13 日，Avocean 在大阪泉佐野ご当地キャラEXPO in りんくう（CHARACTER EXPO IN RINKU 2026）获世界ご当地キャラグランプリ2026 海外キャラ部門 第1位（タイ），举着奖牌和表彰状合影。</p>
+            <p class="avo-award-quote">“奶奶要谢谢窝窝愿意成为窝窝，愿意选择Jimmysea作为papa”</p>
             <p class="avo-award-src">来源：官方 @avocean.gmmtv · 2026-12-13 大阪</p>
           </div>
           <figure class="avo-award-fig">
@@ -4857,7 +4867,7 @@
             <div class="ck-fact">
               <div class="f-label">幕后</div>
               <div class="f-value">Bangkok Aerial Space 训练</div>
-              <div>教练 Ploy；训练中 Sea 手指受伤</div>
+              <div>教练 Ploy</div>
             </div>
           </div>
           <div class="uno-grid hl-6" aria-label="LOL 空中星星照片">
@@ -4925,7 +4935,7 @@
         <div class="collect-sync" id="tarot-sync" aria-label="塔罗收集同步">
           <div class="collect-sync-head">
             <h3>塔罗收集同步</h3>
-            <span>不用注册账号：一串收集码就能把塔罗收集图鉴带到另一台设备。小卡与周边图鉴只浏览，不用标记。</span>
+            <span>用收集码把塔罗收集带到另一台设备：合并导入保留本机收集，覆盖导入完全替换（需点两次确认）。</span>
           </div>
           <div class="collect-sync-grid">
             <div>
@@ -4945,7 +4955,6 @@
               </div>
             </div>
           </div>
-          <p class="collect-sync-note">合并导入：保留本机塔罗收集，收集码里的并进来。覆盖导入：用收集码完全替换本机塔罗收集，点两次确认。旧收集码也能导入，其中的小卡与周边标记会自动忽略。</p>
           <p class="collect-sync-status" id="collectSyncStatus" aria-live="polite"></p>
         </div>
       <!-- ============ 塔罗小占卜 ============ -->
@@ -5428,8 +5437,7 @@
       {name:"DNA 新年礼盒", kind:"event", items:[["12-02","Avocean Reel 推广 · 7-Eleven DNA Gift set New Year 2027","avo"]]},
       {name:"SHEEP", kind:"event", items:[["05-31","SHEEP x Polcasan: Doodle the Confidence · The Mall Lifestore Bangkapi · Avocean出席","avo"]]},
       {name:"Honda", kind:"event", items:[["06-13","The M.O.V.E. by Honda: Happy Paw Month · Emsphere · Avocean特邀嘉宾","avo"]]},
-      {name:"FWD", kind:"event", items:[["04-19","Music Live Fest 5 · centralwOrld · Avocean出席","avo"]]},
-      {name:"GMMTV 快闪", kind:"event", items:[["11-07","马来西亚 Pop Up · Sea 签名会 + Avocean 拍照会","seaavo"]]}
+      {name:"FWD", kind:"event", items:[["04-19","Music Live Fest 5 · centralwOrld · Avocean出席","avo"]]}
     ];
 
     /* [Q号, 日期, 是否待确认] */
@@ -5846,8 +5854,8 @@
       if (f === "endorse") return b.kind === "endorse" || b.kind === "fashion";
       return b.items.some(function(it){ return bizItemMatch(it[2], f); });
     }
-    /* 品牌 logo：assets/brand-<slug>.png（71/76）；不在表内的 5 个用文字字标占位 */
-    var BRAND_LOGOS = {"Calvin Klein": "calvin-klein", "men's uno 中国香港": "mens-uno-hk", "CIBIO'2": "cibio2", "Anker soundcore": "anker-soundcore", "HUAWEI 华为": "huawei", "NU FORMULA": "nu-formula", "Ralph Lauren": "ralph-lauren", "L'Oréal Paris 欧莱雅": "loreal-paris", "La Roche-Posay 理肤泉": "la-roche-posay", "Maybelline 美宝莲": "maybelline", "Friendly Me": "friendly-me", "AJINOMOTO 味之素": "ajinomoto", "Garnier 卡尼尔": "garnier", "Fineline": "fineline", "SF": "sf-cinema", "Meiji Bulgaria 明治": "meiji-bulgaria", "Sunsilk 清扬": "sunsilk", "7-Eleven Thailand": "7-eleven-thailand", "NEKKO": "nekko", "Blackmores": "blackmores", "Dnee": "dnee", "MEDIHEAL": "mediheal", "LINE Stickers × AVOCEAN": "line-stickers", "The Mall": "the-mall", "CentralwOrld": "centralworld", "King Power": "king-power", "The World in One Bite": "the-world-in-one-bite", "Birdy": "birdy", "L'Oréal Professionnel": "loreal-professionnel", "GO HAIR": "go-hair", "Barenbliss": "barenbliss", "REMY": "remy", "CeraVe 适乐肤": "cerave", "Kiss Me Heroine Make": "kiss-me-heroine-make", "COKE ZERO": "coke-zero", "VCare": "vcare", "BSC": "bsc", "Biore UV 碧柔": "biore-uv", "TOSHIBA": "toshiba", "SmartHeart": "smartheart", "GPO": "gpo", "Pepsi": "pepsi", "ESTÉE LAUDER 雅诗兰黛": "estee-lauder", "SRICHAND": "srichand", "MOO Bangkok": "moo-bangkok", "ART OF BEAUTY × ALLERGAN": "allergan", "Dr.Choice": "dr-choice", "Secret of Joseon": "secret-of-joseon", "Narciso Rodriguez": "narciso-rodriguez", "Chang U": "chang-u", "Matin Kim": "matin-kim", "Dutch Mill × 7-Eleven": "dutch-mill", "PROTEN × 7-Eleven": "proten", "MAMI": "mami", "IT'S SKIN": "its-skin", "VISTRA": "vistra", "Polident": "polident", "Infinity Medical Clinic": "infinity-medical-clinic", "Head and Shoulders 海飞丝": "head-and-shoulders", "3CE": "3ce", "House of TEA+": "house-of-tea-plus", "Shopee": "shopee", "GrabFood": "grabfood", "SEA LIFE Bangkok": "sea-life-bangkok", "NESCAFÉ": "nescafe", "SHEEP": "sheep", "Honda": "honda", "FWD": "fwd", "GMMTV 快闪": "gmmtv", "minor+": "minor-plus", "anello": "anello"};
+    /* 品牌 logo：assets/brand-<slug>.png（70/75）；不在表内的 5 个用文字字标占位 */
+    var BRAND_LOGOS = {"Calvin Klein": "calvin-klein", "men's uno 中国香港": "mens-uno-hk", "CIBIO'2": "cibio2", "Anker soundcore": "anker-soundcore", "HUAWEI 华为": "huawei", "NU FORMULA": "nu-formula", "Ralph Lauren": "ralph-lauren", "L'Oréal Paris 欧莱雅": "loreal-paris", "La Roche-Posay 理肤泉": "la-roche-posay", "Maybelline 美宝莲": "maybelline", "Friendly Me": "friendly-me", "AJINOMOTO 味之素": "ajinomoto", "Garnier 卡尼尔": "garnier", "Fineline": "fineline", "SF": "sf-cinema", "Meiji Bulgaria 明治": "meiji-bulgaria", "Sunsilk 清扬": "sunsilk", "7-Eleven Thailand": "7-eleven-thailand", "NEKKO": "nekko", "Blackmores": "blackmores", "Dnee": "dnee", "MEDIHEAL": "mediheal", "LINE Stickers × AVOCEAN": "line-stickers", "The Mall": "the-mall", "CentralwOrld": "centralworld", "King Power": "king-power", "The World in One Bite": "the-world-in-one-bite", "Birdy": "birdy", "L'Oréal Professionnel": "loreal-professionnel", "GO HAIR": "go-hair", "Barenbliss": "barenbliss", "REMY": "remy", "CeraVe 适乐肤": "cerave", "Kiss Me Heroine Make": "kiss-me-heroine-make", "COKE ZERO": "coke-zero", "VCare": "vcare", "BSC": "bsc", "Biore UV 碧柔": "biore-uv", "TOSHIBA": "toshiba", "SmartHeart": "smartheart", "GPO": "gpo", "Pepsi": "pepsi", "ESTÉE LAUDER 雅诗兰黛": "estee-lauder", "SRICHAND": "srichand", "MOO Bangkok": "moo-bangkok", "ART OF BEAUTY × ALLERGAN": "allergan", "Dr.Choice": "dr-choice", "Secret of Joseon": "secret-of-joseon", "Narciso Rodriguez": "narciso-rodriguez", "Chang U": "chang-u", "Matin Kim": "matin-kim", "Dutch Mill × 7-Eleven": "dutch-mill", "PROTEN × 7-Eleven": "proten", "MAMI": "mami", "IT'S SKIN": "its-skin", "VISTRA": "vistra", "Polident": "polident", "Infinity Medical Clinic": "infinity-medical-clinic", "Head and Shoulders 海飞丝": "head-and-shoulders", "3CE": "3ce", "House of TEA+": "house-of-tea-plus", "Shopee": "shopee", "GrabFood": "grabfood", "SEA LIFE Bangkok": "sea-life-bangkok", "NESCAFÉ": "nescafe", "SHEEP": "sheep", "Honda": "honda", "FWD": "fwd", "minor+": "minor-plus", "anello": "anello"};
     /* logo 主导：卡片顶部浅色衬底片，logo 居中；缺 logo 的用文字字标 */
     function brandPlateHtml(b, countTxt){
       var slug = BRAND_LOGOS[b.name];
