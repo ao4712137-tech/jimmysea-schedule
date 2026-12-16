@@ -327,6 +327,11 @@
    "size": 165761
   },
   {
+   "path": "assets/avo-20261121-hanyu-solo.jpg",
+   "sha256": "1fdb459d1238dca60554248a2fa138c192d9b95e500825226750bd262cef954e",
+   "size": 41004
+  },
+  {
    "path": "assets/avo-20261121-hanyu.jpg",
    "sha256": "73302b333ba107797157e10a4d2d6507937b5bc8aec05f0fb2a6d341ba7ec51e",
    "size": 196242
@@ -817,6 +822,11 @@
    "size": 104397
   },
   {
+   "path": "assets/dep-20260918-osaka-duo.jpg",
+   "sha256": "f8428a184058d497b7f670ff62283d85876e324a9e2fc6937b4b273a70822a2a",
+   "size": 84243
+  },
+  {
    "path": "assets/dep-20260918-osaka.jpg",
    "sha256": "ee0fb80e5e4f834edeef24fbe8e7d77a16519be26716d01f9d9a41f13da6f90f",
    "size": 148837
@@ -913,8 +923,8 @@
   },
   {
    "path": "assets/evt-20240421-hong-kong.jpg",
-   "sha256": "a9f43a5523f2137df452c20bc86c03d753cfc7f7043df50366326219b25fa147",
-   "size": 222381
+   "sha256": "8c98acad9985e20940b13cfc897eda65d1310f6f722ff75eb37d94d880f37ab4",
+   "size": 106231
   },
   {
    "path": "assets/evt-20240515-tokyo.jpg",
@@ -923,8 +933,8 @@
   },
   {
    "path": "assets/evt-20240706-hong-kong.jpg",
-   "sha256": "1c4435db844dd7007ae7962a59ef660138d0e7c7787b9bd510c44a6821e7f918",
-   "size": 184351
+   "sha256": "6798cffa3bb76ca1f1b882387e690145bab37a0ec9148546bb06390f91a72099",
+   "size": 296477
   },
   {
    "path": "assets/evt-20240818-hong-kong.jpg",
@@ -948,13 +958,18 @@
   },
   {
    "path": "assets/evt-20241115-sao-paulo.jpg",
-   "sha256": "cd4dc6c739c2549813ba823fd1688e466910e13d3a5da09ace4ad671f4993ad2",
-   "size": 124238
+   "sha256": "15914942c36b2b14c7ea679d48d4167acd2793515e421a35263dcdf9a986dcd8",
+   "size": 200452
   },
   {
    "path": "assets/evt-20241208-macau.jpg",
    "sha256": "17264c37a92912ddcf5534a7660296cc5dab7a7b3ba07dd4bad71b00f73dd06b",
    "size": 164484
+  },
+  {
+   "path": "assets/evt-20250412-chongqing.jpg",
+   "sha256": "dcd6ed41dda98fbdc31e39bedb7ab68a746bee3bb00f067e93eeace05a7570b6",
+   "size": 167337
   },
   {
    "path": "assets/evt-20250413-chongqing.jpg",
@@ -1053,8 +1068,8 @@
   },
   {
    "path": "assets/evt-20260304-srichand-glowolution.jpg",
-   "sha256": "42731ad558c874799ededb275943927ca5f90f32e1ffe43807401fdeff326ae8",
-   "size": 190479
+   "sha256": "21161cb603d3a179ca33efb93a0cc45095293ea9a7036c1e1ec41a23ab977116",
+   "size": 528085
   },
   {
    "path": "assets/evt-20260306-the-mall-summer-cation-opening.jpg",
@@ -1063,8 +1078,8 @@
   },
   {
    "path": "assets/evt-20260307-the-mall-summer-cation-parade.jpg",
-   "sha256": "fa2c972d42a79673e0a5b59638c952827af371109f23bad871d71795faff6211",
-   "size": 88640
+   "sha256": "af7541e5607f0d7e5e28255c3247b844c2c1ec7abd5f5633ccb6cf4a7779e3ce",
+   "size": 62147
   },
   {
    "path": "assets/evt-20260308-dream-moment-sea.jpg",
@@ -1123,8 +1138,8 @@
   },
   {
    "path": "assets/evt-20260328-the-mall-summer-korat.jpg",
-   "sha256": "963b9bd74bb55776b48610c5da307831d0a0369b2d723733cfa7083709e23cec",
-   "size": 121915
+   "sha256": "ea74d5bb6f0f938c85cd4e0f44f444d3f9f3da3e54a2d600eeaf835b81df3b52",
+   "size": 276996
   },
   {
    "path": "assets/evt-20260329-remy-crafty-workshop-jimmy.jpg",
@@ -1153,8 +1168,8 @@
   },
   {
    "path": "assets/evt-20260404-funtopia.jpg",
-   "sha256": "0d88de1d6aff52dd7a082e34edbbb60e952ad0dbec01999c576d5c4951a3b8ec",
-   "size": 202835
+   "sha256": "ba8873d8c3eafdcbc7e7f5019a5f137febf41673323ed69c5cb51cdc1008def8",
+   "size": 133403
   },
   {
    "path": "assets/evt-20260405-fanival.jpg",
@@ -1190,6 +1205,11 @@
    "path": "assets/evt-20260419-fwd.jpg",
    "sha256": "57ccfed78d99db96a5090ebc875a6d62595343314ca4803d9c5169cbb366eab8",
    "size": 255235
+  },
+  {
+   "path": "assets/evt-20260426-ultimate-starry-spotlight.jpg",
+   "sha256": "d0a5d7de5aa2eefd3826019f11d5c7c759c74ba83a97714082e932c8098202b3",
+   "size": 119877
   },
   {
    "path": "assets/evt-20260427-loreal-glycolic-bright.jpg",
@@ -1378,8 +1398,8 @@
   },
   {
    "path": "assets/evt-20260712-proten-milk-run.jpg",
-   "sha256": "d563b9d40b047b7a91fd10353491824a2a941aae7b6ca7e69a5e806f19d208c1",
-   "size": 292859
+   "sha256": "219a0fb0ec3250c4dde1ce3033c9b3b1e4ab42aa5ede19d2d20ce71fd8dff44b",
+   "size": 172039
   },
   {
    "path": "assets/evt-20260712-tcex.jpg",
@@ -1440,6 +1460,11 @@
    "path": "assets/evt-20260820-tpop-stage-happy-family.jpg",
    "sha256": "5a5718906b0eec257a599b9252fc552c72ed949495be577ff0f83fbdc80fb6e8",
    "size": 271330
+  },
+  {
+   "path": "assets/evt-20260821-saveyou-fitting.jpg",
+   "sha256": "dfd534e95a5659abec4537d8cc6c21a5e590bc80c62c89c6c3986ad17e1af10a",
+   "size": 91383
   },
   {
    "path": "assets/evt-20260824-gemm-house-open-house.jpg",
@@ -1563,13 +1588,13 @@
   },
   {
    "path": "assets/evt-20261016-cibio2-jimmy.jpg",
-   "sha256": "845676fa31038a61d097ced2d880eaee67ed6ee1e61383cc9fdc47a1155ebdc6",
-   "size": 82774
+   "sha256": "e5a0da6b749d7b9ae426c20075679e3d5b559dc997210f1b9cf0a0e0ab65a6d2",
+   "size": 84608
   },
   {
    "path": "assets/evt-20261018-infinity-sea.jpg",
-   "sha256": "201feb8a035812cff944e77daa9bbfecc2953e3966c4d25f0d03c60371ad6a91",
-   "size": 44951
+   "sha256": "671e6524d67bc53ba59a0753a07a9b8ff0fa9875bbca4de6793f208e3484406f",
+   "size": 76518
   },
   {
    "path": "assets/evt-20261020-howe-awards.jpg",
@@ -1615,6 +1640,11 @@
    "path": "assets/evt-20261118-adman-awards.jpg",
    "sha256": "78aa839ccf0eb284640d0a4136ca563b145aed423f2b290ced3dc35784fd3f7e",
    "size": 54753
+  },
+  {
+   "path": "assets/evt-20261118-grabfood-mega-gale.jpg",
+   "sha256": "48c16d8cc9508a4c98c72136782b8c83a2b2d8ce9d77ce926492e241fde047d6",
+   "size": 218552
   },
   {
    "path": "assets/evt-20261119-nu-formula.jpg",
@@ -1678,8 +1708,8 @@
   },
   {
    "path": "assets/evt-20261205-nu-formula.jpg",
-   "sha256": "ddcb80ef32e643afbc8451b85456d45bda90d30cbde580c5dd5c412df1902057",
-   "size": 148217
+   "sha256": "f98d04cc9c19b14e268f975a2dfb50a3b7eaade3c28ad45bd477353565c07bc7",
+   "size": 99546
   },
   {
    "path": "assets/evt-20261206-mediheal.jpg",
@@ -1705,6 +1735,16 @@
    "path": "assets/evt-20261212-rinku.jpg",
    "sha256": "cdee93ccc03ec3ae62f9ce23281bfd47cd4bdee86db7407138f979626d553dfc",
    "size": 200780
+  },
+  {
+   "path": "assets/evt-20261217-say-merry-christmas-mv.jpg",
+   "sha256": "8c6b83c250e010173ea6ad2123d86d0aa955188c61ee2c3b344639dbc1a4a3ff",
+   "size": 273993
+  },
+  {
+   "path": "assets/evt-20261225-minor-plus-live.jpg",
+   "sha256": "f35eb73a493393ec7e20d665f9345d0b793ae92cc1e43156ed19c8e08d0b9ecd",
+   "size": 136771
   },
   {
    "path": "assets/evt-20261231-em-district.jpg",
@@ -5852,6 +5892,11 @@
    "size": 4297
   },
   {
+   "path": "assets/saveyou-pilot.mp4",
+   "sha256": "ab88adc3a6cbbd68cf454b528219f1913c34786e56f513d263f013967952364c",
+   "size": 15816818
+  },
+  {
    "path": "assets/saveyou-pilot.zh.vtt",
    "sha256": "650c36aebadc57ec734ba1d90ef16e8d4c19479620225ad262b3d92ea7fa7188",
    "size": 4210
@@ -5860,6 +5905,11 @@
    "path": "assets/saveyou-premiere-poster.jpg",
    "sha256": "3ba330cd7e7077f3cd032f14e4971af1d387c47bcab9dbf57184f0f0f5943712",
    "size": 550679
+  },
+  {
+   "path": "assets/saveyou-trailer-h264.mp4",
+   "sha256": "3940a970ba017ea365fb3add4350b30ed7af9a67e5287d2bd4477a9e771d0874",
+   "size": 15800593
   },
   {
    "path": "assets/saveyou-trailer-poster.jpg",
@@ -6312,84 +6362,659 @@
    "size": 3922
   },
   {
+   "path": "assets/thumb-1109-fight-rehearsal-1.jpg",
+   "sha256": "d27f123da5589cac3872b98af64f2a47e463f7fc2d662729868c41fe7fa4b18a",
+   "size": 43013
+  },
+  {
+   "path": "assets/thumb-1109-fight-rehearsal-2.jpg",
+   "sha256": "202e94a7b51efdd4c752a0a4ecc1ecff7ab4796c1d765398e3221c43d5e1ebd9",
+   "size": 63198
+  },
+  {
+   "path": "assets/thumb-1109-fight-rehearsal-3.jpg",
+   "sha256": "85f52ee3830ee4b16de3b3dfada71aaafddeb4bf744d89cefa7a035abce174fd",
+   "size": 53492
+  },
+  {
+   "path": "assets/thumb-1109-recording-1.jpg",
+   "sha256": "e5ecd4eccb01a4959efddb1660e7c1e3e44f7dbbc811aa6dc974c4f65fb80e38",
+   "size": 37218
+  },
+  {
+   "path": "assets/thumb-1109-recording-2.jpg",
+   "sha256": "08e38fa2532b080381235a70a6ecf9529d6ce9d086887f26103f25e8f8d452fb",
+   "size": 42680
+  },
+  {
+   "path": "assets/thumb-BTS-1006-jo-sea-thumbsup.jpg",
+   "sha256": "0a9cf70cec5614eea633a7d4eadfa1d4719e904f498914fdff01bfa2b7fe088e",
+   "size": 22065
+  },
+  {
+   "path": "assets/thumb-BTS-1014-jo-duo-dark.jpg",
+   "sha256": "891a1063d43078f4435a9bd087006615be464d1ac2babea895d3791f65384202",
+   "size": 8711
+  },
+  {
+   "path": "assets/thumb-BTS-11-jo-sea-sleep.jpg",
+   "sha256": "86da03d3ff33970b30c414400388fed9c2a67dfb04b33188433c193615b09f7a",
+   "size": 26915
+  },
+  {
+   "path": "assets/thumb-BTS-1204-jo-office-feather.jpg",
+   "sha256": "4b0431a8f4db2510396e2e30d3b4c91d6f35e7ab58c8b2539693ae318eb5624b",
+   "size": 40393
+  },
+  {
+   "path": "assets/thumb-BTS-1212-jo-sofa.jpg",
+   "sha256": "1d66b6146ccddafeb6d9942ddd0f6dacc31128fe5181617ca87717dddfc8cc9c",
+   "size": 38336
+  },
+  {
+   "path": "assets/thumb-BTS-20251125-jo-announce-selfie.jpg",
+   "sha256": "927615d5ac4852d3c09858d31035f1214ee93eb0e477272e8080a1b0dc052ce9",
+   "size": 39729
+  },
+  {
+   "path": "assets/thumb-BTS-20260805-jimmyfc-readthrough-table.jpg",
+   "sha256": "1098aecba2f75a8b55a781a08f7f70f0c3a63b61dd1de8acb5874d3e4f596cf3",
+   "size": 38541
+  },
+  {
+   "path": "assets/thumb-BTS-20260806-jimmyfc-readthrough-group.jpg",
+   "sha256": "4325555aefa5cdb780c54482525722b15a309f957838758854fd4efd79bfabb5",
+   "size": 51966
+  },
+  {
+   "path": "assets/thumb-BTS-20260806-jimmyfc-set-selfie.jpg",
+   "sha256": "7ea2fdbe0799b16d691b5e805d76a2d8ec3ad55ca45cd7794bfc2a5ba2a11646",
+   "size": 64991
+  },
+  {
+   "path": "assets/thumb-BTS-20260806-jo-pilot-garland.jpg",
+   "sha256": "0d37e1702b02d242658799865dfa1949b8d8c04e517ed1bf0681a61e7b1c99ce",
+   "size": 24083
+  },
+  {
+   "path": "assets/thumb-BTS-20260806-jo-pilot-hug.jpg",
+   "sha256": "5f271780b27822c7ab42b03637d4a54d22f11078e1f1eb6d9eb1ade86bc40330",
+   "size": 24373
+  },
+  {
+   "path": "assets/thumb-BTS-20260806-jo-pilot-sunglasses.jpg",
+   "sha256": "bc66b3ced65316debe66d51684ea13b3218050705dbf98f7e07b67f5bf224db4",
+   "size": 17498
+  },
+  {
+   "path": "assets/thumb-BTS-20260806-jo-pilot-table.jpg",
+   "sha256": "e1772d6dfd6b828a7d674df055738733cc173646ad206e652b2f05b51ac0377e",
+   "size": 28475
+  },
+  {
+   "path": "assets/thumb-BTS-20260810-jo-chairs-salute.jpg",
+   "sha256": "b349dea50e810d182463ff32de476a8df2a7220a174bebdc0d31feee4f7bb29b",
+   "size": 41205
+  },
+  {
+   "path": "assets/thumb-BTS-20260811-jimmyfc-jo-trio-selfie.jpg",
+   "sha256": "c74d08b0194cf15c4ffc4004575785903c7eb4e75f0b11e37493117fb290f50b",
+   "size": 26821
+  },
+  {
+   "path": "assets/thumb-BTS-20260811-jimmyfc-pink-jacket-duo.jpg",
+   "sha256": "36a862925d9a1656995ad2d1792dafe8095e2d204bf4dbeb37785dff7c579077",
+   "size": 35675
+  },
+  {
+   "path": "assets/thumb-BTS-20260811-jimmyfc-readthrough-paper.jpg",
+   "sha256": "09d045be2243d967e04038907288891079a875e314968de0a354acaf36e2b9bd",
+   "size": 30196
+  },
+  {
+   "path": "assets/thumb-BTS-20260817-jimmyfc-blessing-big-group.jpg",
+   "sha256": "097d6949efe69ec9c91997c60fc0e80899471eb915a47decad5e11aa3dbd4822",
+   "size": 52382
+  },
+  {
+   "path": "assets/thumb-BTS-20260817-jimmyfc-blessing-clapper-group.jpg",
+   "sha256": "4e3ad3219007931e465d95ff9725dec7d887a23580b4b4f88da82920cee7e886",
+   "size": 42246
+  },
+  {
+   "path": "assets/thumb-BTS-20260817-jimmyfc-blessing-duo.jpg",
+   "sha256": "4fa1bd27dad710c976d1d959188e7d9c722d14bdc8348ba5655b28ba9021023b",
+   "size": 30601
+  },
+  {
+   "path": "assets/thumb-BTS-20260817-jimmyfc-blessing-group.jpg",
+   "sha256": "a292dbe67b6ab4c4ffc3290b94f4eea845352df569ca4f9d0107aedba19cbb43",
+   "size": 38010
+  },
+  {
+   "path": "assets/thumb-BTS-20260817-jimmyfc-clapper-altar.jpg",
+   "sha256": "74d5f9a646cb3f0bf0c2c2ba88050cd087e98d9771901fccfe53398ae273441d",
+   "size": 45352
+  },
+  {
+   "path": "assets/thumb-BTS-20260817-jimmyfc-duo-clapper-temple.jpg",
+   "sha256": "902740a075058648ce8267fdeca4d6619b0bf06fd43b932575651384c18612b2",
+   "size": 37379
+  },
+  {
+   "path": "assets/thumb-BTS-20260817-jimmyfc-duo-white-wai.jpg",
+   "sha256": "f9a5b7e9843c7e2b11720a7ede5406f01ba4b2c6de21f37fd54611da9af1f7b5",
+   "size": 33551
+  },
+  {
+   "path": "assets/thumb-BTS-20260820-jo-blue-door.jpg",
+   "sha256": "d00eea841b1e0ed412427ab9f38383464fcb5b67e92ed4d044d4f0cd07520d3e",
+   "size": 28396
+  },
+  {
+   "path": "assets/thumb-BTS-20260820-jo-sit-rehearsal.jpg",
+   "sha256": "e7f6f2d3d21c954dd8259490ec79662562156c5ffbf652376fde9adde5175200",
+   "size": 38948
+  },
+  {
+   "path": "assets/thumb-BTS-20260821-jimmyfc-red-fur-duo.jpg",
+   "sha256": "2e47fd6b7ef7cb1281c9ab842d551b86bdb6c8ef4c1d241eb0684ef92b2237f4",
+   "size": 27436
+  },
+  {
+   "path": "assets/thumb-BTS-20260825-jo-floor-rehearsal.jpg",
+   "sha256": "5760249bad17d0c8ba4dd0cca5a819efa1d0d3e9c0fdfa412d31af5f73a1c180",
+   "size": 40739
+  },
+  {
+   "path": "assets/thumb-BTS-20260826-jimmyfc-trio.jpg",
+   "sha256": "fd2168781ab25129f93110fcd81a604a73ae19584b8d74fed24b8dd4a73da26b",
+   "size": 23636
+  },
+  {
+   "path": "assets/thumb-BTS-20260920-jimmyfc-duo-rehearsal.jpg",
+   "sha256": "7897858248f8191b200d6983c1cb337771605956e8cc9772f2f2bb518b94dbc2",
+   "size": 28622
+  },
+  {
+   "path": "assets/thumb-BTS-20260920-jimmyfc-jimmy-clapper.jpg",
+   "sha256": "f6e643d7f1877eb6b2d55e6be5c1aeca6733578e5bd8e06264d2f76d19630ecb",
+   "size": 31553
+  },
+  {
+   "path": "assets/thumb-BTS-20260920-seafc-sea-hands-up.jpg",
+   "sha256": "cf21081f68dd161c48c1b524eefb73b7117103db49df92c66a1ee52b1bfdf983",
+   "size": 28484
+  },
+  {
+   "path": "assets/thumb-BTS-20260928-seafc-office-salute.jpg",
+   "sha256": "3ce645192ab86e4403ab312337ff3393529551346a3f7a71da50cf624a4170f4",
+   "size": 35873
+  },
+  {
+   "path": "assets/thumb-BTS-20261024-seafc-sea-chips.jpg",
+   "sha256": "29eee6a85bfa2eeaaa8057d200ccda6e060fbf4eaa41dc611dfae8333598a186",
+   "size": 26727
+  },
+  {
+   "path": "assets/thumb-BTS-20261024-seafc-sea-sofa-duo.jpg",
+   "sha256": "a8f6f31f4d7d3f567ab3240e9e8ad64f3f5e7906affea3a79830c3bf914bef2c",
+   "size": 29753
+  },
+  {
+   "path": "assets/thumb-BTS-20261202-jimmyfc-jimmy-selfie.jpg",
+   "sha256": "1e434e2db7f292d53ca855eb1bfad49d74f28541f3529ddab19c4d7f18d290b0",
+   "size": 55250
+  },
+  {
+   "path": "assets/thumb-BTS-20261202-jimmyfc-set-group4.jpg",
+   "sha256": "324ac201eadd879681eb1b872ac54f2957c4f7c3963dcef91bd5785a7b0c548c",
+   "size": 62038
+  },
+  {
+   "path": "assets/thumb-BTS-20261203-jimmyfc-shirtless-police.jpg",
+   "sha256": "07487b14a8fc2bc957e54886e2cd0faec6eec89d1f4088ac4e62bf451a0af2b9",
+   "size": 17396
+  },
+  {
+   "path": "assets/thumb-BTS-20261203-seafc-sea-profile.jpg",
+   "sha256": "69614f2504ef0310b781ccf9652e0e484d34bba5d38ca200b18d70c7c212b9a9",
+   "size": 14263
+  },
+  {
+   "path": "assets/thumb-BTS-20261203-seafc-sea-singing.jpg",
+   "sha256": "d9c1d76120aec4fdbe35f045ef6ffa4573c84a01b446e59e3163724d8495f2d2",
+   "size": 24661
+  },
+  {
+   "path": "assets/thumb-BTS-20261204-jimmyfc-jimmy-cap.jpg",
+   "sha256": "1e653c175414046a18f4998b4870d71051f0442305ca4b164f14cee1a8b35680",
+   "size": 18316
+  },
+  {
+   "path": "assets/thumb-BTS-20261204-jimmyfc-motorcycle-night.jpg",
+   "sha256": "755da9d09abc7465d83f87cc1ef997ec859da809d2ac63df3879179e2224cb53",
+   "size": 28012
+  },
+  {
+   "path": "assets/thumb-BTS-20261204-jimmyfc-table-point.jpg",
+   "sha256": "c40dfd0e094df3088d59209436ecd56a67680e7e52c584a7845418a9931e1736",
+   "size": 37185
+  },
+  {
+   "path": "assets/thumb-BTS-20261204-jo-motorcycle.jpg",
+   "sha256": "90e4a9636c2d0ec1fec271735a184f5df287d2d8232397cb9a8f7bb46521e97f",
+   "size": 40598
+  },
+  {
+   "path": "assets/thumb-BTS-20261204-seafc-duo-close.jpg",
+   "sha256": "14e16df7f1fcbb5e6282638e224a98286706e31ac9f01380a44453213c04690a",
+   "size": 13366
+  },
+  {
+   "path": "assets/thumb-BTS-20261204-seafc-duo-green-hug.jpg",
+   "sha256": "b0d42ba5d75ff9bdc75e3c79989d3b5c4c62473b954bf1bd0b98b71f31d6d037",
+   "size": 17779
+  },
+  {
+   "path": "assets/thumb-BTS-20261204-seafc-sea-green-wai.jpg",
+   "sha256": "05d9865e20e19fd7bff977b81500983468cf92a372a2c9577945ab74d433119b",
+   "size": 19401
+  },
+  {
+   "path": "assets/thumb-BTS-20261204-seafc-sea-mugshot.jpg",
+   "sha256": "ed95cb68a66f158eab54042a840b44f1e90067094772a90335fa3dae920beabb",
+   "size": 23039
+  },
+  {
+   "path": "assets/thumb-BTS-20261204-seafc-sea-party.jpg",
+   "sha256": "d4cd4b02ab60a3d299972ba73e7f53f5c86ca17efc08852635af5cb458e158da",
+   "size": 20416
+  },
+  {
+   "path": "assets/thumb-BTS-20261204-seafc-sea-rose.jpg",
+   "sha256": "06772facd241edcba0ff414113d903ca78046749d0afccdf04c880108c7bee9e",
+   "size": 20231
+  },
+  {
+   "path": "assets/thumb-BTS-20261208-jimmyfc-dressing-room.jpg",
+   "sha256": "c201cd882e6a4514ba5aea608e307707fce5dbee520d6b6294cb10fb47d89dbc",
+   "size": 36111
+  },
+  {
+   "path": "assets/thumb-BTS-20261210-jimmyfc-hug-red.jpg",
+   "sha256": "7ef3703adf69fb0d8913454ce96ca28c767329720a17661a92ccb8970079d342",
+   "size": 21478
+  },
+  {
+   "path": "assets/thumb-BTS-20261210-jimmyfc-lakeside-duo.jpg",
+   "sha256": "e8550960fd74df21512deba92fa9114d4414d48566f3167e2305a495d8d9730d",
+   "size": 36680
+  },
+  {
+   "path": "assets/thumb-BTS-20261210-seafc-sea-garden.jpg",
+   "sha256": "92d46aad530bd4f4176dea6e7a02e0b8674f31db7d2c6838d39da87a1e0adf1e",
+   "size": 58746
+  },
+  {
+   "path": "assets/thumb-BTS-20261210-seafc-sea-jo-selfie.jpg",
+   "sha256": "480cade77032e779f1a47ed9dc43dc05fd9b159621dffd8558750f8eade06854",
+   "size": 34669
+  },
+  {
+   "path": "assets/thumb-BTS-20261211-seafc-duo-cheek.jpg",
+   "sha256": "907f669f48d9909fcc20361cdc0eeaf64f14ea66e0a84e805811e35e3e138ff9",
+   "size": 23088
+  },
+  {
+   "path": "assets/thumb-BTS-20261212-seafc-sea-close.jpg",
+   "sha256": "b45d21b367fa5ba251aa66d99df1132a33f5edff881d1d7c9d6ba70f6caa04a3",
+   "size": 18001
+  },
+  {
+   "path": "assets/thumb-Q1-0916-1.jpg",
+   "sha256": "837f0ab92e4e3b7f32c2a9297126b3a27de8ecfdd736ad6107fe067097d9095b",
+   "size": 38010
+  },
+  {
+   "path": "assets/thumb-Q1-0916-2.jpg",
+   "sha256": "3c78d518b001f6546e7df13690ede1f68830bd0f52a3e8487e658a472e2d355d",
+   "size": 28855
+  },
+  {
+   "path": "assets/thumb-Q1-0916-3.jpg",
+   "sha256": "1f5cccc2079b5a854c914f741b05a6eb5e58e5eb7cda35fad7c71f56a288130a",
+   "size": 29490
+  },
+  {
+   "path": "assets/thumb-Q1-0917-1.jpg",
+   "sha256": "cdead424c128dffb039bf019c7db6329ba489fc97e70753528e38d93406c42af",
+   "size": 25926
+  },
+  {
+   "path": "assets/thumb-Q10-1102-1.jpg",
+   "sha256": "8ccd529ea12293d30de8bb7c4a159770a6333146354dcd7cf6e162923eca262d",
+   "size": 21045
+  },
+  {
+   "path": "assets/thumb-Q10-1102-2.jpg",
+   "sha256": "6c0f1744ca90a8690193908a2339f0c3d636510d4a7f43ef7dfb925e2c6be2f0",
+   "size": 35256
+  },
+  {
+   "path": "assets/thumb-Q10-1102-3.jpg",
+   "sha256": "b96430eab16437a2a917c657799ccb8cbb7a2e1ed2d3366721daf4928e404443",
+   "size": 40082
+  },
+  {
+   "path": "assets/thumb-Q11-1104-1.jpg",
+   "sha256": "8ec07ce2f1d68723ea7231a6c91355ce7125c3f7e15a76672b84dfddef1f4ced",
+   "size": 29976
+  },
+  {
+   "path": "assets/thumb-Q11-1104-2.jpg",
+   "sha256": "e7f208aab3b4b8680f5d5367c20ec00e4573fc00201a6b0b3f3af3bdba9f9ceb",
+   "size": 22894
+  },
+  {
+   "path": "assets/thumb-Q11-1104-3.jpg",
+   "sha256": "c82b06d09c232c82941abd3b038bcc1bb763685e5fa035d3de304eed8a087171",
+   "size": 20037
+  },
+  {
+   "path": "assets/thumb-Q11-1104-4.jpg",
+   "sha256": "693a9a149057319c912ebd7cf2e5059135a134728919777dbf5078e4768d6723",
+   "size": 22605
+  },
+  {
+   "path": "assets/thumb-Q11-1104-5.jpg",
+   "sha256": "51e34f5110d96247b549cabdfe3d2ae5b569fb26f4746767b4002f3fceb38445",
+   "size": 26162
+  },
+  {
+   "path": "assets/thumb-Q12-1110-1.jpg",
+   "sha256": "b1da6676673b044bde538018fe2a533280d25547b18da918855fb6cdbd33d79e",
+   "size": 39062
+  },
+  {
+   "path": "assets/thumb-Q12-1110-2.jpg",
+   "sha256": "42de1ce0a79b14eae60a02baf5f293694cb8aa9c2b8868e5027148cca962c72e",
+   "size": 29515
+  },
+  {
+   "path": "assets/thumb-Q12-1110-3.jpg",
+   "sha256": "d5ff0c8964eb7f3e79a419b03f2ecfdeaeb5636b33e78a6a0c807f7294410f67",
+   "size": 20928
+  },
+  {
+   "path": "assets/thumb-Q13-1116-1.jpg",
+   "sha256": "e225d499af3fe871ee59641fb3d836d808f104ab21039d8b1905fe4e01e63f4c",
+   "size": 45456
+  },
+  {
+   "path": "assets/thumb-Q13-1116-2.jpg",
+   "sha256": "eadb3ce01595265802e8bf2717d152b5fbfdc9a1301960fb1e1b502fba3aaf2c",
+   "size": 37063
+  },
+  {
+   "path": "assets/thumb-Q15-1123-1.jpg",
+   "sha256": "8882d74febfb76d3e27ca7b7d393177b8199fdec1b13acc5370b4587c0a54ccf",
+   "size": 25801
+  },
+  {
+   "path": "assets/thumb-Q15-1123-2.jpg",
+   "sha256": "50f563b3ae601b7dddb4d2009c6ef764001eef2440c89b9df49385a296efda7a",
+   "size": 21367
+  },
+  {
+   "path": "assets/thumb-Q16-1124-1.jpg",
+   "sha256": "d291aa0718b40958a7095e95f0d4350b9c2310171b7835e7ba4bcfc83a87905d",
+   "size": 21466
+  },
+  {
+   "path": "assets/thumb-Q17-1125-1.jpg",
+   "sha256": "e6baf7c8b344ea55b047d143b39663c6732728c6d47d3ce43c0767b4cd0b0b65",
+   "size": 27597
+  },
+  {
+   "path": "assets/thumb-Q17-1125-2.jpg",
+   "sha256": "a8494850759f9f962eb8713fd893c7e906426cd21148a2891aa4b5e848ee2286",
+   "size": 23197
+  },
+  {
+   "path": "assets/thumb-Q18-1201-1.jpg",
+   "sha256": "33b77d91d8576766a6a0a7fccd43d0b31a3f3a1c0d40044a094876d40202c636",
+   "size": 33014
+  },
+  {
+   "path": "assets/thumb-Q18-1201-2.jpg",
+   "sha256": "298b38273546b1ba4a4bbc936f2273e0cfc38a456ac92bbdbf5e2984ffe0e7f7",
+   "size": 34741
+  },
+  {
+   "path": "assets/thumb-Q19-1202-1.jpg",
+   "sha256": "8c8246ce197bdedf986e85f96b39b630d10f9dcaa76372a71698c8e1f2196cee",
+   "size": 31742
+  },
+  {
+   "path": "assets/thumb-Q19-1202-2.jpg",
+   "sha256": "1ac12272f35066d639d3c60cce0a9352ff0440edc771255211823cc9db95c387",
+   "size": 17118
+  },
+  {
+   "path": "assets/thumb-Q2-0930-1.jpg",
+   "sha256": "c67b665b706fef413cde28825ece21b7edfb3e390417ffdd733d5fb290cccec2",
+   "size": 38347
+  },
+  {
+   "path": "assets/thumb-Q2-0930-2.jpg",
+   "sha256": "01ef4f4aa156fdaacd518f1f059db32cbde9f4b71d994374469c1f10d8f0eab9",
+   "size": 21035
+  },
+  {
+   "path": "assets/thumb-Q2-0930-3.jpg",
+   "sha256": "acdc9a0f69161ff2ab2c48668b93d70506256abfd01a7db73d88e96c23f6a1cb",
+   "size": 36884
+  },
+  {
+   "path": "assets/thumb-Q20-1207-1.jpg",
+   "sha256": "bb87abdd0ca6de16dc804692bd0b67d61faba8354a89582f03d75e9d78537ac4",
+   "size": 31542
+  },
+  {
+   "path": "assets/thumb-Q20-1207-2.jpg",
+   "sha256": "195ef8de40586873ec9228a1cc042775ffe1575ee0ae1975949fe5a12d4958a8",
+   "size": 22479
+  },
+  {
+   "path": "assets/thumb-Q22-1208-1.jpg",
+   "sha256": "267302b2cd7a71830754a6c2150376f696dd984dd7b795f0535490431027af9e",
+   "size": 58564
+  },
+  {
+   "path": "assets/thumb-Q23-1209-1.jpg",
+   "sha256": "3ba153a0bc25d489d9d762a8f85fbd75dd60341b38fbe205321600707f7a8c2f",
+   "size": 23620
+  },
+  {
+   "path": "assets/thumb-Q3-1002-1.jpg",
+   "sha256": "c83cfdd62b458dc89bf04467397b5ec3670661e761608c016e085c88b5c0e1ff",
+   "size": 32990
+  },
+  {
+   "path": "assets/thumb-Q3-1002-2.jpg",
+   "sha256": "576aa5d08a59a5830214f48051327784844218851ae428b25f12e2eb79eeed80",
+   "size": 19790
+  },
+  {
+   "path": "assets/thumb-Q3-1002-3.jpg",
+   "sha256": "83228860b88844fc068559b9aa972afe8c0237f5f814ea95af41ced8efd7c550",
+   "size": 23966
+  },
+  {
+   "path": "assets/thumb-Q3-1002-4.jpg",
+   "sha256": "3715cd0ec1c2f5d6a8f58d8dd0f0c4e195ab6547b0580bd5dad1c9dc835f3d72",
+   "size": 41777
+  },
+  {
+   "path": "assets/thumb-Q4-1005-1.jpg",
+   "sha256": "216b756a71fa99fe02ab3b2019941e3b2737e1236e9b76799d0b0e39a09ae851",
+   "size": 54269
+  },
+  {
+   "path": "assets/thumb-Q4-1005-2.jpg",
+   "sha256": "d4d4e5640723aee72a1af63bcc5ea997c21d6c9819a361a37bdd3b7c94a26164",
+   "size": 53238
+  },
+  {
+   "path": "assets/thumb-Q4-1005-3.jpg",
+   "sha256": "c87af0525ddb2a3312ffa703c9b2b06b481fcf787b5fd428d4447133697bd309",
+   "size": 20800
+  },
+  {
+   "path": "assets/thumb-Q5-1007-1.jpg",
+   "sha256": "ba101f2eff18b13879b9af0711f72da09cc8d7fa2dcb9c8e7e2729c380a015b1",
+   "size": 20871
+  },
+  {
+   "path": "assets/thumb-Q5-1007-2.jpg",
+   "sha256": "213734cb374b77cb98431cb0cdd403bf11aca7442fbff8a01fa22481c9da0bbf",
+   "size": 16737
+  },
+  {
+   "path": "assets/thumb-Q6-1012-1.jpg",
+   "sha256": "5b9a49d81c5c90e347181795d70ee639d94d59bedc7cf1842f2cd0042c582448",
+   "size": 36702
+  },
+  {
+   "path": "assets/thumb-Q6-1012-2.jpg",
+   "sha256": "157c141819371698130369b61a4e75ec511b6edf59369106819c7df54bdd931a",
+   "size": 41675
+  },
+  {
+   "path": "assets/thumb-Q7-1014-1.jpg",
+   "sha256": "0e68ca9ef063561cd398876036312df73bf3e0d1dc6536f52c33a25ec4401421",
+   "size": 35215
+  },
+  {
+   "path": "assets/thumb-Q7-1014-2.jpg",
+   "sha256": "50a8d98b1b565579def47e929132c03384a1efeb7a66db3436c00520371ccf1b",
+   "size": 23029
+  },
+  {
+   "path": "assets/thumb-Q7-1014-3.jpg",
+   "sha256": "55bfcd617ee0b6fdefd96f20beb17815b8b4c946f3df230d35dc5c14fc8bf39f",
+   "size": 14527
+  },
+  {
+   "path": "assets/thumb-Q8-1019a-1.jpg",
+   "sha256": "3ff1810c145b19ecb70bb79d3b617851036442578edfbaacabf25fc42862b13b",
+   "size": 21416
+  },
+  {
+   "path": "assets/thumb-Q8-1019b-1.jpg",
+   "sha256": "eec479bfe77cba3216df87516a01be67d94a90ac14bb75ec12b1ff414e52d460",
+   "size": 14276
+  },
+  {
+   "path": "assets/thumb-Q8-1019c-1.jpg",
+   "sha256": "c64eb6b7487b55a02503cdcd6da4d2e2a0adde803aa295b84f6f1e6d27956000",
+   "size": 21810
+  },
+  {
+   "path": "assets/thumb-Q9-1020-1.jpg",
+   "sha256": "5f3f0b8629198099ea2b6467b31ea6082567150058cc20c4b75d885d6c152a2a",
+   "size": 16993
+  },
+  {
+   "path": "assets/thumb-Q9-1020-2.jpg",
+   "sha256": "71486cc15c5040330d8999c6dbb9186623972b20aa10bd989600cd792588a47f",
+   "size": 59659
+  },
+  {
+   "path": "assets/thumb-Q9-1020-3.jpg",
+   "sha256": "d6eb8cb6e806a69471b533af6817c33bcadbf651aeb4175b466793b2d4c8c4a3",
+   "size": 64932
+  },
+  {
    "path": "assets/yt-better-days.jpg",
-   "sha256": "90857e66b4ef3ae08ec3176b888dcac448fa18312c9ab938f5f53da7fea17ade",
-   "size": 25208
+   "sha256": "76f0065aec8fbe5d66d088d9339870a6d2d295bc7f46ea8f27fc201139f24ec1",
+   "size": 191021
   },
   {
    "path": "assets/yt-by-my-side.jpg",
-   "sha256": "8c499dc8c44f5e8bce6fdbfc758b2e96ea79e72a7d806fb75610c2fc398df3fb",
-   "size": 28936
+   "sha256": "bbb6567ca3e37127ddf7ee45238725bd77e77a344514530c190a2b94a84cc2ac",
+   "size": 67466
   },
   {
    "path": "assets/yt-drunk-sea-cover.jpg",
-   "sha256": "82de1449c8d076a880b42c86da8bd32dbafa2e3e22d43ada2234853dcdf92e26",
-   "size": 29325
+   "sha256": "26e5264ad7555e2dffa2e63cb27c6de127a2584e1588a5a6ddb3b402ac9763cb",
+   "size": 19949
   },
   {
    "path": "assets/yt-flirting-syndrome.jpg",
-   "sha256": "cac855bac65c81ce29c158c445b571cc5a18b9554dff5c54606f2c677dc5830d",
-   "size": 25143
+   "sha256": "69a8ebeb512caeb15643e658a77a54c53d17b05ab4089697781dd016cbfbc23e",
+   "size": 136023
   },
   {
    "path": "assets/yt-happy-family.jpg",
-   "sha256": "0272d74284cdb8b2d07af41f51b276f3f28b03ad0809d04c9fe1ab9b6129ac8f",
-   "size": 73871
+   "sha256": "a2df7ff8c38c599775b12e97dcfc5a5702bceea56483b9ad864251595084f3ac",
+   "size": 296192
   },
   {
    "path": "assets/yt-have-i-found.jpg",
-   "sha256": "511f2c89865354272c8e9b4343d2a0f9accc55a4b482b0776d0d512fc27da7f8",
-   "size": 14909
+   "sha256": "306f689dbb3a650953461f42c02aa7be0e800508b435842350f053aa6122a369",
+   "size": 74709
   },
   {
    "path": "assets/yt-love-is-you.jpg",
-   "sha256": "e77b64991de57ee35084356ac9ec8f990c4dbfa0421f0532f3b312839f032ed6",
-   "size": 67402
+   "sha256": "81ddc252234503ceaef8163a5535580cd3db910eec4df2a40bc6aa77a880151e",
+   "size": 168146
   },
   {
    "path": "assets/yt-madly-in-love.jpg",
-   "sha256": "077117891ed6409debdc58a7f0f20160717a8be804e4ef65a087435f07572e4b",
-   "size": 39900
+   "sha256": "e2ba35346a629895358cb8b8a3e67b6d784ea399958ddd59eb47b4ed6c0fd866",
+   "size": 105524
   },
   {
    "path": "assets/yt-meant-to-be-yours.jpg",
-   "sha256": "89f6187f6c51b511f5ff30847fad7db1f9ee243564d44eabd24a81088a4f02b0",
-   "size": 17233
+   "sha256": "87266805753c6d590c0913938a203722e4e669e45b6a1fc051e0ed877a6ac89f",
+   "size": 122616
   },
   {
    "path": "assets/yt-moonlight.jpg",
-   "sha256": "c77f4e589a089a7a01482565ff62738a8c2118cc3a4784882eab81de466dc7e4",
-   "size": 35688
+   "sha256": "87f67413411a3e2de60e89cd9d4471dc387798213899e6eb4c8b02de742b1103",
+   "size": 153888
   },
   {
    "path": "assets/yt-no-need-to-say.jpg",
-   "sha256": "4e3c0edeb1283a745e7743223e557087abac283c6c92a6d153a4c64325eee502",
-   "size": 26510
+   "sha256": "a5ce146b3466eba6400aaab244b0051121964015aa5f28205b0c565b6712b14e",
+   "size": 101084
   },
   {
    "path": "assets/yt-say-merry-christmas-happy-new-year.jpg",
-   "sha256": "8c6b83c250e010173ea6ad2123d86d0aa955188c61ee2c3b344639dbc1a4a3ff",
-   "size": 273993
+   "sha256": "01e3c81c1b995a65e0be365bea42f8f00039081605298cc4ca51356f28df75b6",
+   "size": 188442
   },
   {
    "path": "assets/yt-the-key.jpg",
-   "sha256": "0135ee4ed8b66bfc6b5b2a144f1e15da59630c2e9379a75893cfde9799a1526d",
-   "size": 43562
+   "sha256": "166e42b556a90bdc2ab4a716006a5f3d08b820d4a4ee49b65d6adaae04424929",
+   "size": 102852
   },
   {
    "path": "assets/yt-theres-only-you.jpg",
-   "sha256": "acd429b7def682f632b8c0da86d4d6fc651515b426e4060cb3b6be0d573fefa7",
-   "size": 36393
+   "sha256": "569dcdbff070c89e83023ddbd4c5d72a098fa6c92bc40a6082f7e33d7a7d07a7",
+   "size": 174740
   },
   {
    "path": "assets/yt-tong-tod-dao-day-version.jpg",
-   "sha256": "5c186180764ed78ec08044d9ebcb1fdd1d0217b9524a0b14b29244e6af77f822",
-   "size": 25151
+   "sha256": "4bdb1e5d0fd0821ad11c1f5c76acf255a7d94434c1d3e64bb453416e94144ecd",
+   "size": 32107
   },
   {
    "path": "assets/yt-tong-tod-dao-mhok-version.jpg",
-   "sha256": "1701cce6ebd21717b541bed4faedd9ca004768d17b551d8b8a1bf79011a1a95e",
-   "size": 21913
+   "sha256": "fce1e2cc8a1ebf2eb7b9a752b4b614664a7a7e8de69524f3ab8960066ee65066",
+   "size": 32626
   }
  ]
 }
