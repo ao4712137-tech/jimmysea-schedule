@@ -4122,6 +4122,16 @@
    "size": 6643037
   },
   {
+   "path": "assets/mv-say-merry-christmas-happy-new-year.mp4",
+   "sha256": "cb917d18fe63138aa4e4d5c40493c702a23c6fce19b57af7903198b8037e995d",
+   "size": 13160493
+  },
+  {
+   "path": "assets/mv-teach-me.mp4",
+   "sha256": "9fa144b10931a3134a64962be17a6d0ef43fcce817a7a461760d6e78f59425c2",
+   "size": 14989420
+  },
+  {
    "path": "assets/overview-duo-pink.jpg",
    "sha256": "9efabc337cd2e2294ab85e3ef15debdf3df415d720beea0d275a20d446d9091c",
    "size": 104385
@@ -7123,8 +7133,13 @@
   },
   {
    "path": "assets/yt-say-merry-christmas-happy-new-year.jpg",
-   "sha256": "01e3c81c1b995a65e0be365bea42f8f00039081605298cc4ca51356f28df75b6",
-   "size": 188442
+   "sha256": "64f92be01efa7b7b5cbb8eaa02f3d4b048a894d44ef71294cbb81ecd4a8c6ca8",
+   "size": 118374
+  },
+  {
+   "path": "assets/yt-teach-me.jpg",
+   "sha256": "db2caf13c64a7563404c0253ccae136b037d5a478f4f1c412b7425374da0da52",
+   "size": 114429
   },
   {
    "path": "assets/yt-the-key.jpg",
