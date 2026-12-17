@@ -293,21 +293,27 @@ var PWA_HELP = {
     iosSteps:['点 Safari 底部的「分享」按钮','选「添加到主屏幕」','点右上角「添加」'],
     androidHead:'安卓（Chrome）',
     androidSteps:['点 Chrome 右上角的三点菜单','选「安装应用」，没有这一项就选「添加到主屏幕」','确认安装'],
-    note:'装好后从主屏幕图标打开即可：有网时自动更新到最新行程，没网也能看上次打开的内容。'
+      harmonyHead:'鸿蒙（华为浏览器）',
+      harmonySteps:['用华为浏览器打开本页','点页面里的「∷」菜单','选「添加至桌面」，确认名称后点「✔」'],
+    note:'装好后从主屏幕图标打开即可。想看最新行程时点页首「刷新」键（会清掉旧缓存重新加载）；没网时也能看上次打开的内容。'
   },
   en:{
     iosHead:'iPhone / iPad (Safari)',
     iosSteps:['Tap the Share button at the bottom of Safari','Choose “Add to Home Screen”','Tap “Add”'],
     androidHead:'Android (Chrome)',
     androidSteps:['Tap the three-dot menu at the top right of Chrome','Choose “Install app” — or “Add to Home screen” if that is what you see','Confirm the install'],
-    note:'Once installed, open it from the home-screen icon: with a connection it always loads the latest schedule, and offline it shows the last version you opened.'
+      harmonyHead:'HarmonyOS (Huawei Browser)',
+      harmonySteps:['Open this page in Huawei Browser','Tap the “∷” menu on the page','Choose “Add to desktop”, check the name and tap “✔”'],
+    note:'Once installed, open it from the home-screen icon. Tap the Refresh button at the top to clear the old cache and load the latest schedule; offline it shows the last version you opened.'
   },
   th:{
     iosHead:'iPhone / iPad (Safari)',
     iosSteps:['แตะปุ่มแชร์ที่ด้านล่างของ Safari','เลือก “เพิ่มไปยังหน้าจอหลัก”','แตะ “เพิ่ม”'],
     androidHead:'Android (Chrome)',
     androidSteps:['แตะเมนูสามจุดที่มุมขวาบนของ Chrome','เลือก “ติดตั้งแอป” หรือ “เพิ่มไปยังหน้าจอหลัก”','ยืนยันการติดตั้ง'],
-    note:'หลังติดตั้ง เปิดจากไอคอนบนหน้าจอหลักได้เลย เมื่อมีอินเทอร์เน็ตจะโหลดตารางล่าสุดเสมอ และออฟไลน์ก็ดูเวอร์ชันล่าสุดที่เปิดไว้ได้'
+      harmonyHead:'HarmonyOS (Huawei Browser)',
+      harmonySteps:['เปิดหน้านี้ใน Huawei Browser','แตะเมนู “∷” บนหน้าเว็บ','เลือก “เพิ่มไปยังเดสก์ท็อป” ตรวจชื่อแล้วแตะ “✔”'],
+    note:'หลังติดตั้ง เปิดจากไอคอนบนหน้าจอหลักได้เลย แตะปุ่มรีเฟรชด้านบนเพื่อล้างแคชเก่าและโหลดตารางล่าสุด ออฟไลน์ก็ดูเวอร์ชันล่าสุดที่เปิดไว้ได้'
   }
 };
 
@@ -603,6 +609,7 @@ function openInstallHelp(){
   document.getElementById('sheetBody').innerHTML =
     '<div class="pwa-sec"><h3>' + esc(t.iosHead) + '</h3>' + steps(t.iosSteps) + '</div>' +
     '<div class="pwa-sec"><h3>' + esc(t.androidHead) + '</h3>' + steps(t.androidSteps) + '</div>' +
+    '<div class="pwa-sec"><h3>' + esc(t.harmonyHead) + '</h3>' + steps(t.harmonySteps) + '</div>' +
     '<p class="pwa-note">' + esc(t.note) + '</p>';
   document.getElementById('overlay').hidden = false;
   renderCals();
