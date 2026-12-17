@@ -2478,8 +2478,8 @@
   },
   {
    "path": "assets/merch-avocean-bubble-puff-doll-keychain.jpg",
-   "sha256": "8c626b68142d6767feda0261e677b2058187b0db19957ed0f5e2a4e84123dbbb",
-   "size": 34444
+   "sha256": "94d00019b9c60d255179d521df01e60086ecd9ccd3305230f9ecf7f46ab70cd1",
+   "size": 48750
   },
   {
    "path": "assets/merch-avocean-bucket-hat.jpg",
@@ -2648,8 +2648,8 @@
   },
   {
    "path": "assets/merch-avocean-sweet-dream-pajamas.jpg",
-   "sha256": "9aed7bf0e020676980b3040ab19e3d54673a3da45cb71441d15d9a278b7ade78",
-   "size": 19530
+   "sha256": "f6a499999b933445e1c2a70f8b4b6758a1cc2c2b72aadd3155b381b763be06a5",
+   "size": 54549
   },
   {
    "path": "assets/merch-avocean-tiny-friends-doll-keychain.jpg",
@@ -2663,8 +2663,8 @@
   },
   {
    "path": "assets/merch-baby-avocean-rubber-bag-tag.jpg",
-   "sha256": "9c9444b205a88c3f162861dc13b322cd50ace48102f74962c656f3455fc4c2f2",
-   "size": 41685
+   "sha256": "5ef775fbc752d74bbe300890828d2926000f02f8e851eb9433e83fff3655f52d",
+   "size": 61028
   },
   {
    "path": "assets/merch-be-with-you-until-the-last-twilight-scented-candle-last-twil.jpg",
@@ -7160,6 +7160,96 @@
    "path": "assets/yt-tong-tod-dao-mhok-version.jpg",
    "sha256": "fce1e2cc8a1ebf2eb7b9a752b4b614664a7a7e8de69524f3ab8960066ee65066",
    "size": 32626
+  },
+  {
+   "path": "assets/pc-last-twilight-duo-large-1.jpg",
+   "sha256": "61c869585f92dc0c7d32e9de1a77960141446f97c6aa55c2608646e22e22031e",
+   "size": 33503
+  },
+  {
+   "path": "assets/pc-last-twilight-duo-large-2.jpg",
+   "sha256": "e20cbbdf69c0828c2d4d95947ac4dc4e60b1265ba31f575add25e6f216a82468",
+   "size": 36251
+  },
+  {
+   "path": "assets/pc-last-twilight-duo-large-autograph.jpg",
+   "sha256": "5589f28b93e7b44efed2e590045efb54af1516eade431f6f2dc5fea55c088082",
+   "size": 32199
+  },
+  {
+   "path": "assets/merch-avocean-plush-pen-topper.jpg",
+   "sha256": "9fb1f745b483a50772d606a2f33988cd38804ce0bb1224bd564e41d15650d7aa",
+   "size": 65322
+  },
+  {
+   "path": "assets/merch-key-cover-keychain-avocean.webp",
+   "sha256": "2258ab1ef78db53af11b6f6603860519ea4c46f819ab0a4beb4396af067e53ef",
+   "size": 66618
+  },
+  {
+   "path": "assets/merch-rubber-charm-set-avocean.jpg",
+   "sha256": "06ae0e99624bfb6b344b9c2a6f0e0d52568718605accb69380167dccb23c13ef",
+   "size": 39092
+  },
+  {
+   "path": "assets/merch-sweetie-keychain-avocean.jpg",
+   "sha256": "38792461080d2659d938d0567e77072448f5d5d1067cfc911dc3c3c96ad3c6dd",
+   "size": 31462
+  },
+  {
+   "path": "assets/merch-character-drawstring-bag-avocean.webp",
+   "sha256": "ac12e84411b8acff53b478f191b8c71c8d8582da3a569b1fdf5cfdd364294751",
+   "size": 68278
+  },
+  {
+   "path": "assets/merch-charm-necklace-avocean.jpg",
+   "sha256": "478bacfc0276eb4f0d34bfa0f26eb84027b7a99d07828ed8571cd70b60fdf9f3",
+   "size": 51969
+  },
+  {
+   "path": "assets/merch-magnetic-mirror-wallet-avocean.jpg",
+   "sha256": "65ef41da6e1ee18cb7488aaa24dd0bb5ca177f317ff24a99b0725958c30fdf9a",
+   "size": 73649
+  },
+  {
+   "path": "assets/merch-mini-clear-pouch-avocean.webp",
+   "sha256": "aee84c5fa0a58b75c452e47fb2be1f2620e2d6ec99f33ae8c48d00f4484eb849",
+   "size": 62238
+  },
+  {
+   "path": "assets/merch-mirror-griptok-magsafe-avocean.webp",
+   "sha256": "5f6b72db013139409f97627b811f105228e4461f1b2057bffacded139db163b4",
+   "size": 47246
+  },
+  {
+   "path": "assets/merch-portable-comb-avocean.jpg",
+   "sha256": "127fa90407a96c696a8baa38be575532304044b714ac329df67007198e457420",
+   "size": 47620
+  },
+  {
+   "path": "assets/merch-avocean-sock-set.jpg",
+   "sha256": "b7e397dd4138be8d7ae5ccb090066fce16db904e165df26752bfd5e420f8b495",
+   "size": 369992
+  },
+  {
+   "path": "assets/merch-photocard-sleeve-set-avocean.jpg",
+   "sha256": "9f4563ae697cd7751be0424d1655e1a68ea12e484c4f53a3387fd5e3fb7a3c28",
+   "size": 82854
+  },
+  {
+   "path": "assets/merch-i-will-always-save-you-novel-thai.jpg",
+   "sha256": "67e6e924195e68f23fa4c5d390acf4dc065c7c9ff5b6be48c22e94aa4ef2450e",
+   "size": 823526
+  },
+  {
+   "path": "assets/merch-last-twilight-novel-3rd-english.webp",
+   "sha256": "d1173d886faba33a925e9d114d3ccdd509ae112609d551604b8becbada6c52ba",
+   "size": 23090
+  },
+  {
+   "path": "assets/merch-vice-versa-novel-complete-set.webp",
+   "sha256": "c72b3c957b9fdacae630f0e2c9791ad4c5926346ff2b807c22855483c7ecb955",
+   "size": 36112
   }
  ]
 }
