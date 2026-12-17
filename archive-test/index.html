@@ -4047,7 +4047,7 @@
               <span class="av-ico" aria-hidden="true">▶</span><span>Avocean介绍一家三口</span>
             </button>
             <span class="avo-voice-src">来源：<a href="https://www.youtube.com/watch?v=BgGuQ3TVnhA" target="_blank" rel="noopener">TripleClick 直播</a></span>
-            <audio id="avoVoiceAudio" src="assets/avocean-fullname-clip-v2.mp3" preload="none"></audio>
+            <audio id="avoVoiceAudio" src="assets/avocean-fullname-clip-v2.mp3" preload="metadata"></audio>
           </div>
         </div>
         <div class="profile-grid">
@@ -9089,7 +9089,11 @@
           ico.textContent = playing ? '❚❚' : '▶';
         }
         btn.addEventListener('click', function () {
-          if (audio.paused || audio.ended) { audio.play(); } else { audio.pause(); }
+          if (audio.paused || audio.ended) {
+            audio.muted = false; audio.volume = 1;
+            var p = audio.play();
+            if (p && p.catch) p.catch(function () { audio.load(); audio.play().catch(function () {}); });
+          } else { audio.pause(); }
         });
         ['play', 'pause', 'ended'].forEach(function (ev) { audio.addEventListener(ev, sync); });
       })();
