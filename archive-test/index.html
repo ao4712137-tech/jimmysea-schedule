@@ -3601,10 +3601,11 @@
         .warm-note-main, .collect-notice strong { font-size: var(--fs-md); }
         .warm-note-sub, .collect-notice span { font-size: var(--fs-sm); }
       }
-      /* Inthu占卜摊温馨提示 · C 星夜牌面：深藏青塔罗牌面 + 双层金线框，
-         浅色与深色主题同款（不随主题换底），稀疏淡金星点 */
+      /* 温馨提示 · C 星夜牌面（Inthu占卜摊 / 小卡与周边同步）：深藏青塔罗牌面 + 双层金线框，
+         浅色与深色主题同款（不随主题换底），稀疏淡金星点；板块收窄居中，不占满整行 */
       .warm-note {
         position: relative; isolation: isolate; overflow: hidden;
+        max-width: 800px; margin-inline: auto;
         padding: 34px 44px 36px;
         border: 1px solid #2c3257; border-radius: 26px;
         color: #f6f3ea;
@@ -3670,13 +3671,17 @@
         background: linear-gradient(90deg, #c9a86a, transparent);
       }
       .warm-note .warm-note-divider span {
-        flex: none; width: 9px; height: 9px;
+        flex: none; width: 9px; height: 9px; margin: 0;
         background: #c9a86a; transform: rotate(45deg);
       }
       .warm-note .warm-note-sub {
         max-width: none; margin: 0 auto;
         font-size: 16px; line-height: 1.85; letter-spacing: .01em;
         color: #c9c6dc;
+      }
+      .warm-note .wn-seg {
+        display: inline; margin: 0;
+        color: inherit; font-size: inherit; line-height: inherit;
       }
       .warm-note .wn-seg2 { display: inline-block; }
       @media (max-width: 720px) {
@@ -5643,9 +5648,12 @@
           <h2>🃏 小卡与周边全收录</h2>
           <span class="sec-sub">52 场 · 339 张小卡 · 306 件周边</span>
         </div>
-        <div class="collect-notice" role="note">
-          <strong>温馨提示：爱自己，再爱他们</strong>
-          <span>一定要在自己能力范围内去选择购买周边以及见他们</span>
+        <div class="collect-notice warm-note" role="note">
+          <div class="wn-dots" aria-hidden="true"><i class="wn-dot-purple"></i><i class="wn-dot-blue"></i><i class="wn-dot-green"></i></div>
+          <p class="warm-note-label">温馨提示</p>
+          <p class="warm-note-main">爱自己，再爱他们</p>
+          <div class="warm-note-divider" aria-hidden="true"><span></span></div>
+          <p class="warm-note-sub"><span class="wn-seg">一定要在自己能力范围内</span><span class="wn-seg">去选择购买周边以及见他们</span></p>
         </div>
         <div class="collect-tabs" role="tablist" aria-label="小卡与周边分栏">
           <button type="button" class="collect-tab on" role="tab" id="collectTabCards" data-collect-tab="cards" aria-selected="true" aria-controls="collectPanelCards">🃏 小卡 <span>336 张</span></button>
