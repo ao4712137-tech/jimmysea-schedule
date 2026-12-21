@@ -9804,17 +9804,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .tag-sum{margin:14px 0;border:1px solid var(--line,#e3d9f2);border-radius:16px;background:var(--surface,#fff);overflow:hidden}
 .tag-sum>summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style:none}
 .tag-sum>summary::-webkit-details-marker{display:none}
-.tag-sum-body{padding:0 16px 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 22px}
+.tag-sum-body{padding:0 16px 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 22px;align-items:start;grid-auto-rows:auto}
 .tag-sum-body h4{grid-column:1/-1}
 @media(max-width:1100px){.tag-sum-body{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.tag-sum-body{grid-template-columns:minmax(0,1fr)}}
-.tag-sum-row{display:flex;flex-direction:column;gap:6px;align-items:flex-start;border-top:1px dashed var(--line,#eee);padding-top:10px;min-width:0}
-.tag-sum-meta{min-width:150px;flex:0 1 220px;font-size:13px;color:var(--ink-2,#555)}
+.tag-sum-row{display:flex;flex-direction:column;gap:6px;align-items:flex-start;justify-content:flex-start;border-top:1px dashed var(--line,#eee);padding:10px 0 8px;min-width:0;height:auto}
+.tag-sum-meta{flex:none;font-size:13px;color:var(--ink-2,#555);line-height:1.45}
 .tag-sum-meta b{display:block;color:var(--ink,#222);font-size:14px}
-.tag-sum-tags{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.tag-sum-tags{display:flex;gap:6px;flex-wrap:wrap;flex:none}
 .tag-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#2b2140;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:9999}
 .tag-toast.show{opacity:1;transform:translateX(-50%)}
-@media(max-width:720px){.tag-sum-meta{flex-basis:100%}}
+@media(max-width:720px){.tag-sum-row{padding:8px 0 6px}}
 </style>
 <script>
 /* === 活动 Tag 汇总 + 点击复制（粉丝提议 2026-12-21；只收官方 tag 且 X 验证有内容） === */
