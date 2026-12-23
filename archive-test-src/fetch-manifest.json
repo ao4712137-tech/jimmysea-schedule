@@ -7355,6 +7355,31 @@
    "path": "assets/ep1-bts-sammy-5.jpg",
    "sha256": "46d858c2b3ad3ca7796f719398876e0fc0adb5e1e8982e6211c20481a011fb73",
    "size": 61594
+  },
+  {
+   "path": "assets/livehouse-avocean-20261222-part1.mp4",
+   "sha256": "ecd1a943a31bf67138502469fc1e35844e242d1e6df5868a52497130bc566d2a",
+   "size": 72847448
+  },
+  {
+   "path": "assets/livehouse-avocean-20261222-part2.mp4",
+   "sha256": "c554daee36673cff7d2497f61abcd087b0117bb86783275cabd11acff1af75ca",
+   "size": 76120884
+  },
+  {
+   "path": "assets/livehouse-avocean-20261222-part3.mp4",
+   "sha256": "e1fdf0cee57a848fb5c5a02ca659bd2bbc8339a12e7b0bb1a728d035a1052208",
+   "size": 58995210
+  },
+  {
+   "path": "assets/livehouse-avocean-20261222-part4.mp4",
+   "sha256": "9a3a744aa327cda9725ae5d900bab18a262d1b104d8fa874e0cfd3418a878d84",
+   "size": 88952043
+  },
+  {
+   "path": "assets/livehouse-avocean-poster.jpg",
+   "sha256": "276cde544f19d28cabaf6735527dcf8de5ecb640a33dff9a6e856ad0e733bb35",
+   "size": 274544
   }
  ]
 }
