@@ -1093,7 +1093,10 @@ var EN_PATTERNS = [
       lastFocus=null;
   function evCard(ev){
     var html='<div class="ev-card"><div class="tags">';
-    ev.tags.forEach(function(t){ html+='<span class="tag '+tagClass(t)+'">'+esc(tr(t))+'</span>'; });
+    ev.tags.forEach(function(t){
+      if(t.charAt(0)==='#') html+='<button type="button" class="tag hash-tag" data-tag="'+esc(t)+'" title="点击复制 Tag">'+esc(t)+'</button>';
+      else html+='<span class="tag '+tagClass(t)+'">'+esc(tr(t))+'</span>';
+    });
     html+='</div><h3>'+esc(tr(ev.title))+'</h3>';
     var dl = dateLabel(ev.start) + (ev.end!==ev.start ? ' – '+dateLabel(ev.end) : '');
     if(ev.start===todayStr || (ev.start<todayStr && ev.end>=todayStr)) dl += ' · '+ui('today');
@@ -1366,5 +1369,38 @@ var EN_PATTERNS = [
 </script>
 <style id="jsa-refresh-style">.jsa-refresh-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line,rgba(0,0,0,.16));border-radius:999px;background:var(--surface,#fff);color:var(--ink,#222);font-family:inherit;padding:4px 13px;min-height:30px;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;vertical-align:middle}.jsa-refresh-btn:active{transform:scale(.97)}.jsa-refresh-btn[disabled]{opacity:.6;cursor:wait}.jsa-refresh-btn svg{flex:none}.jsa-refresh-btn.is-spinning svg{animation:jsa-refresh-spin .8s linear infinite}@keyframes jsa-refresh-spin{to{transform:rotate(360deg)}}</style>
 <script id="jsa-refresh-script">(function(){document.addEventListener('click',async function(e){var b=e.target.closest('[data-jsa-refresh]');if(!b||b.disabled)return;b.disabled=true;b.classList.add('is-spinning');var s=b.querySelector('span');if(s)s.textContent=document.documentElement.lang==='en'?'Refreshing…':document.documentElement.lang==='th'?'กำลังรีเฟรช…':'刷新中…';try{if('caches' in window){var ks=await caches.keys();await Promise.all(ks.map(function(k){return caches.delete(k)}))}if('serviceWorker' in navigator){var rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(function(r){return r.update().catch(function(){})}))}}catch(_){}var u=new URL(location.href);u.searchParams.set('_r',Date.now().toString());location.replace(u.toString())})})();</script>
+
+<!-- JSA-DEMO-TAG-FEATURE START: 日期详情活动Tag点按复制（2026-12-23 khun yai定，lavojoy先上） -->
+<style>
+.tag.hash-tag{appearance:none;border:1px solid var(--line,#ddd);cursor:pointer;font:inherit;font-size:12px;font-weight:700;word-break:break-all;text-align:left}
+.tag.hash-tag:active{transform:scale(.96)}
+.tag.hash-tag.copied{background:var(--violet,#7a5fd0);color:#fff}
+</style>
+<script>
+(function(){
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.hash-tag'):null;
+    if(!b) return;
+    var t=b.getAttribute('data-tag')||b.textContent.trim();
+    function done(){
+      var old=b.textContent;
+      var lang=(document.documentElement.lang||'zh').slice(0,2);
+      b.textContent=(lang==='en'?'Copied ✓':(lang==='th'?'คัดลอกแล้ว ✓':'已复制 ✓'));
+      b.classList.add('copied');
+      setTimeout(function(){b.textContent=old;b.classList.remove('copied');},1400);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(done).catch(function(){fallback();});
+    } else fallback();
+    function fallback(){
+      var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');done();}catch(err){}
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+<!-- JSA-DEMO-TAG-FEATURE END -->
 </body>
 </html>
