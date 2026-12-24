@@ -400,7 +400,7 @@
     </div>
     <div class="kicker-row">
       <span class="live-dot" aria-hidden="true"></span>
-      <span class="updated">公开版 · 更新于 2026 年 12 月 24 日</span>
+      <span class="updated">公开版 · 更新于 2026 年 12 月 24 日</span><p id="legacyDataStatus" aria-live="polite" style="font-size:12px;opacity:.65;margin:4px 0 0"></p>
       <button type="button" class="jsa-refresh-btn" data-jsa-refresh aria-label="刷新到最新版" title="刷新到最新版"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><span>刷新</span></button>
       <button type="button" class="install-btn" id="installBtn" aria-haspopup="dialog">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
@@ -2465,6 +2465,189 @@
   });
   applyLang(lang);
 
+  /* Legacy set data hook (old+Demo independent publish): rebuild list cards,
+     month counts and calendar from the legacy dataset; static cards remain
+     the offline fallback until live data arrives. */
+  var legacyEvents = null;
+  function legacyEsc(x){ return String(x).replace(/[&<>"]/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function legacyTagClass(t){
+    if(t.indexOf("一家三口") !== -1) return "family";
+    if(t.indexOf("双人") !== -1) return "duo";
+    if(t.indexOf("Sea + 窝窝") !== -1) return "seaavo";
+    if(t.indexOf("Jimmy") !== -1) return "jimmy";
+    if(t.indexOf("Sea") !== -1) return "sea";
+    if(t.indexOf("窝窝") !== -1) return "avo";
+    if(t === "小保护") return "drama";
+    if(t.indexOf("开售") !== -1 || t.indexOf("售票") !== -1) return "sale";
+    if(t === "预计" || t === "待确认") return "est";
+    return "type";
+  }
+  function legacyCard(e){
+    var parts = e.start.split("-"), y = +parts[0], m = +parts[1], d = +parts[2];
+    var endParts = (e.end || e.start).split("-");
+    var multi = e.end && e.end !== e.start;
+    var dow = DOWS[new Date(y, m - 1, d).getDay()] +
+      (multi ? "–" + DOWS[new Date(+endParts[0], +endParts[1] - 1, +endParts[2]).getDay()] : "");
+    var dom = multi ? d + "–" + (+endParts[2]) : "" + d;
+    var tentative = (e.tags || []).some(function(t){ return t === "待确认"; }) ||
+      /待确认/.test(e.title);
+    var cls = "event" + (e.drama ? " drama" : "") +
+      (e.who.indexOf("family") !== -1 ? " family" : "") +
+      (e.memorial ? " memorial" : "") + (tentative ? " tentative" : "");
+    var marker = e.who.indexOf("family") !== -1 ? "🥑🌊🐶" :
+      e.who.indexOf("duo") !== -1 ? "🤍" :
+      e.who.indexOf("sea") !== -1 && e.who.indexOf("avo") !== -1 ? "🌊🐶" :
+      e.who.indexOf("jimmy") !== -1 ? "🥑" : e.who.indexOf("sea") !== -1 ? "🌊" : "🐶";
+    var meta = e.start + ((e.times && e.times.length) ?
+      " · " + e.times.map(function(t){ return t[0] + " " + t[1]; }).join(" / ") : "") +
+      (e.place ? " · " + e.place : "");
+    var attrs = ' data-who="' + legacyEsc(e.who.join(" ")) + '"' +
+      (e.cat ? ' data-cat="' + legacyEsc(e.cat) + '"' : "") +
+      (e.memorial ? ' data-nocount="1"' : ' data-date="' + e.start + '"') +
+      (tentative ? ' data-tentative="1"' : "") +
+      ' data-next-title="' + legacyEsc(marker + " " + e.title) + '"' +
+      ' data-next-meta="' + legacyEsc(meta) + '"';
+    var tags = (e.tags || []).map(function(t){
+      return '<span class="tag ' + legacyTagClass(t) + '">' + legacyEsc(t) + "</span>";
+    }).join("");
+    var times = (e.times && e.times.length) ? '<div class="times">' + e.times.map(function(t){
+      return '<span class="t"><span class="tz">' + legacyEsc(t[0]) + "</span><b>" +
+        legacyEsc(t[1]) + "</b></span>"; }).join("") + "</div>" : "";
+    var links = (e.links || []).map(function(l){
+      return ' <a href="' + legacyEsc(l[1]) + '" target="_blank" rel="noopener">' +
+        legacyEsc(l[0]) + "</a>"; }).join("");
+    return '<article class="' + cls + '"' + attrs + ">" +
+      '<div class="date-block"><span class="dow">' + dow + '</span><span class="dom">' + dom +
+      '</span><span class="mon">' + MONS_EN[m - 1].toUpperCase() + "</span></div>" +
+      '<div class="event-body"><div class="tags">' + tags + "</div>" +
+      "<h3>" + legacyEsc(e.title) + "</h3>" + times +
+      (e.place ? '<p class="place">' + legacyEsc(e.place) + "</p>" : "") +
+      ((e.detail || links) ? '<p class="detail">' + legacyEsc(e.detail || "") + links + "</p>" : "") +
+      "</div></article>";
+  }
+  var legacyBuildAllCals = function(){
+    var grids = [["calGridNov","2026-11"],["calGridDec","2026-12"],["calGridJan","2027-01"],
+                 ["calGridFeb","2027-02"],["calGridApr","2027-04"],["calGridAug","2027-08"]];
+    grids.forEach(function(g){
+      var ym = g[1], y = +ym.slice(0, 4), m = +ym.slice(5, 7);
+      var first = new Date(y, m - 1, 1);
+      var offset = (first.getDay() + 6) % 7;
+      var days = new Date(y, m, 0).getDate();
+      var data = {};
+      (legacyEvents || []).forEach(function(e){
+        var dates = [e.start].concat(e.also || []);
+        if(e.end && e.end !== e.start && dates.indexOf(e.end) === -1) dates.push(e.end);
+        dates.forEach(function(ds){
+          if(ds.slice(0, 7) !== ym) return;
+          var day = +ds.slice(8, 10);
+          if(!data[day]) data[day] = {dots: [], labels: []};
+          (e.marks || []).forEach(function(mk){
+            if(data[day].dots.indexOf(mk) === -1) data[day].dots.push(mk);
+          });
+          var lab = (e.short && e.short[0]) || e.title;
+          if(data[day].labels.indexOf(lab) === -1) data[day].labels.push(lab);
+          if(e.short){
+            LABEL_EN[lab] = e.short[1] || lab;
+            LABEL_TH[lab] = e.short[2] || lab;
+          }
+        });
+      });
+      Object.keys(data).forEach(function(day){
+        var joined = data[day].labels.join(" · ");
+        data[day].label = joined;
+        if(data[day].labels.length > 1){
+          LABEL_EN[joined] = data[day].labels.map(function(l){ return LABEL_EN[l] || l; }).join(" · ");
+          LABEL_TH[joined] = data[day].labels.map(function(l){ return LABEL_TH[l] || l; }).join(" · ");
+        }
+      });
+      var todayDay = (todayStr.slice(0, 7) === ym) ? +todayStr.slice(8, 10) : 0;
+      buildCal(g[0], offset, days, data, todayDay, ym);
+    });
+  };
+  window.__jsaLegacyApply = function(eventsIn, locale, meta){
+    var prevLang = lang;
+    if(lang !== "zh") applyLang("zh");
+    Object.keys(locale || {}).forEach(function(k){
+      if(locale[k].en) EN[k] = locale[k].en;
+      if(locale[k].th) TH[k] = locale[k].th;
+    });
+    legacyEvents = eventsIn;
+    var list = eventsIn.filter(function(e){ return !e.extra; });
+    var sections = document.querySelectorAll("[data-month]");
+    var buckets = [[], [], [], []];
+    list.forEach(function(e){
+      var b = e.memorial ? 3 : e.start < "2026-12" ? 0 : e.start < "2027-01" ? 1 : 2;
+      buckets[b].push(e);
+    });
+    buckets.forEach(function(bucket, i){
+      var sec = sections[i]; if(!sec) return;
+      sec.querySelectorAll("article.event").forEach(function(a){ a.remove(); });
+      var html = bucket.map(legacyCard).join("");
+      var box = sec.querySelector("[data-who-box]");
+      if(box) box.insertAdjacentHTML("beforebegin", html);
+      else sec.insertAdjacentHTML("beforeend", html);
+    });
+    events = document.querySelectorAll(".event");
+    months = document.querySelectorAll("[data-month]");
+    events.forEach(function(ev){
+      var d = ev.getAttribute("data-date");
+      if(d && d < todayStr){
+        ev.classList.add("past");
+        var tags = ev.querySelector(".tags");
+        if(tags && !tags.querySelector(".tag.done")){
+          var done = document.createElement("span");
+          done.className = "tag done"; done.textContent = "已结束";
+          tags.appendChild(done);
+        }
+      }
+    });
+    /* month chip counts from live data */
+    var counts = {"all": 0, "2026-11": 0, "2026-12": 0, "2027-01": 0, "birthday": 0};
+    list.forEach(function(e){
+      if(e.memorial){ counts["birthday"]++; return; }
+      counts["all"]++;
+      var ym = e.start.slice(0, 7);
+      if(counts[ym] !== undefined) counts[ym]++;
+    });
+    var chipZh = {"all": "全部 · ", "2026-11": "2026年11月 · ", "2026-12": "2026年12月 · ",
+                  "2027-01": "2027年1月 · ", "birthday": "生日（2·4·8月）· "};
+    var chipEn = {"all": "All · ", "2026-11": "Nov 2026 · ", "2026-12": "Dec 2026 · ",
+                  "2027-01": "Jan 2027 · ", "birthday": "Birthdays · "};
+    var chipTh = {"all": "ทั้งหมด · ", "2026-11": "พ.ย. 2026 · ", "2026-12": "ธ.ค. 2026 · ",
+                  "2027-01": "ม.ค. 2027 · ", "birthday": "วันเกิด · "};
+    monthBtns.forEach(function(b){
+      var mf = b.getAttribute("data-mfilter");
+      if(counts[mf] === undefined) return;
+      var zh = chipZh[mf] + counts[mf];
+      EN[zh] = chipEn[mf] + counts[mf];
+      TH[zh] = chipTh[mf] + counts[mf];
+      b.textContent = zh;
+    });
+    if(meta && meta.updatedAt){
+      var upd = document.querySelector(".updated");
+      if(upd){
+        var dstr = meta.updatedAt.slice(0, 10);
+        var zh2 = "公开版 · 更新于 " + dstr;
+        EN[zh2] = "Public edition · Updated " + dstr;
+        TH[zh2] = "ฉบับสาธารณะ · อัปเดต " + dstr;
+        upd.textContent = zh2;
+      }
+    }
+    buildAllCals = legacyBuildAllCals;
+    /* re-snapshot language originals over the rebuilt DOM (currently zh) */
+    textOriginals = [];
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var node;
+    while((node = walker.nextNode())){
+      var tag = node.parentNode && node.parentNode.nodeName;
+      if(tag !== "SCRIPT" && tag !== "STYLE" && node.nodeValue.trim())
+        textOriginals.push({node: node, zh: node.nodeValue});
+    }
+    applyLang(prevLang);
+  };
+
+
   /* ---------- PWA：安装按钮 + manifest + service worker ----------
      GitHub 版（仓库根目录放 manifest.webmanifest + sw.js，作用域覆盖整页）
      用同目录文件；其他环境（预览版只发 assets/）用 assets/ 里的副本。 */
@@ -2586,5 +2769,126 @@
 </script>
 <style id="jsa-refresh-style">.jsa-refresh-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line,rgba(0,0,0,.16));border-radius:999px;background:var(--surface,#fff);color:var(--ink,#222);font-family:inherit;padding:4px 13px;min-height:30px;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;vertical-align:middle}.jsa-refresh-btn:active{transform:scale(.97)}.jsa-refresh-btn[disabled]{opacity:.6;cursor:wait}.jsa-refresh-btn svg{flex:none}.jsa-refresh-btn.is-spinning svg{animation:jsa-refresh-spin .8s linear infinite}@keyframes jsa-refresh-spin{to{transform:rotate(360deg)}}</style>
 <script id="jsa-refresh-script">(function(){document.addEventListener('click',async function(e){var b=e.target.closest('[data-jsa-refresh]');if(!b||b.disabled)return;b.disabled=true;b.classList.add('is-spinning');var s=b.querySelector('span');if(s)s.textContent=document.documentElement.lang==='en'?'Refreshing…':document.documentElement.lang==='th'?'กำลังรีเฟรช…':'刷新中…';try{if('caches' in window){var ks=await caches.keys();await Promise.all(ks.map(function(k){return caches.delete(k)}))}if('serviceWorker' in navigator){var rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(function(r){return r.update().catch(function(){})}))}}catch(_){}var u=new URL(location.href);u.searchParams.set('_r',Date.now().toString());location.replace(u.toString())})})();</script>
+<script>
+/* JSA legacy set loader */
+(function(){
+  "use strict";
+  /* Legacy set (old public + Demo1 + Demo2), independent from Universe/archive set.
+     Locked official endpoint: no URL-parameter or page-global override. */
+  var DEFAULT_URL = "https://script.google.com/macros/s/AKfycbyFDANCOWOZ1MRRlGaTRrDd4S0HSfK_eAkaO4KF6400DGk3b1AbWLiEWYj6rWhdrLGd/exec?set=legacy";
+  var LS_KEY = "jsa-legacy-v1";
+  var KEYS = {who:1,cat:1,drama:1,memorial:1,start:1,end:1,title:1,short:1,tags:1,times:1,place:1,detail:1,links:1,shortM:1,extra:1,also:1,subtitle:1,marks:1};
+  var WHO = {family:1,duo:1,jimmy:1,sea:1,avo:1};
+  var lastTry = 0, failures = 0, inflight = null, currentVersion = "";
+  function isStr(v){ return typeof v === "string"; }
+  function safeHref(v){ return isStr(v) && /^https:\/\//.test(v) && !/[\s"'<>\u0000-\u001f]/.test(v); }
+  function isDate(v){ return isStr(v) && /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(Date.parse(v)); }
+  function validate(data){
+    if(!data || data.schemaVersion !== 1 || data.set !== "legacy" ||
+       !Array.isArray(data.events) || data.events.length < 10) throw new Error("schema");
+    if(data.dataVersion !== undefined && !isStr(data.dataVersion)) throw new Error("version");
+    var seen = {};
+    data.events.forEach(function(e){
+      if(!e || !isStr(e.title) || !e.title.trim() || !isDate(e.start) ||
+         (e.end !== undefined && !isDate(e.end)) ||
+         !Array.isArray(e.who) || !e.who.length || e.who.some(function(w){ return !WHO[w]; }) ||
+         (e.cat !== undefined && e.cat !== null && !isStr(e.cat))) throw new Error("event");
+      Object.keys(e).forEach(function(k){ if(!KEYS[k]) throw new Error("event key " + k); });
+      ["drama","memorial","extra"].forEach(function(k){
+        if(e[k] !== undefined && typeof e[k] !== "boolean") throw new Error("flag " + k);
+      });
+      ["short","shortM"].forEach(function(k){
+        if(e[k] !== undefined && (!Array.isArray(e[k]) || e[k].length !== 3 || e[k].some(function(s){ return !isStr(s); })))
+          throw new Error(k);
+      });
+      if(e.tags !== undefined && (!Array.isArray(e.tags) || e.tags.some(function(t){ return !isStr(t); }))) throw new Error("tags");
+      if(e.times !== undefined && (!Array.isArray(e.times) || e.times.some(function(t){
+        return !Array.isArray(t) || t.length !== 2 || !isStr(t[0]) || !isStr(t[1]); }))) throw new Error("times");
+      if(e.links !== undefined && (!Array.isArray(e.links) || e.links.some(function(l){
+        return !Array.isArray(l) || l.length !== 2 || !isStr(l[0]) || !safeHref(l[1]); }))) throw new Error("links");
+      if(e.marks !== undefined && (!Array.isArray(e.marks) || e.marks.some(function(m){ return !isStr(m); }))) throw new Error("marks");
+      if(e.also !== undefined && (!Array.isArray(e.also) || e.also.some(function(d){ return !isDate(d); }))) throw new Error("also");
+      ["place","detail","subtitle"].forEach(function(k){ if(e[k] !== undefined && !isStr(e[k])) throw new Error(k); });
+      var key = e.start + "|" + e.title + "|" + e.who.join(",");
+      if(seen[key]) throw new Error("duplicate " + key); seen[key] = 1;
+    });
+    if(data.locale !== undefined){
+      if(!data.locale || typeof data.locale !== "object" || Array.isArray(data.locale)) throw new Error("locale");
+      Object.keys(data.locale).forEach(function(k){
+        if(k === "__proto__" || k === "constructor" || k === "prototype") throw new Error("locale key");
+        var v = data.locale[k];
+        if(!v || typeof v !== "object" || (v.en !== undefined && !isStr(v.en)) || (v.th !== undefined && !isStr(v.th)))
+          throw new Error("locale value");
+      });
+    }
+    return data;
+  }
+  function setStatus(data, source){
+    var ver = (data && (data.dataVersion || data.baseline)) || "";
+    window.__jsaLegacyStatus = {source: source, dataVersion: ver,
+      updatedAt: (data && data.updatedAt) || "", events: data ? data.events.length : 0};
+    document.documentElement.setAttribute("data-jsa-legacy-source", source);
+    var el = document.getElementById("legacyDataStatus");
+    if(el){
+      el.textContent = "行程数据版本 " + ver + (source === "live" ? "" : " · 离线快照");
+    }
+  }
+  function applyData(data, source){
+    validate(data);
+    if(typeof window.__jsaLegacyApply !== "function") throw new Error("no apply hook");
+    window.__jsaLegacyApply(data.events, data.locale || {}, data);
+    currentVersion = data.dataVersion || "";
+    setStatus(data, source);
+  }
+  function loadCached(){
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if(!raw) return null;
+      return validate(JSON.parse(raw));
+    } catch(e){ return null; }
+  }
+  function refresh(force){
+    var now = Date.now();
+    if(inflight) return inflight;
+    if(!force && now - lastTry < 5 * 60 * 1000) return Promise.resolve(false);
+    lastTry = now;
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 8000) : null;
+    inflight = fetch(DEFAULT_URL, {cache: "no-store", credentials: "omit",
+        signal: ctrl ? ctrl.signal : undefined})
+      .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function(data){
+        validate(data);
+        try { localStorage.setItem(LS_KEY, JSON.stringify(data)); } catch(e){}
+        failures = 0;
+        if((data.dataVersion || "") !== currentVersion || !currentVersion) applyData(data, "live");
+        else setStatus(data, "live");
+        return true;
+      })
+      .catch(function(){
+        failures++;
+        lastTry = Date.now() - Math.max(0, 5 * 60 * 1000 - Math.min(failures, 5) * 60 * 1000);
+        if(!currentVersion){
+          var cached = loadCached();
+          if(cached){ try { applyData(cached, "last-known-good"); return false; } catch(e){} }
+          setStatus(null, "inline-snapshot");
+        }
+        return false;
+      })
+      .then(function(v){ if(timer) clearTimeout(timer); inflight = null; return v; });
+    return inflight;
+  }
+  window.__jsaLegacyRefresh = refresh;
+  function boot(){
+    refresh(true);
+    setInterval(function(){ if(!document.hidden) refresh(false); }, 60 * 1000);
+    document.addEventListener("visibilitychange", function(){ if(!document.hidden) refresh(false); });
+    window.addEventListener("focus", function(){ refresh(false); });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+
+</script>
 </body>
 </html>
