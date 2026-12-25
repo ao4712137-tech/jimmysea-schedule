@@ -508,15 +508,19 @@ function openDay(dateStr){
         }).join('') + '</div>';
       }
       if (ev.place) h += '<p class="place">' + esc(tr(ev.place)) + '</p>';
-      if (ev.detail) {
-        var det = esc(tr(ev.detail));
-        (ev.links || []).forEach(function(url){
-          var label = url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
-          det = det.replace(esc(label),
-            '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(label) + '</a>');
-        });
-        h += '<p class="detail">' + det + '</p>';
-      }
+      var det = ev.detail ? esc(tr(ev.detail)) : '';
+      var extraLinks = [];
+      (ev.links || []).forEach(function(l){
+        var label = Array.isArray(l) ? l[0] : l, url = Array.isArray(l) ? l[1] : l;
+        if (!url) return;
+        var shown = tr(label);
+        var anchor = '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(shown) + '</a>';
+        if (det.indexOf(esc(shown)) !== -1) { det = det.replace(esc(shown), anchor); }
+        else if (det.indexOf(esc(label)) !== -1) { det = det.replace(esc(label), anchor); }
+        else extraLinks.push(anchor);
+      });
+      if (det) h += '<p class="detail">' + det + '</p>';
+      if (extraLinks.length) h += '<p class="detail ev-links">' + extraLinks.join(' · ') + '</p>';
       return h + '</article>';
     }).join('');
   }
@@ -665,7 +669,7 @@ window.__jsaLegacyApply = function(events, locale, meta){
       date: e.start, also: also, who: e.who, cat: e.cat || null,
       tags: e.tags || [], title: e.title, subtitle: e.subtitle || "",
       times: e.times || [], place: e.place || "", detail: e.detail || "",
-      links: (e.links || []).map(function(l){ return l[1]; }),
+      links: (e.links || []).map(function(l){ return Array.isArray(l) ? l : [l, l]; }),
       memorial: !!e.memorial, extra: !!e.extra,
       marks: (e.marks && e.marks.length) ? e.marks :
         (e.cat === "filming" ? ["🎬"] : e.memorial ? ["🎂"] :

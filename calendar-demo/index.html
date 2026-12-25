@@ -1109,13 +1109,19 @@ var EN_PATTERNS = [
       html+='</div>';
     }
     if(ev.place) html+='<p class="place">'+esc(tr(ev.place))+'</p>';
-    if(ev.detail){
-      var det=esc(tr(ev.detail));
-      ev.links.forEach(function(l){
-        det=det.replace(esc(l[0]), '<a href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+'</a>');
-      });
-      html+='<p class="detail">'+det+'</p>';
-    }
+    var det=ev.detail?esc(tr(ev.detail)):'';
+    var extraLinks=[];
+    (ev.links||[]).forEach(function(l){
+      var label=Array.isArray(l)?l[0]:l, url=Array.isArray(l)?l[1]:l;
+      if(!url) return;
+      var shown=tr(label);
+      var anchor='<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(shown)+'</a>';
+      if(det.indexOf(esc(shown))!==-1){ det=det.replace(esc(shown),anchor); }
+      else if(det.indexOf(esc(label))!==-1){ det=det.replace(esc(label),anchor); }
+      else extraLinks.push(anchor);
+    });
+    if(det) html+='<p class="detail">'+det+'</p>';
+    if(extraLinks.length) html+='<p class="detail ev-links">'+extraLinks.join(' · ')+'</p>';
     return html+'</div>';
   }
   function openSheet(title, bodyHtml){
