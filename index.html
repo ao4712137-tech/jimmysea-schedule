@@ -2502,12 +2502,19 @@
     var meta = e.start + ((e.times && e.times.length) ?
       " · " + e.times.map(function(t){ return t[0] + " " + t[1]; }).join(" / ") : "") +
       (e.place ? " · " + e.place : "");
+    function metaLoc(dict){ return e.start + ((e.times && e.times.length) ?
+      " · " + e.times.map(function(t){ return (dict[t[0]] || t[0]) + " " + t[1]; }).join(" / ") : "") +
+      (e.place ? " · " + (dict[e.place] || e.place) : ""); }
     var attrs = ' data-who="' + legacyEsc(e.who.join(" ")) + '"' +
       (e.cat ? ' data-cat="' + legacyEsc(e.cat) + '"' : "") +
       (e.memorial ? ' data-nocount="1"' : ' data-date="' + e.start + '"') +
       (tentative ? ' data-tentative="1"' : "") +
       ' data-next-title="' + legacyEsc(marker + " " + e.title) + '"' +
-      ' data-next-meta="' + legacyEsc(meta) + '"';
+      ' data-next-meta="' + legacyEsc(meta) + '"' +
+      ' data-next-title-en="' + legacyEsc(marker + " " + (EN[e.title] || e.title)) + '"' +
+      ' data-next-meta-en="' + legacyEsc(metaLoc(EN)) + '"' +
+      ' data-next-title-th="' + legacyEsc(marker + " " + (TH[e.title] || e.title)) + '"' +
+      ' data-next-meta-th="' + legacyEsc(metaLoc(TH)) + '"';
     var tags = (e.tags || []).map(function(t){
       return '<span class="tag ' + legacyTagClass(t) + '">' + legacyEsc(t) + "</span>";
     }).join("");
