@@ -2649,7 +2649,7 @@
       TH[zh] = chipTh[mf] + counts[mf];
       b.textContent = zh;
     });
-    if(meta && meta.updatedAt){
+    if(meta){var _vd=String(meta.dataVersion||'').match(/(20\d\d-\d\d-\d\d)/);if(_vd&&(!meta.updatedAt||_vd[1]>String(meta.updatedAt).slice(0,10)))meta.updatedAt=_vd[1];} if(meta && meta.updatedAt){
       var upd = document.querySelector(".updated");
       if(upd){
         var dstr = meta.updatedAt.slice(0, 10);
@@ -2793,7 +2793,7 @@
 })();
 </script>
 <style id="jsa-refresh-style">.jsa-refresh-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line,rgba(0,0,0,.16));border-radius:999px;background:var(--surface,#fff);color:var(--ink,#222);font-family:inherit;padding:4px 13px;min-height:30px;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;vertical-align:middle}.jsa-refresh-btn:active{transform:scale(.97)}.jsa-refresh-btn[disabled]{opacity:.6;cursor:wait}.jsa-refresh-btn svg{flex:none}.jsa-refresh-btn.is-spinning svg{animation:jsa-refresh-spin .8s linear infinite}@keyframes jsa-refresh-spin{to{transform:rotate(360deg)}}</style>
-<script id="jsa-refresh-script">(function(){document.addEventListener('click',async function(e){var b=e.target.closest('[data-jsa-refresh]');if(!b||b.disabled)return;b.disabled=true;b.classList.add('is-spinning');var s=b.querySelector('span');if(s)s.textContent=document.documentElement.lang==='en'?'Refreshing…':document.documentElement.lang==='th'?'กำลังรีเฟรช…':'刷新中…';try{if('caches' in window){var ks=await caches.keys();await Promise.all(ks.map(function(k){return caches.delete(k)}))}if('serviceWorker' in navigator){var rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(function(r){return r.update().catch(function(){})}))}}catch(_){}var u=new URL(location.href);u.searchParams.set('_r',Date.now().toString());location.replace(u.toString())})})();</script>
+<script id="jsa-refresh-script">(function(){document.addEventListener('click',async function(e){var b=e.target.closest('[data-jsa-refresh]');if(!b||b.disabled)return;b.disabled=true;b.classList.add('is-spinning');var s=b.querySelector('span');if(s)s.textContent=document.documentElement.lang==='en'?'Refreshing…':document.documentElement.lang==='th'?'กำลังรีเฟรช…':'刷新中…';try{if('caches' in window){var ks=await caches.keys();await Promise.all(ks.filter(function(k){return k.indexOf('jsa-legacy-')===0}).map(function(k){return caches.delete(k)}))}if('serviceWorker' in navigator){var rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.filter(function(r){return location.href.indexOf(r.scope)===0}).map(function(r){return r.update().catch(function(){})}))}}catch(_){}var u=new URL(location.href);u.searchParams.set('_r',Date.now().toString());location.replace(u.toString())})})();</script>
 <script>
 /* JSA legacy set loader */
 (function(){
@@ -2915,5 +2915,5 @@
 })();
 
 </script>
-</body>
+<script>/* JSA refresh fix 2027-01-02: new SW takeover reloads once */(function(){try{if(!('serviceWorker' in navigator))return;var had=!!navigator.serviceWorker.controller;var done=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!had||done)return;done=true;try{if(sessionStorage.getItem('jsa-sw-reloaded-jsa-legacy-v4'))return;sessionStorage.setItem('jsa-sw-reloaded-jsa-legacy-v4','1')}catch(e){}location.reload()})}catch(e){}})();</script></body>
 </html>

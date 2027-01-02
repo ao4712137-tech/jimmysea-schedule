@@ -1,6 +1,6 @@
-const CACHE = 'jimmysea-cal-demo2-v1';
+const CACHE = 'jsa-demo2-v2';
 self.addEventListener('install', e => { self.skipWaiting(); });
-self.addEventListener('activate', e => { e.waitUntil(clients.claim()); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('jsa-demo2-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>clients.claim())); });
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
